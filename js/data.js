@@ -189,7 +189,12 @@ function emptyData() {
     vialRecords: [],
     equipmentProfiles: [],
     referenceSources: [],
-    changeHistory: []
+    changeHistory: [],
+    // Cardio / Leanness Integration Update — Step Machine session history for Day 7 and the
+    // Day 5 finisher (see js/cardio.js). Deliberately NOT part of trainingProgram/workouts:
+    // cardio has its own progression model and must never be counted by the resistance
+    // weekly-volume/recovery-spacing audits or the hypertrophy progression engine.
+    cardioLogs: []
   };
 }
 
@@ -250,7 +255,8 @@ export function migrateData() {
    "customSessions", "externalConstraintLogs",
    "peptideRecords", "administrationSchedules", "administrationLogs",
    "bloodworkReports", "bloodworkMarkers", "bloodworkReminders",
-   "peptideSources", "vialRecords", "equipmentProfiles", "referenceSources", "changeHistory"].forEach(key => {
+   "peptideSources", "vialRecords", "equipmentProfiles", "referenceSources", "changeHistory",
+   "cardioLogs"].forEach(key => {
     if (raw && !(key in raw)) changed = true; // persist newly-introduced collections immediately, not lazily
     data[key] = (data[key] || []).map(item => {
       if (!item.id) {
@@ -1014,6 +1020,7 @@ export function importAndMergeData(importedRaw, currentState) {
   record("referenceSources", mergeByIdGeneric(current.referenceSources, imported.referenceSources, detectDuplicateById));
   record("changeHistory", mergeByIdGeneric(current.changeHistory, imported.changeHistory, detectDuplicateById));
   record("trainingSplits", mergeByIdGeneric(current.trainingSplits, imported.trainingSplits, detectDuplicateById));
+  record("cardioLogs", mergeByIdGeneric(current.cardioLogs, imported.cardioLogs, detectDuplicateById));
   // reminders deliberately not merged — never restore stale/old notification schedules from a backup.
 
   // aiSettings: current device's consent/permissions always win (consent must never be
