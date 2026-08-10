@@ -14,6 +14,8 @@ import { CONSTRAINT_LIBRARY_VERSION } from "./constraint-library.js";
 import { generateProgressTasks, TASK_SECTIONS } from "./task-engine.js";
 import { isCustomSessionDay, customSessionIdFromDay, getCustomSession } from "./custom-sessions.js";
 import { selectedVariantIdFor, variantDisplayName } from "./render-exercise-variants.js";
+import { CARDIO_DAY_VALUE, CARDIO_FINISHER_AFTER_DAY } from "./cardio.js";
+import { renderCardioDay, renderCardioFinisher } from "./render-cardio.js";
 
 const refreshAll = () => window.dispatchEvent(new CustomEvent("reacher:refresh"));
 
@@ -100,6 +102,10 @@ export function renderDaySelect(data) {
   ).join("");
   select.innerHTML =
     days.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("") +
+    // Cardio / Leanness Integration Update: a genuine seventh session, displayed alongside
+    // the existing six, but deliberately NOT a data.trainingProgram key (see js/cardio.js) —
+    // appended here as a synthetic option only, same pattern as the custom-session options.
+    `<option value="${esc(CARDIO_DAY_VALUE)}">${esc(CARDIO_DAY_VALUE)}</option>` +
     customOptions +
     `<option value="${CREATE_CUSTOM_SESSION_VALUE}">Create Custom Session</option>`;
   // Rebuilding innerHTML always resets a <select> to its first option unless the previous
@@ -162,6 +168,30 @@ function renderGuideContent(def) {
 export function renderWorkoutForm(data) {
   const day = $("daySelect").value || Object.keys(data.trainingProgram)[0];
   if (day === CREATE_CUSTOM_SESSION_VALUE) return; // handled by main.js's daySelect change handler, which opens the builder instead
+
+  // Cardio / Leanness Integration Update: Day 7 uses a completely different, cardio-specific
+  // interface instead of the set/rep resistance form below — the resistance session chrome
+  // (Save Workout, readiness gate, progress bar, session review, etc.) is hidden rather than
+  // populated with nothing, and the cardio UI renders into its own separate container.
+  const isCardioDay = day === CARDIO_DAY_VALUE;
+  const chrome = $("resistanceSessionChrome");
+  if (chrome) chrome.hidden = isCardioDay;
+  const cardioSection = $("cardioDaySection");
+  if (cardioSection) cardioSection.hidden = !isCardioDay;
+  if (isCardioDay) {
+    renderCardioDay(data);
+    const finisherSlot = $("cardioFinisherSlot");
+    if (finisherSlot) { finisherSlot.hidden = true; finisherSlot.innerHTML = ""; }
+    return;
+  }
+
+  const finisherSlot = $("cardioFinisherSlot");
+  if (finisherSlot) {
+    finisherSlot.hidden = day !== CARDIO_FINISHER_AFTER_DAY;
+    if (day === CARDIO_FINISHER_AFTER_DAY) renderCardioFinisher(data);
+    else finisherSlot.innerHTML = "";
+  }
+
   const exercises = getSessionExercises(data, day);
   const activeCustomSession = customSessionForDay(data, day);
   const trackLength = data.profile?.functionalTrackLengthMetres || 15;
@@ -438,7 +468,7 @@ export function getMissionFocusPoints(data, day) {
 
 export function startMission(data) {
   const day = $("daySelect")?.value || Object.keys(data.trainingProgram)[0];
-  if (!day || day === CREATE_CUSTOM_SESSION_VALUE) return;
+  if (!day || day === CREATE_CUSTOM_SESSION_VALUE || day === CARDIO_DAY_VALUE) return;
   const displayName = customSessionForDay(data, day)?.name || day;
   showMissionStart(displayName, getMissionFocusPoints(data, day));
 }
@@ -763,6 +793,7 @@ function resetSessionReviewForm() {
 export function saveWorkout() {
   const data = getData();
   const day = $("daySelect").value;
+  if (day === CARDIO_DAY_VALUE) return; // cardio has its own dedicated save button (js/render-cardio.js)
   const now = new Date().toISOString();
   let summary = null;
   try {

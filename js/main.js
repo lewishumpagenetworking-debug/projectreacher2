@@ -51,6 +51,7 @@ import { renderCustomSessionsList, setupCustomSessionBuilderEventDelegation, ope
 import { renderPeptidesList, renderEquipmentProfiles, setupPeptidesEventDelegation } from "./render-peptides.js";
 import { renderBloodworkCard, setupBloodworkEventDelegation } from "./render-bloodwork.js";
 import { renderPeptideLibraryGrid, setupPeptideLibraryEventDelegation } from "./render-peptide-library.js";
+import { setupCardioEventDelegation } from "./render-cardio.js";
 
 export function refreshAll() {
   const data = getData();
@@ -373,6 +374,7 @@ setupImageLibraryEventDelegation();
 setupRecoveryEventDelegation();
 setupAppearanceEventDelegation();
 setupAiEventDelegation();
+setupCardioEventDelegation();
 refreshAll();
 renderHistoricalImport();
 
