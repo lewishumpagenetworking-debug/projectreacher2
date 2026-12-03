@@ -88,3 +88,46 @@ export async function pullFromCloud(userId) {
   if (!data) return null;
   return { data: data.data, schemaVersion: data.schema_version, updatedAt: data.updated_at };
 }
+
+// ---- File storage (progress photos, vision images, bloodwork PDFs) ----
+// Private bucket; every object lives under "<userId>/<kind>/<id>", and storage
+// RLS (supabase/schema.sql) only lets a user touch their own folder.
+const BUCKET = "reacher-files";
+
+export async function listCloudFiles(userId, kind) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const names = [];
+  const pageSize = 1000;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await client.storage.from(BUCKET).list(`${userId}/${kind}`, { limit: pageSize, offset });
+    if (error) throw error;
+    data.forEach(obj => { if (obj.id) names.push(obj.name); });
+    if (data.length < pageSize) break;
+  }
+  return names;
+}
+
+export async function uploadCloudFile(userId, kind, id, blob) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { error } = await client.storage.from(BUCKET)
+    .upload(`${userId}/${kind}/${id}`, blob, { upsert: true, contentType: blob.type || "application/octet-stream" });
+  if (error) throw error;
+}
+
+export async function downloadCloudFile(userId, kind, id) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { data, error } = await client.storage.from(BUCKET).download(`${userId}/${kind}/${id}`);
+  if (error) throw error;
+  return data;
+}
+
+export async function removeCloudFiles(userId, kind, ids) {
+  if (!ids.length) return;
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { error } = await client.storage.from(BUCKET).remove(ids.map(id => `${userId}/${kind}/${id}`));
+  if (error) throw error;
+}

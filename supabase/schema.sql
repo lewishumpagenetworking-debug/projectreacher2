@@ -60,3 +60,32 @@ drop trigger if exists trg_reacher_cloud_data_updated_at on public.reacher_cloud
 create trigger trg_reacher_cloud_data_updated_at
   before update on public.reacher_cloud_data
   for each row execute function public.set_reacher_cloud_data_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- File storage: progress photos, vision images and bloodwork files.
+-- One private bucket; each user's files live under "<user id>/<kind>/<id>",
+-- and these policies only let a signed-in user touch their own folder.
+insert into storage.buckets (id, name, public)
+values ('reacher-files', 'reacher-files', false)
+on conflict (id) do nothing;
+
+drop policy if exists "reacher files: read own" on storage.objects;
+create policy "reacher files: read own" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: insert own" on storage.objects;
+create policy "reacher files: insert own" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: update own" on storage.objects;
+create policy "reacher files: update own" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: delete own" on storage.objects;
+create policy "reacher files: delete own" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);

@@ -381,4 +381,6 @@ refreshAll();
 renderHistoricalImport();
 
 onSyncStatusChange(renderCloudStatus);
+// Another device's changes were merged in: redraw every screen from the merged data.
+window.addEventListener("reacher:remote-applied", () => refreshAll());
 initSync().catch(err => console.warn("[Project Reacher] Cloud sync init failed", err));
