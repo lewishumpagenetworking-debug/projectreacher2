@@ -1131,9 +1131,9 @@ export const AESTHETIC_PROTOCOL_V2_PROGRAM = {
     // and approximate duration stay balanced.
     progExercise("Rear Delt Fly", "6-10", "Reverse Pec Deck — rear delts. Relocated from Day 3 - Upper B; no longer duplicated there.", 2),
     progExercise("Overhead Triceps Extension", "6-10", "Overhead Cable Triceps Extension — triceps long head. Lengthened-position long-head hypertrophy.", 4),
-    progExercise("Triceps Pushdown", "6-10", "Rope Triceps Pushdown — triceps lateral head. Secondary: medial head. Shortened-position triceps work and visible outer-arm thickness.", 4),
-    progExercise("Wrist Curl", "6-10", "Wrist flexors. Increase flexor mass on the underside of the forearm.", 4),
-    progExercise("Reverse Wrist Curl", "6-10", "Wrist extensors. Increase extensor thickness and balance forearm development.", 4)
+    // Wrist Curl and Reverse Wrist Curl removed (Dec 2026): they were usually skipped at the
+    // end of the day through fatigue. Hammer Curl here and Reverse Curl on Upper B cover forearms.
+    progExercise("Triceps Pushdown", "6-10", "Rope Triceps Pushdown — triceps lateral head. Secondary: medial head. Shortened-position triceps work and visible outer-arm thickness.", 4)
   ]
 };
 

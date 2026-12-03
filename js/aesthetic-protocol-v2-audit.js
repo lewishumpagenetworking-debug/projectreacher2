@@ -12,23 +12,22 @@ import { daysSinceHeadLastTrained } from "./calculations.js";
 export const WEEKLY_DIRECT_SET_TARGETS = [
   { structure: "Upper chest", headIds: ["chest_upper"], target: 8 },
   { structure: "Mid chest", headIds: ["chest_mid"], target: 4 },
-  { structure: "Front delts", headIds: ["front_delts"], target: 1, targetMin: 0, targetMax: 2, note: "Primarily indirect" },
+  { structure: "Front delts", headIds: ["front_delts"], target: 2, targetMin: 0, targetMax: 2, note: "Seated DB Shoulder Press on Upper C" },
   { structure: "Lateral delts", headIds: ["lateral_delts"], target: 8 },
   { structure: "Rear delts", headIds: ["rear_delts"], target: 6 },
-  { structure: "Lats", headIds: ["lat_width"], target: 8 },
+  { structure: "Lats", headIds: ["lat_width"], target: 6 },
   { structure: "Mid-back", headIds: ["back_thickness"], target: 4 },
   { structure: "Upper traps", headIds: ["traps"], target: 2 },
   { structure: "Biceps overall", headIds: ["biceps_long_head", "biceps_short_head"], target: 8 },
   { structure: "Triceps overall", headIds: ["triceps_long_head", "triceps_lateral_head", "triceps_medial_head"], target: 8 },
   { structure: "Brachialis", headIds: ["brachialis"], target: 4 },
   { structure: "Brachioradialis", headIds: ["brachioradialis"], target: 4 },
-  { structure: "Quads", headIds: ["quads"], target: 8 },
+  { structure: "Quads", headIds: ["quads"], target: 10 },
   { structure: "Hamstrings", headIds: ["hamstrings"], target: 6 },
-  { structure: "Calves", headIds: ["calves"], target: 6 },
-  { structure: "Forearm flexors", headIds: ["wrist_flexors"], target: 4 },
-  { structure: "Forearm extensors", headIds: ["wrist_extensors"], target: 4 },
-  { structure: "Core", headIds: ["core"], target: 2 },
-  { structure: "Neck", headIds: ["neck"], target: 2 }
+  { structure: "Calves", headIds: ["calves"], target: 6 }
+  // Dec 2026 programme changes (Lewis): direct core, neck and wrist-curl work were dropped, so
+  // they have no direct-set target. Wide Grip Lat Pulldown left (lats 8 -> 6), Seated DB
+  // Shoulder Press and a second Hack Squat came in (front delts 2, quads 10).
 ];
 
 // Section 8.1 — deterministic minimum spacing, expressed as the minimum acceptable number of

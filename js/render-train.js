@@ -15,8 +15,8 @@ import { CONSTRAINT_LIBRARY_VERSION } from "./constraint-library.js";
 import { generateProgressTasks, TASK_SECTIONS } from "./task-engine.js";
 import { isCustomSessionDay, customSessionIdFromDay, getCustomSession } from "./custom-sessions.js";
 import { selectedVariantIdFor, variantDisplayName } from "./render-exercise-variants.js";
-import { CARDIO_DAY_VALUE, CARDIO_FINISHER_AFTER_DAY } from "./cardio.js";
-import { renderCardioDay, renderCardioFinisher } from "./render-cardio.js";
+import { CARDIO_DAY_VALUE } from "./cardio.js";
+import { renderCardioDay } from "./render-cardio.js";
 import { buildProgressionAlert, sendNtfyNow, appUrl } from "./ntfy.js";
 
 const refreshAll = () => window.dispatchEvent(new CustomEvent("reacher:refresh"));
@@ -218,12 +218,10 @@ export function renderWorkoutForm(data) {
     return;
   }
 
+  // The Upper C cardio finisher was removed from the programme (Dec 2026, Lewis's call).
+  // renderCardioFinisher and its past logs stay; the Train tab just no longer shows it.
   const finisherSlot = $("cardioFinisherSlot");
-  if (finisherSlot) {
-    finisherSlot.hidden = day !== CARDIO_FINISHER_AFTER_DAY;
-    if (day === CARDIO_FINISHER_AFTER_DAY) renderCardioFinisher(data);
-    else finisherSlot.innerHTML = "";
-  }
+  if (finisherSlot) { finisherSlot.hidden = true; finisherSlot.innerHTML = ""; }
 
   const exercises = getSessionExercises(data, day);
   const activeCustomSession = customSessionForDay(data, day);
