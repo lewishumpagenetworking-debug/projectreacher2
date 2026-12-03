@@ -157,10 +157,8 @@ export function cardioInterferenceCheck(data) {
   if (fatigue.status !== "elevated" || lowerBody.status !== "declining") {
     return { fired: false, fatigue, lowerBody };
   }
-  const finisherProgression = evaluateCardioProgression(data.cardioLogs, "day5Finisher");
-  const suggestion = finisherProgression.currentDurationTarget > CARDIO_NODES.day5Finisher.durationRangeMin
-    ? "Reduce the Day 5 secondary cardio session first (e.g. 20 → 15 → 10 minutes, or temporarily remove it)."
-    : "The Day 5 secondary session is already at its minimum — reduce Day 7 intensity/level next, then Day 7 duration if that's still not enough.";
+  // The Day 5 finisher is no longer programmed (Dec 2026), so Day 7 is the only lever.
+  const suggestion = "Reduce Day 7 intensity/level first, then Day 7 duration if that's still not enough.";
   return {
     fired: true,
     fatigue,
