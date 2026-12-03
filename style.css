@@ -1,46 +1,44 @@
 :root {
-  /* ---- Aesthetic Protocol visual system ---- */
-  --bg: #08090a;
-  --bg-hi: #14161a;
-  --card: #16171b;
-  --card-hi: #1c1e23;
-  --surface-deep: #0d0e10;  /* deep neutral surface: inputs, chart boxes, code-like fills */
-  --track-bg: #1c1d22;      /* progress-bar/track background */
-  --line: #2b2c31;
-  --line-hi: #3a3c43;
-  --muted: #9a9ba5;
-  --text: #f5f4f0;
+  /* ---- Blueprint visual system (matches "The Blueprint" guide: black, gold, Bebas Neue) ---- */
+  --bg: #080808;
+  --bg-hi: #111111;
+  --card: #141414;
+  --card-hi: #1a1a1a;
+  --surface-deep: #0d0d0d;  /* deep neutral surface: inputs, chart boxes, code-like fills */
+  --track-bg: #1c1c1c;      /* progress-bar/track background */
+  --line: #2a2a2a;
+  --line-hi: #3a3a3a;
+  --muted: #8f8f8f;
+  --text: #e6e6e6;
 
-  --accent: #c9ff3b;       /* acid lime - primary brand accent (CTAs, active states, primary chart series) */
-  --accent-2: #4c7eff;     /* steel blue - secondary accent */
-  --accent-soft: rgba(201, 255, 59, 0.14);
-  --accent-2-soft: rgba(76, 126, 255, 0.14);
-  --accent-ink: #0d1400;   /* dark text for on-accent (lime) surfaces */
+  --accent: #c9a84c;       /* Blueprint gold - primary accent (CTAs, active states, primary chart series) */
+  --accent-2: #e8c97a;     /* light gold - secondary accent */
+  --accent-soft: rgba(201, 168, 76, 0.12);
+  --accent-2-soft: rgba(232, 201, 122, 0.12);
+  --accent-ink: #140f02;   /* dark text for on-gold surfaces */
 
-  --good: #33d17a;         /* success / on-target (distinct semantic colour, not the brand accent) */
-  --good-soft: rgba(51, 209, 122, 0.12);
-  --good-ink: #04150a;     /* dark text for on-good (green) surfaces */
+  --good: #3cc27a;         /* success / on-target */
+  --good-soft: rgba(60, 194, 122, 0.12);
+  --good-ink: #04150a;
 
-  --warn: #e0a83c;         /* caution / monitor - controlled amber */
+  --warn: #e0a83c;         /* caution / monitor */
   --warn-soft: rgba(224, 168, 60, 0.12);
 
-  --danger: #e8453d;       /* critical / constraint - controlled red */
-  --danger-soft: rgba(232, 69, 61, 0.12);
+  --danger: #e0533f;       /* critical / constraint */
+  --danger-soft: rgba(224, 83, 63, 0.12);
   --danger-ink: #1c0000;
 
-  --shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 0 1px rgba(201, 255, 59, 0.35), 0 10px 28px rgba(201, 255, 59, 0.14);
-  --radius: 16px;
-  --t-fast: 150ms;
-  --t-med: 240ms;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(201, 168, 76, 0.4), 0 10px 28px rgba(201, 168, 76, 0.14);
+  --radius: 10px;
+  --t-fast: 160ms;
+  --t-med: 280ms;
   --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 
-  /* Display type: no webfont is loaded (this app runs fully offline, with zero passive
-     network requests at load time) — the bold/condensed/high-impact "instrument readout"
-     look is achieved with heavy weight + tightened tracking on the system-font stack
-     rather than adding an external font dependency. */
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Bebas Neue + Inter load from Google Fonts (index.html). Offline, the system stack
+     below takes over, so the app still works with no network. */
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,8 +56,8 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 15% 0%, rgba(201, 255, 59, 0.07) 0%, transparent 38%),
-    radial-gradient(circle at 100% 0%, rgba(76, 126, 255, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 15% 0%, rgba(201, 168, 76, 0.07) 0%, transparent 38%),
+    radial-gradient(circle at 100% 0%, rgba(232, 201, 122, 0.06) 0%, transparent 45%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -147,7 +145,7 @@ button, select {
   cursor: pointer;
   min-height: 44px;
   transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-  box-shadow: 0 6px 18px rgba(201, 255, 59, 0.20);
+  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.20);
 }
 button:active { transform: scale(0.97); }
 @media (hover: hover) {
@@ -166,7 +164,7 @@ select { width: 100%; margin-bottom: 12px; background: var(--card-hi); color: va
 
 /* ---- Exercise card visual states (Train tab reward system) ---- */
 .exercise.is-active {
-  background: linear-gradient(160deg, rgba(201, 255, 59, 0.10), rgba(201, 255, 59, 0.02));
+  background: linear-gradient(160deg, rgba(201, 168, 76, 0.10), rgba(201, 168, 76, 0.02));
   border-color: var(--accent);
   box-shadow: var(--shadow-glow);
 }
@@ -250,7 +248,7 @@ textarea { min-height: 88px; margin: 12px 0; resize: vertical; }
 .small-chart { min-height: 120px; }
 .chart-svg { width: 100%; height: auto; display: block; }
 .axis { stroke: var(--line-hi); stroke-width: 2; }
-.line { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(201, 255, 59, 0.35)); }
+.line { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.35)); }
 .dot { fill: var(--good); }
 .chart-label { fill: var(--muted); font-size: 14px; font-weight: 700; }
 .donut-svg { max-width: 200px; margin: 0 auto; }
@@ -609,7 +607,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(201, 255, 59, 0.24);
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.24);
 }
 .technique-btn:focus-visible {
   outline: 2px solid var(--good);
@@ -632,7 +630,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .valid-rep-checklist { margin: 8px 0; }
 .valid-rep-checklist .checklist-row { grid-template-columns: auto 1fr; }
 .ai-answer {
-  background: linear-gradient(160deg, rgba(201, 255, 59, 0.06), transparent 60%), var(--surface-deep);
+  background: linear-gradient(160deg, rgba(201, 168, 76, 0.06), transparent 60%), var(--surface-deep);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: 12px;
@@ -1005,10 +1003,10 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 /* ---- Hero mission card ---- */
 .command-hero {
   background:
-    linear-gradient(160deg, rgba(201, 255, 59, 0.09), rgba(76, 126, 255, 0.03) 45%, transparent 70%),
+    linear-gradient(160deg, rgba(201, 168, 76, 0.09), rgba(232, 201, 122, 0.03) 45%, transparent 70%),
     linear-gradient(160deg, var(--card-hi), var(--card));
   border: 1px solid var(--line-hi);
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(201, 255, 59, 0.06);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(201, 168, 76, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -1231,7 +1229,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   padding: 12px;
   text-align: center;
 }
-.streak-tile.streak-active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(201, 255, 59, 0.25); }
+.streak-tile.streak-active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.25); }
 .streak-number { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .streak-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 
@@ -1285,12 +1283,12 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .mission-overlay-card {
   width: 100%;
   max-width: 420px;
-  background: linear-gradient(165deg, #10160a, var(--card));
+  background: linear-gradient(165deg, #17130a, var(--card));
   border: 1px solid var(--accent);
   border-radius: 18px;
   padding: 26px 22px;
   text-align: center;
-  box-shadow: 0 0 60px rgba(201, 255, 59, 0.20), var(--shadow);
+  box-shadow: 0 0 60px rgba(201, 168, 76, 0.20), var(--shadow);
   position: relative;
   overflow: hidden;
   animation: mission-in var(--t-med) var(--ease);
@@ -1303,7 +1301,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   content: "";
   position: absolute;
   inset: -40% -10%;
-  background: linear-gradient(100deg, transparent 40%, rgba(201, 255, 59, 0.18) 50%, transparent 60%);
+  background: linear-gradient(100deg, transparent 40%, rgba(201, 168, 76, 0.18) 50%, transparent 60%);
   animation: mission-sweep 1.4s ease-in-out 1;
 }
 @keyframes mission-sweep {
@@ -1381,7 +1379,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   border: 1px solid var(--accent);
   border-radius: 20px;
   padding: 24px 22px 22px;
-  box-shadow: 0 0 70px rgba(201, 255, 59, 0.18), var(--shadow);
+  box-shadow: 0 0 70px rgba(201, 168, 76, 0.18), var(--shadow);
   animation: mission-in var(--t-med) var(--ease);
   max-height: 90vh;
   overflow-y: auto;
@@ -1396,11 +1394,11 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .completion-section h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .pr-highlight-card {
   border: 1px solid var(--accent-2);
-  background: linear-gradient(160deg, rgba(76, 126, 255, 0.16), rgba(201, 255, 59, 0.05));
+  background: linear-gradient(160deg, rgba(232, 201, 122, 0.16), rgba(201, 168, 76, 0.05));
   border-radius: 12px;
   padding: 12px 14px;
   margin-top: 10px;
-  box-shadow: 0 0 24px rgba(76, 126, 255, 0.18);
+  box-shadow: 0 0 24px rgba(232, 201, 122, 0.18);
 }
 .pr-highlight-title { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 4px; }
 .next-objective-card {
@@ -1504,7 +1502,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .deep-link-row { cursor: pointer; transition: background var(--t-fast) var(--ease); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
 .deep-link-row:active { background: var(--accent-soft); }
 @media (hover: hover) {
-  .deep-link-row:hover { background: rgba(201, 255, 59, 0.06); }
+  .deep-link-row:hover { background: rgba(201, 168, 76, 0.06); }
 }
 
 /* ---- AI Specialists chat ---- */
