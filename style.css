@@ -1791,3 +1791,17 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .card .technique-btn span { color: inherit; }
 #ntfyCard a { color: var(--accent); }
 #ntfyNudgeDays { margin: 6px 0 10px; }
+
+/* Navigation drawer: scrolls when the screen is shorter than the menu (phones with the
+   browser toolbar showing), so More and the sync button are always reachable. */
+.nav-drawer {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.nav-drawer-items { flex: 0 0 auto; }
+@media (max-height: 760px) {
+  .nav-drawer-items .nav-btn { padding: 9px 12px; min-height: 40px; }
+  .nav-drawer-header { margin-bottom: 10px; }
+}
