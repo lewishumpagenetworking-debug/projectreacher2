@@ -1714,3 +1714,80 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 #cycleSundayPrepCard details summary::-webkit-details-marker { display: none; }
 #cycleSundayPrepCard details ul { margin: 0; padding: 0 12px 10px 28px; }
 #cycleSundayPrepCard details li { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+
+/* ---- UI clean-up (Dec 2026) ---- */
+/* The `hidden` attribute always wins over component display rules, so state tags such as
+   "Active Exercise" / "Exercise Complete" never show at the same time. */
+[hidden] { display: none !important; }
+
+/* Dashboard: secondary cards live in collapsible groups so the top of the page stays
+   focused on today's session, tasks and what to progress next. */
+.dash-group {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+}
+.dash-group > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 18px;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+.dash-group > summary::-webkit-details-marker { display: none; }
+.dash-group > summary::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform var(--t-med, 0.2s) ease;
+}
+.dash-group[open] > summary::after { transform: rotate(180deg); }
+.dash-group-title { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); }
+.dash-group-sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-group-body { padding: 0 10px 10px; }
+.dash-group-body > .card,
+.dash-group-body > .grid { margin-left: 0; margin-right: 0; }
+.dash-group-body > .card:first-child,
+.dash-group-body > .grid:first-child { margin-top: 0; }
+
+/* Sticky Save Workout bar: solid backing so it never looks like it's floating over content. */
+@media (max-width: 620px) {
+  section.card:has(#saveWorkout) .actions {
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    margin: 10px -14px -14px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  section.card:has(#saveWorkout) .actions #saveWorkout { flex: 1; }
+}
+
+/* Collapsible section headers (task list, Session Images, During training...) were inheriting the big stat-number style from `.card strong`. */
+.card summary strong {
+  display: inline;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  line-height: 1.3;
+}
+.dash-group-title { white-space: nowrap; }
+.dash-group-sub { flex: 1 1 auto; min-width: 0; }
+/* Bold words inside small helper text (e.g. "Equipment: Incline DB Press") stay text-sized. */
+.card .small strong {
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+}
+/* "See Technique" label was picking up the muted `.card span` colour on the lime button. */
+.card .technique-btn span { color: inherit; }
+#ntfyCard a { color: var(--accent); }
+#ntfyNudgeDays { margin: 6px 0 10px; }

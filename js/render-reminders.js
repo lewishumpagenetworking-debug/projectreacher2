@@ -1,6 +1,7 @@
 import { $, esc } from "./dom.js";
 import { getData, saveData, uid } from "./data.js";
 import { computeDisplayStatus, TIME_CATEGORY_LABELS } from "./peptides.js";
+import { ntfyHandlesReminders } from "./ntfy.js";
 
 const refreshAll = () => window.dispatchEvent(new CustomEvent("reacher:refresh"));
 
@@ -51,6 +52,8 @@ function withinActiveWindow(reminder, todayISO) {
 function checkAndFireReminders() {
   if (!("Notification" in window) || Notification.permission !== "granted") return;
   const data = getData();
+  // ntfy delivers reminders to the phone instead; firing here too would double them up.
+  if (ntfyHandlesReminders(data)) return;
   const now = new Date();
   const todayISO = now.toLocaleDateString("en-CA");
   const hhmm = now.toTimeString().slice(0, 5);

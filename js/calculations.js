@@ -357,6 +357,14 @@ const PREDICTION_SUPPRESSION_MESSAGES = {
   suspected_data_error: "a previous entry that looks like it may contain a logging or unit error"
 };
 
+/** Extra guidance when the last session was logged under an older, higher-rep target (e.g.
+ * 12-15) and the exercise now targets fewer reps: pick a heavier load rather than repeating it. */
+function repRangeTransitionHint(previous, exerciseDef) {
+  if (!previous || previous.set1Reps == null || exerciseDef?.repRangeMax == null) return "";
+  if (previous.set1Reps <= exerciseDef.repRangeMax + 3) return "";
+  return ` Your target is now ${exerciseDef.repRangeMin}-${exerciseDef.repRangeMax} reps, so go heavier than last time: pick a load you can only manage about ${exerciseDef.repRangeMax} clean reps with.`;
+}
+
 function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
 
 function defaultIncrementFor(variant) {
@@ -482,7 +490,7 @@ export function predictNextLoad(workouts, exercises, exerciseDef, variantId, ref
       reason: evidenceTier === "muscle_group_only" ? "muscle_group_evidence_only" : "safeguard_triggered",
       message: evidenceTier === "muscle_group_only" && suppressedReasons.length === 0
         ? `Your ${exerciseDef.primaryMuscle} performance has improved since this exercise was last used. Test the previous load during warm-ups, then consider the next available increment.`
-        : suppressionMessage(suppressedReasons)
+        : suppressionMessage(suppressedReasons) + repRangeTransitionHint(previous, exerciseDef)
     };
   }
 

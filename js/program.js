@@ -77,7 +77,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Romanian Deadlift", category: "compound", primaryMuscle: "hamstrings", secondaryMuscles: ["glutes", "lower back"], movementPattern: "hinge", equipment: "barbell", repRangeMin: 8, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
+    name: "Romanian Deadlift", category: "compound", primaryMuscle: "hamstrings", secondaryMuscles: ["glutes", "lower back"], movementPattern: "hinge", equipment: "barbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
     muscleHeadContributions: { hamstrings: 1.0, glutes: 0.5 },
     variants: [
       variant({ name: "Smith RDL", equipmentType: "smith machine", loadingType: "free_weight" }),
@@ -90,7 +90,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Leg Press", category: "compound", primaryMuscle: "quads", secondaryMuscles: ["glutes", "hamstrings"], movementPattern: "squat", equipment: "machine", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
+    name: "Leg Press", category: "compound", primaryMuscle: "quads", secondaryMuscles: ["glutes", "hamstrings"], movementPattern: "squat", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
     muscleHeadContributions: { quads: 1.0, glutes: 0.5, hamstrings: 0.25 },
     variants: [
       variant({ name: "45-Degree Leg Press", equipmentType: "plate-loaded machine", loadingType: "plate_loaded" }),
@@ -104,7 +104,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Leg Curl", category: "isolation", primaryMuscle: "hamstrings", movementPattern: "knee flexion", equipment: "machine", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
+    name: "Leg Curl", category: "isolation", primaryMuscle: "hamstrings", movementPattern: "knee flexion", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
     muscleHeadContributions: { hamstrings: 1.0 },
     variants: [
       variant({ name: "Seated Leg Curl", equipmentType: "selectorised machine", loadingType: "fixed_stack" }),
@@ -118,7 +118,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Standing Calf Raise", category: "isolation", primaryMuscle: "calves", movementPattern: "plantarflexion", equipment: "machine", repRangeMin: 12, repRangeMax: 20, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure, controlled stretch and squeeze.",
+    name: "Standing Calf Raise", category: "isolation", primaryMuscle: "calves", movementPattern: "plantarflexion", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure, controlled stretch and squeeze.",
     muscleHeadContributions: { calves: 1.0 },
     variants: [
       variant({ name: "Smith Standing Calf Raise", equipmentType: "smith machine", loadingType: "free_weight" }),
@@ -166,7 +166,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Seated DB Shoulder Press", category: "compound", primaryMuscle: "shoulders", secondaryMuscles: ["triceps"], movementPattern: "vertical push", equipment: "dumbbell", repRangeMin: 8, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
+    name: "Seated DB Shoulder Press", category: "compound", primaryMuscle: "shoulders", secondaryMuscles: ["triceps"], movementPattern: "vertical push", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
     muscleHeadContributions: { front_delts: 1.0, lateral_delts: 0.5, triceps_lateral_head: 0.25 },
     variants: [
       variant({ name: "Selectorised Shoulder Press", equipmentType: "selectorised machine", loadingType: "fixed_stack" }),
@@ -179,7 +179,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Machine Chest Press", category: "compound", primaryMuscle: "chest", secondaryMuscles: ["front delts", "triceps"], movementPattern: "horizontal push", equipment: "machine", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure. Safe failure pressing.",
+    name: "Machine Chest Press", category: "compound", primaryMuscle: "chest", secondaryMuscles: ["front delts", "triceps"], movementPattern: "horizontal push", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure. Safe failure pressing.",
     muscleHeadContributions: { chest_mid: 1.0, chest_lower: 0.25, front_delts: 0.25, triceps_lateral_head: 0.25 },
     // Flat/horizontal pressing only — incline-dominant presses are not included here (see spec:
     // "Do not include incline-dominant presses unless the programmed slot allows an upper-chest bias").
@@ -195,7 +195,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Close Grip Chest Press", category: "compound", primaryMuscle: "chest", secondaryMuscles: ["triceps"], movementPattern: "horizontal push", equipment: "machine", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Counted as indirect triceps volume.",
+    name: "Close Grip Chest Press", category: "compound", primaryMuscle: "chest", secondaryMuscles: ["triceps"], movementPattern: "horizontal push", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Counted as indirect triceps volume.",
     muscleHeadContributions: { chest_mid: 0.75, triceps_lateral_head: 0.5, triceps_medial_head: 0.25 },
     variants: [
       variant({ name: "Close-Grip Smith Bench", equipmentType: "smith machine", loadingType: "free_weight" }),
@@ -209,7 +209,7 @@ export const EXERCISE_DATABASE = [
   }),
 
   exercise({
-    name: "Cable Lateral Raise", category: "isolation", primaryMuscle: "side delts", movementPattern: "abduction", equipment: "cable", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
+    name: "Cable Lateral Raise", category: "isolation", primaryMuscle: "side delts", movementPattern: "abduction", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
     muscleHeadContributions: { lateral_delts: 1.0 },
     variants: [
       variant({ name: "Lean-Away Cable Lateral Raise", equipmentType: "cable", loadingType: "cable" }),
@@ -223,7 +223,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Face Pull", category: "isolation", primaryMuscle: "rear delts", secondaryMuscles: ["rotator cuff"], movementPattern: "horizontal pull", equipment: "cable", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Shoulder health.",
+    name: "Face Pull", category: "isolation", primaryMuscle: "rear delts", secondaryMuscles: ["rotator cuff"], movementPattern: "horizontal pull", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Shoulder health.",
     muscleHeadContributions: { rear_delts: 1.0, upper_back: 0.25 },
     variants: [
       variant({ name: "Dual-Handle Face Pull", equipmentType: "cable", loadingType: "cable" }),
@@ -236,7 +236,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Rear Delt Fly", category: "isolation", primaryMuscle: "rear delts", movementPattern: "horizontal abduction", equipment: "machine", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
+    name: "Rear Delt Fly", category: "isolation", primaryMuscle: "rear delts", movementPattern: "horizontal abduction", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
     muscleHeadContributions: { rear_delts: 1.0 },
     variants: [
       variant({ name: "Cable Reverse Fly", equipmentType: "cable", loadingType: "cable" }),
@@ -250,7 +250,7 @@ export const EXERCISE_DATABASE = [
   }),
 
   exercise({
-    name: "Neutral Grip Lat Pulldown", category: "compound", primaryMuscle: "lats", secondaryMuscles: ["biceps"], movementPattern: "vertical pull", equipment: "cable", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Weighted pull-up replacement.",
+    name: "Neutral Grip Lat Pulldown", category: "compound", primaryMuscle: "lats", secondaryMuscles: ["biceps"], movementPattern: "vertical pull", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Weighted pull-up replacement.",
     muscleHeadContributions: { lat_width: 1.0, biceps_long_head: 0.25, brachialis: 0.25 },
     // Wide-grip and single-arm pulldowns already exist as their own separate slots below —
     // not duplicated here as variants.
@@ -266,7 +266,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Wide Grip Lat Pulldown", category: "compound", primaryMuscle: "lats", secondaryMuscles: ["biceps"], movementPattern: "vertical pull", equipment: "cable", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Lat width.",
+    name: "Wide Grip Lat Pulldown", category: "compound", primaryMuscle: "lats", secondaryMuscles: ["biceps"], movementPattern: "vertical pull", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.", notes: "Lat width.",
     muscleHeadContributions: { lat_width: 1.0, biceps_long_head: 0.25 },
     variants: [
       variant({ name: "Medium-Wide Pulldown", equipmentType: "cable", loadingType: "cable" }),
@@ -279,7 +279,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Single Arm Lat Pulldown", category: "isolation", primaryMuscle: "lats", movementPattern: "vertical pull", equipment: "cable", repRangeMin: 10, repRangeMax: 12, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Lat isolation.",
+    name: "Single Arm Lat Pulldown", category: "isolation", primaryMuscle: "lats", movementPattern: "vertical pull", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Lat isolation.",
     muscleHeadContributions: { lat_width: 1.0 },
     variants: [
       variant({ name: "Kneeling Single-Arm Cable Pulldown", equipmentType: "cable", loadingType: "cable", unilateral: true }),
@@ -292,7 +292,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Chest Supported Row", category: "compound", primaryMuscle: "back thickness", secondaryMuscles: ["lats", "biceps"], movementPattern: "horizontal pull", equipment: "machine", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
+    name: "Chest Supported Row", category: "compound", primaryMuscle: "back thickness", secondaryMuscles: ["lats", "biceps"], movementPattern: "horizontal pull", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
     muscleHeadContributions: { back_thickness: 1.0, lat_width: 0.25, biceps_short_head: 0.25 },
     // Seated Cable Row already exists as its own separate slot below — not duplicated here.
     variants: [
@@ -308,7 +308,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Seated Cable Row", category: "compound", primaryMuscle: "back thickness", secondaryMuscles: ["lats", "biceps"], movementPattern: "horizontal pull", equipment: "cable", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
+    name: "Seated Cable Row", category: "compound", primaryMuscle: "back thickness", secondaryMuscles: ["lats", "biceps"], movementPattern: "horizontal pull", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 ~1 RIR, Set 2 technical failure.",
     muscleHeadContributions: { back_thickness: 1.0, lat_width: 0.25, biceps_short_head: 0.25 },
     // Chest Supported Row already exists as its own separate slot above — not duplicated here.
     // Lat-biased/high-elbow row variants are excluded (spec: they require separate specificity tags).
@@ -323,7 +323,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Shrugs", category: "isolation", primaryMuscle: "traps", movementPattern: "elevation", equipment: "dumbbell", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
+    name: "Shrugs", category: "isolation", primaryMuscle: "traps", movementPattern: "elevation", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
     muscleHeadContributions: { traps: 1.0 },
     variants: [
       variant({ name: "Seated Dumbbell Shrug", equipmentType: "dumbbell", loadingType: "free_weight" }),
@@ -339,7 +339,7 @@ export const EXERCISE_DATABASE = [
   }),
 
   exercise({
-    name: "Hammer Curl", category: "isolation", primaryMuscle: "biceps", secondaryMuscles: ["brachialis"], movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 10, repRangeMax: 12, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Brachialis / arm thickness.", volumeGroup: "brachialis",
+    name: "Hammer Curl", category: "isolation", primaryMuscle: "biceps", secondaryMuscles: ["brachialis"], movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure. Brachialis / arm thickness.", volumeGroup: "brachialis",
     // Brachioradialis secondary added per the Aesthetic Protocol v2 directive's stated target
     // for this exercise — additive contribution weight only, nothing else about the record changes.
     muscleHeadContributions: { brachialis: 1.0, biceps_short_head: 0.5, biceps_long_head: 0.25, brachioradialis: 0.5 },
@@ -354,7 +354,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "EZ Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 10, repRangeMax: 12, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
+    name: "EZ Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.",
     muscleHeadContributions: { biceps_short_head: 1.0, biceps_long_head: 0.5 },
     variants: [
       variant({ name: "Straight-Bar Cable Curl", equipmentType: "cable", loadingType: "cable" }),
@@ -368,7 +368,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Incline DB Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 8, repRangeMax: 12, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Biceps long head / stretched-position biceps. Sub: Bayesian Cable Curl / Preacher Curl / Cable Curl.",
+    name: "Incline DB Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Biceps long head / stretched-position biceps. Sub: Bayesian Cable Curl / Preacher Curl / Cable Curl.",
     muscleHeadContributions: { biceps_long_head: 1.0, biceps_short_head: 0.25 },
     variants: [
       variant({ name: "Bayesian Cable Curl", equipmentType: "cable", loadingType: "cable" }),
@@ -385,7 +385,7 @@ export const EXERCISE_DATABASE = [
   // unchanged. The new backlog spec explicitly supersedes the earlier "no variants" caution
   // for equipment options specifically, so equipment variants are now offered.
   exercise({
-    name: "Overhead Triceps Extension", category: "isolation", primaryMuscle: "triceps (long head)", movementPattern: "elbow extension", equipment: "cable", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Main long-head triceps builder — excellent stretch reported. The exercise itself must not be removed or replaced; equipment variants below only change today's implementation.",
+    name: "Overhead Triceps Extension", category: "isolation", primaryMuscle: "triceps (long head)", movementPattern: "elbow extension", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Main long-head triceps builder — excellent stretch reported. The exercise itself must not be removed or replaced; equipment variants below only change today's implementation.",
     muscleHeadContributions: { triceps_long_head: 1.0 },
     variants: [
       variant({ name: "Dual-Rope Overhead Extension", equipmentType: "cable", loadingType: "cable" }),
@@ -400,7 +400,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Reverse-Grip Bar Extension", category: "isolation", primaryMuscle: "triceps", movementPattern: "elbow extension", equipment: "cable/bar", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Direct triceps isolation movement, contraction / width support. Sub: Straight-Bar Pushdown / Single-Arm Reverse Pushdown.",
+    name: "Reverse-Grip Bar Extension", category: "isolation", primaryMuscle: "triceps", movementPattern: "elbow extension", equipment: "cable/bar", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Direct triceps isolation movement, contraction / width support. Sub: Straight-Bar Pushdown / Single-Arm Reverse Pushdown.",
     // Emphasis flipped to medial-head-primary per the Aesthetic Protocol v2 directive's stated
     // target for this exact exercise slot ("Triceps medial-head emphasis, secondary lateral head").
     muscleHeadContributions: { triceps_medial_head: 1.0, triceps_lateral_head: 0.5 },
@@ -414,7 +414,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Triceps Pushdown", category: "isolation", primaryMuscle: "triceps", movementPattern: "elbow extension", equipment: "cable", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Rope or straight bar — triceps width / stable contraction. Sub: Straight-Bar Pushdown / V-Bar Pushdown.",
+    name: "Triceps Pushdown", category: "isolation", primaryMuscle: "triceps", movementPattern: "elbow extension", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Rope or straight bar — triceps width / stable contraction. Sub: Straight-Bar Pushdown / V-Bar Pushdown.",
     muscleHeadContributions: { triceps_lateral_head: 1.0, triceps_medial_head: 0.5 },
     // Overhead extensions are deliberately not included here (spec: a lengthened-position
     // triceps movement is not automatically interchangeable with a pressdown).
@@ -431,7 +431,7 @@ export const EXERCISE_DATABASE = [
   }),
 
   exercise({
-    name: "Seated DB Lateral Raise", category: "isolation", primaryMuscle: "side delts", movementPattern: "abduction", equipment: "dumbbell", repRangeMin: 12, repRangeMax: 20, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Strict variation, low momentum, side delt tension over load — improves shoulder-to-waist ratio. Sub: Machine Lateral Raise / Lean-Away Cable Lateral Raise / Strict Cable Lateral Raise.",
+    name: "Seated DB Lateral Raise", category: "isolation", primaryMuscle: "side delts", movementPattern: "abduction", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Strict variation, low momentum, side delt tension over load — improves shoulder-to-waist ratio. Sub: Machine Lateral Raise / Lean-Away Cable Lateral Raise / Strict Cable Lateral Raise.",
     muscleHeadContributions: { lateral_delts: 1.0 },
     // Gym App Exercise Optionality update: the seated single-arm leaning dumbbell variation
     // is explicitly required as a lateral-delt option — added here as this slot's own
@@ -447,7 +447,7 @@ export const EXERCISE_DATABASE = [
   }),
 
   exercise({
-    name: "Wrist Curl", category: "isolation", primaryMuscle: "forearm flexors", movementPattern: "wrist flexion", equipment: "dumbbell", repRangeMin: 12, repRangeMax: 20, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Sub: Cable Wrist Curl / DB Wrist Curl.",
+    name: "Wrist Curl", category: "isolation", primaryMuscle: "forearm flexors", movementPattern: "wrist flexion", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Sub: Cable Wrist Curl / DB Wrist Curl.",
     muscleHeadContributions: { wrist_flexors: 1.0 },
     variants: [
       variant({ name: "Cable Wrist Curl", equipmentType: "cable", loadingType: "cable" }),
@@ -459,7 +459,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Reverse Wrist Curl", category: "isolation", primaryMuscle: "forearm extensors", movementPattern: "wrist extension", equipment: "dumbbell", repRangeMin: 12, repRangeMax: 20, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Forearm balance vs. Wrist Curl. Sub: Cable Reverse Wrist Curl / DB Reverse Wrist Curl.",
+    name: "Reverse Wrist Curl", category: "isolation", primaryMuscle: "forearm extensors", movementPattern: "wrist extension", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Forearm balance vs. Wrist Curl. Sub: Cable Reverse Wrist Curl / DB Reverse Wrist Curl.",
     muscleHeadContributions: { wrist_extensors: 1.0 },
     variants: [
       variant({ name: "Cable Reverse Wrist Curl", equipmentType: "cable", loadingType: "cable" }),
@@ -484,8 +484,8 @@ export const EXERCISE_DATABASE = [
   }),
 
   // Optional future exercises
-  exercise({ name: "Straight Arm Pulldown", category: "isolation", primaryMuscle: "lats", movementPattern: "shoulder extension", equipment: "cable", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { lat_width: 1.0 } }),
-  exercise({ name: "Cable Fly", category: "isolation", primaryMuscle: "chest", movementPattern: "horizontal adduction", equipment: "cable", repRangeMin: 12, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { chest_mid: 1.0, chest_lower: 0.25 } }),
+  exercise({ name: "Straight Arm Pulldown", category: "isolation", primaryMuscle: "lats", movementPattern: "shoulder extension", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { lat_width: 1.0 } }),
+  exercise({ name: "Cable Fly", category: "isolation", primaryMuscle: "chest", movementPattern: "horizontal adduction", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { chest_mid: 1.0, chest_lower: 0.25 } }),
   exercise({
     name: "Farmer's Carry", category: "compound", primaryMuscle: "traps", secondaryMuscles: ["forearms", "grip", "upper back", "core", "obliques", "glutes"], movementPattern: "carry", equipment: "dumbbell", repRangeMin: 4, repRangeMax: 6, targetRIRSet1: null, targetRIRSet2: null, failureRule: "2 sets, 4-6 lengths of the functional track per set.", notes: "Optional loaded hold finisher — grip / full forearm density / support strength. Distance-based: tracked in lengths of your configured Functional Track Length, not reps. Sub: Trap Bar Hold / Heavy Dumbbell Static Hold.", optional: true, volumeGroup: "grip", distanceBased: true,
     muscleHeadContributions: { traps: 0.5, brachioradialis: 0.5, wrist_flexors: 0.25, upper_back: 0.25 },
@@ -503,10 +503,10 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({ name: "Trap Bar Hold", category: "isolation", primaryMuscle: "traps", secondaryMuscles: ["forearms"], movementPattern: "isometric carry", equipment: "trap bar", repRangeMin: null, repRangeMax: null, targetRIRSet1: null, targetRIRSet2: null, failureRule: "2 sets, 20-45 sec.", notes: "Loaded hold finisher alternative to Farmer's Carry.", active: false, optional: true, volumeGroup: "grip", muscleHeadContributions: { traps: 0.5, brachioradialis: 0.5 } }),
-  exercise({ name: "Incline Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 10, repRangeMax: 12, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { biceps_long_head: 1.0, biceps_short_head: 0.25 } }),
-  exercise({ name: "Spider Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 10, repRangeMax: 12, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { biceps_short_head: 1.0, biceps_long_head: 0.25 } }),
+  exercise({ name: "Incline Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "dumbbell", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { biceps_long_head: 1.0, biceps_short_head: 0.25 } }),
+  exercise({ name: "Spider Curl", category: "isolation", primaryMuscle: "biceps", movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { biceps_short_head: 1.0, biceps_long_head: 0.25 } }),
   exercise({
-    name: "Reverse Curl", category: "isolation", primaryMuscle: "forearms", secondaryMuscles: ["biceps"], movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Brachioradialis / upper forearm / forearm thickness. Sub: EZ Reverse Curl / Cable Reverse Curl.", volumeGroup: "brachialis",
+    name: "Reverse Curl", category: "isolation", primaryMuscle: "forearms", secondaryMuscles: ["biceps"], movementPattern: "elbow flexion", equipment: "ez bar", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Set 1 0-1 RIR, Set 2 technical failure.", notes: "Brachioradialis / upper forearm / forearm thickness. Sub: EZ Reverse Curl / Cable Reverse Curl.", volumeGroup: "brachialis",
     // Brachialis + wrist-extensor secondary contributions added per the Aesthetic Protocol v2
     // directive's stated target for this exercise — additive weights only.
     muscleHeadContributions: { brachioradialis: 1.0, biceps_short_head: 0.25, brachialis: 0.5, wrist_extensors: 0.25 },
@@ -520,7 +520,7 @@ export const EXERCISE_DATABASE = [
       variant({ name: "Machine Reverse Curl", equipmentType: "selectorised machine", loadingType: "fixed_stack" })
     ]
   }),
-  exercise({ name: "Seated Calf Raise", category: "isolation", primaryMuscle: "calves", movementPattern: "plantarflexion", equipment: "machine", repRangeMin: 12, repRangeMax: 20, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { calves: 1.0 } }),
+  exercise({ name: "Seated Calf Raise", category: "isolation", primaryMuscle: "calves", movementPattern: "plantarflexion", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", active: false, optional: true, muscleHeadContributions: { calves: 1.0 } }),
 
   // Aesthetic Protocol v2 Deterministic Training Rulebook directive — genuinely new exercise
   // slots with no existing matching database record (checked against every current name,
@@ -528,7 +528,7 @@ export const EXERCISE_DATABASE = [
   // as an existing exercise/variant of Leg Curl and Rear Delt Fly respectively, so those are
   // reused rather than duplicated here).
   exercise({
-    name: "Leg Extension", category: "isolation", primaryMuscle: "quads", movementPattern: "knee extension", equipment: "machine", repRangeMin: 10, repRangeMax: 15, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Stable shortened-position quad work, including rectus femoris and vasti.",
+    name: "Leg Extension", category: "isolation", primaryMuscle: "quads", movementPattern: "knee extension", equipment: "machine", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure.", notes: "Stable shortened-position quad work, including rectus femoris and vasti.",
     muscleHeadContributions: { quads: 1.0 },
     variants: [
       variant({ name: "Selectorised Leg Extension", equipmentType: "selectorised machine", loadingType: "fixed_stack" }),
@@ -537,7 +537,7 @@ export const EXERCISE_DATABASE = [
     ]
   }),
   exercise({
-    name: "Hanging Leg Raise", category: "isolation", primaryMuscle: "core", secondaryMuscles: ["hip flexors"], movementPattern: "hip flexion", equipment: "bodyweight", repRangeMin: 8, repRangeMax: 15, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Controlled repetitions, avoid swinging.", notes: "Direct core training without excessive spinal loading.",
+    name: "Hanging Leg Raise", category: "isolation", primaryMuscle: "core", secondaryMuscles: ["hip flexors"], movementPattern: "hip flexion", equipment: "bodyweight", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 1, targetRIRSet2: 0, failureRule: "Controlled repetitions, avoid swinging.", notes: "Direct core training without excessive spinal loading.",
     muscleHeadContributions: { core: 1.0 },
     variants: [
       variant({ name: "Captain's Chair Leg Raise", equipmentType: "captain's chair", loadingType: "bodyweight" }),
@@ -985,50 +985,50 @@ function progExercise(name, reps, note, sets = null) {
 export const DEFAULT_TRAINING_PROGRAM = {
   "Day 1 - Upper Width": [
     progExercise("Incline DB Press", "6-10", "Set 1: 1 RIR | Set 2: technical failure"),
-    progExercise("Neutral Grip Lat Pulldown", "8-12", "Weighted pull-up replacement"),
-    progExercise("Chest Supported Row", "8-12", "Upper back thickness"),
-    progExercise("Cable Lateral Raise", "12-15", "Both sets to technical failure"),
-    progExercise("Face Pull", "12-15", "Rear delts / shoulder health"),
-    progExercise("Hammer Curl", "10-12", "Brachialis / arm thickness")
+    progExercise("Neutral Grip Lat Pulldown", "6-10", "Weighted pull-up replacement"),
+    progExercise("Chest Supported Row", "6-10", "Upper back thickness"),
+    progExercise("Cable Lateral Raise", "6-10", "Both sets to technical failure"),
+    progExercise("Face Pull", "6-10", "Rear delts / shoulder health"),
+    progExercise("Hammer Curl", "6-10", "Brachialis / arm thickness")
   ],
   "Day 2 - Lower Mass": [
     progExercise("Hack Squat", "6-10", "Quads / total leg size"),
-    progExercise("Romanian Deadlift", "8-10", "Hamstrings / glutes"),
-    progExercise("Leg Press", "10-15", "High-output leg mass"),
-    progExercise("Leg Curl", "10-15", "Both sets to technical failure"),
-    progExercise("Standing Calf Raise", "12-20", "Controlled stretch and squeeze")
+    progExercise("Romanian Deadlift", "6-10", "Hamstrings / glutes"),
+    progExercise("Leg Press", "6-10", "High-output leg mass"),
+    progExercise("Leg Curl", "6-10", "Both sets to technical failure"),
+    progExercise("Standing Calf Raise", "6-10", "Controlled stretch and squeeze")
   ],
   "Day 3 - Push": [
     progExercise("Smith Incline Press", "6-10", "Upper chest priority"),
-    progExercise("Seated DB Shoulder Press", "8-10", "Shoulder mass"),
-    progExercise("Machine Chest Press", "8-12", "Safe failure pressing"),
-    progExercise("Cable Lateral Raise", "12-15", "Width builder"),
-    progExercise("Overhead Triceps Extension", "10-15", "Long-head triceps — main long-head builder, excellent stretch")
+    progExercise("Seated DB Shoulder Press", "6-10", "Shoulder mass"),
+    progExercise("Machine Chest Press", "6-10", "Safe failure pressing"),
+    progExercise("Cable Lateral Raise", "6-10", "Width builder"),
+    progExercise("Overhead Triceps Extension", "6-10", "Long-head triceps — main long-head builder, excellent stretch")
   ],
   "Day 4 - Pull": [
-    progExercise("Wide Grip Lat Pulldown", "8-12", "Lat width"),
-    progExercise("Seated Cable Row", "8-12", "Mid-back thickness"),
-    progExercise("Shrugs", "10-15", "Traps"),
-    progExercise("Rear Delt Fly", "12-15", "Rear delts"),
-    progExercise("EZ Curl", "10-12", "Biceps")
+    progExercise("Wide Grip Lat Pulldown", "6-10", "Lat width"),
+    progExercise("Seated Cable Row", "6-10", "Mid-back thickness"),
+    progExercise("Shrugs", "6-10", "Traps"),
+    progExercise("Rear Delt Fly", "6-10", "Rear delts"),
+    progExercise("EZ Curl", "6-10", "Biceps")
   ],
   "Day 5 - Specialisation": [
-    progExercise("Incline DB Press", "8-12", "Upper chest frequency"),
-    progExercise("Single Arm Lat Pulldown", "10-12", "Lat isolation"),
-    progExercise("Cable Lateral Raise", "12-15", "Side delt priority"),
-    progExercise("Close Grip Chest Press", "8-12", "Triceps / pressing power (indirect triceps)"),
+    progExercise("Incline DB Press", "6-10", "Upper chest frequency"),
+    progExercise("Single Arm Lat Pulldown", "6-10", "Lat isolation"),
+    progExercise("Cable Lateral Raise", "6-10", "Side delt priority"),
+    progExercise("Close Grip Chest Press", "6-10", "Triceps / pressing power (indirect triceps)"),
     progExercise("Manual Neck Isometrics", "3 x 20-30 sec", "Home-based alternative")
   ],
   "Day 6 - Arm + Forearm + Delt Specialisation": [
-    progExercise("Incline DB Curl", "8-12", "Biceps long head / stretched biceps. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Bayesian Cable Curl / Preacher Curl / Cable Curl"),
-    progExercise("Hammer Curl", "10-12", "Brachialis / brachioradialis / arm width. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Rope Hammer Curl / Cross-Body Hammer Curl"),
-    progExercise("Reverse Curl", "10-15", "Brachioradialis / upper forearm / forearm thickness. Set 1: 0-1 RIR | Set 2: technical failure. Sub: EZ Reverse Curl / Cable Reverse Curl"),
-    progExercise("Overhead Triceps Extension", "10-15", "Triceps long head in stretched position. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Rope Overhead Extension / DB Overhead Extension"),
-    progExercise("Reverse-Grip Bar Extension", "10-15", "Triceps contraction / width support. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Straight-Bar Pushdown / Single-Arm Reverse Pushdown"),
-    progExercise("Triceps Pushdown", "12-15", "Rope or cable pushdown — triceps width / stable contraction. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Straight-Bar Pushdown / V-Bar Pushdown"),
-    progExercise("Seated DB Lateral Raise", "12-20", "Side delts / shoulder width for shoulder-to-waist ratio. Set 1: 0-1 RIR | Set 2: technical failure. Strict, low momentum. Sub: Machine Lateral Raise / Lean-Away Cable Lateral Raise / Strict Cable Lateral Raise"),
-    progExercise("Wrist Curl", "12-20", "Forearm flexors. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Cable Wrist Curl / DB Wrist Curl"),
-    progExercise("Reverse Wrist Curl", "12-20", "Forearm extensors / forearm balance. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Cable Reverse Wrist Curl / DB Reverse Wrist Curl"),
+    progExercise("Incline DB Curl", "6-10", "Biceps long head / stretched biceps. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Bayesian Cable Curl / Preacher Curl / Cable Curl"),
+    progExercise("Hammer Curl", "6-10", "Brachialis / brachioradialis / arm width. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Rope Hammer Curl / Cross-Body Hammer Curl"),
+    progExercise("Reverse Curl", "6-10", "Brachioradialis / upper forearm / forearm thickness. Set 1: 0-1 RIR | Set 2: technical failure. Sub: EZ Reverse Curl / Cable Reverse Curl"),
+    progExercise("Overhead Triceps Extension", "6-10", "Triceps long head in stretched position. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Rope Overhead Extension / DB Overhead Extension"),
+    progExercise("Reverse-Grip Bar Extension", "6-10", "Triceps contraction / width support. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Straight-Bar Pushdown / Single-Arm Reverse Pushdown"),
+    progExercise("Triceps Pushdown", "6-10", "Rope or cable pushdown — triceps width / stable contraction. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Straight-Bar Pushdown / V-Bar Pushdown"),
+    progExercise("Seated DB Lateral Raise", "6-10", "Side delts / shoulder width for shoulder-to-waist ratio. Set 1: 0-1 RIR | Set 2: technical failure. Strict, low momentum. Sub: Machine Lateral Raise / Lean-Away Cable Lateral Raise / Strict Cable Lateral Raise"),
+    progExercise("Wrist Curl", "6-10", "Forearm flexors. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Cable Wrist Curl / DB Wrist Curl"),
+    progExercise("Reverse Wrist Curl", "6-10", "Forearm extensors / forearm balance. Set 1: 0-1 RIR | Set 2: technical failure. Sub: Cable Reverse Wrist Curl / DB Reverse Wrist Curl"),
     progExercise("Farmer's Carry", "2 x 4-6 lengths", "Optional loaded hold finisher — grip / full forearm density / support strength. Distance-based (lengths of your Functional Track Length, set in More > Gym Profile), not reps. Remove this row in the Program Editor if the session runs long. Sub: Trap Bar Hold / Heavy Dumbbell Static Hold")
   ]
 };
@@ -1063,55 +1063,55 @@ export const DEFAULT_TRAINING_PROGRAM = {
 export const AESTHETIC_PROTOCOL_V2_PROGRAM = {
   "Day 1 - Upper A": [
     progExercise("Incline DB Press", "6-10", "Upper chest / clavicular fibres. Secondary: front delts, triceps. Upper-chest hypertrophy with free-weight stability demand and deep loaded stretch.", 4),
-    progExercise("Neutral Grip Lat Pulldown", "8-12", "Lats / width. Secondary: biceps, brachialis. Heavy bilateral vertical pulling with a lat-biased elbow path.", 4),
-    progExercise("Chest Supported Row", "8-12", "Mid-back / rhomboids. Secondary: lats, rear delts, biceps. Mid-back thickness with reduced lower-back fatigue.", 2),
-    progExercise("Cable Lateral Raise", "10-15", "Lateral delts. Shoulder-width development with consistent cable tension.", 4),
-    progExercise("Face Pull", "12-15", "Rear delts. Secondary: external rotators, upper back. Rear-delt stimulus with scapular control and external rotation.", 2)
+    progExercise("Neutral Grip Lat Pulldown", "6-10", "Lats / width. Secondary: biceps, brachialis. Heavy bilateral vertical pulling with a lat-biased elbow path.", 4),
+    progExercise("Chest Supported Row", "6-10", "Mid-back / rhomboids. Secondary: lats, rear delts, biceps. Mid-back thickness with reduced lower-back fatigue.", 2),
+    progExercise("Cable Lateral Raise", "6-10", "Lateral delts. Shoulder-width development with consistent cable tension.", 4),
+    progExercise("Face Pull", "6-10", "Rear delts. Secondary: external rotators, upper back. Rear-delt stimulus with scapular control and external rotation.", 2)
   ],
   "Day 2 - Lower A": [
     progExercise("Hack Squat", "6-10", "Quads. Secondary: glutes. Main heavy knee-dominant hypertrophy movement.", 4),
-    progExercise("Leg Curl", "8-12", "Seated Leg Curl — hamstrings through knee flexion. Direct hamstring work without adding another hip-dominant compound.", 2),
-    progExercise("Leg Extension", "10-15", "Quads, including rectus femoris and vasti. Stable shortened-position quad work after the main compound.", 2),
-    progExercise("Standing Calf Raise", "10-20", "Gastrocnemius. Secondary: soleus. First weekly direct calf exposure.", 3),
-    progExercise("Rear Delt Fly", "12-15", "Reverse Pec Deck — rear delts. Direct rear-delt horizontal abduction with minimal systemic fatigue. Intentionally low-fatigue, distinct from Day 1 face pulls.", 2)
+    progExercise("Leg Curl", "6-10", "Seated Leg Curl — hamstrings through knee flexion. Direct hamstring work without adding another hip-dominant compound.", 2),
+    progExercise("Leg Extension", "6-10", "Quads, including rectus femoris and vasti. Stable shortened-position quad work after the main compound.", 2),
+    progExercise("Standing Calf Raise", "6-10", "Gastrocnemius. Secondary: soleus. First weekly direct calf exposure.", 3),
+    progExercise("Rear Delt Fly", "6-10", "Reverse Pec Deck — rear delts. Direct rear-delt horizontal abduction with minimal systemic fatigue. Intentionally low-fatigue, distinct from Day 1 face pulls.", 2)
   ],
   "Day 3 - Upper B": [
-    progExercise("Machine Chest Press", "8-12", "Mid chest. Secondary: front delts, triceps. Stable chest-thickness work without repeating incline pressing.", 4),
-    progExercise("Seated Cable Row", "8-12", "Mid-back. Secondary: lats, biceps. Second weekly mid-back exposure using a different resistance profile.", 2),
+    progExercise("Machine Chest Press", "6-10", "Mid chest. Secondary: front delts, triceps. Stable chest-thickness work without repeating incline pressing.", 4),
+    progExercise("Seated Cable Row", "6-10", "Mid-back. Secondary: lats, biceps. Second weekly mid-back exposure using a different resistance profile.", 2),
     // Rear-delt relocation (Gym App Exercise Optionality update, Section 5): the direct
     // rear-delt slot moved to Day 6 - Arms and Forearms. Reverse Curl (2-set brachioradialis
     // isolation, matching set-count/duration and non-duplicative of this day's existing
     // biceps/triceps work) fills the vacated slot as the one-for-one exchange.
-    progExercise("Reverse Curl", "10-15", "Brachioradialis. Secondary: brachialis, forearm extensors. Relocated from Day 6 to fill the slot vacated by the rear-delt exercise.", 2),
-    progExercise("EZ Curl", "8-12", "EZ-Bar Curl — biceps. First direct biceps exposure.", 4),
-    progExercise("Reverse-Grip Bar Extension", "10-15", "Reverse-Grip Cable Triceps Extension — triceps medial-head emphasis. Secondary: lateral head. First direct triceps exposure with lower joint stress.", 4)
+    progExercise("Reverse Curl", "6-10", "Brachioradialis. Secondary: brachialis, forearm extensors. Relocated from Day 6 to fill the slot vacated by the rear-delt exercise.", 2),
+    progExercise("EZ Curl", "6-10", "EZ-Bar Curl — biceps. First direct biceps exposure.", 4),
+    progExercise("Reverse-Grip Bar Extension", "6-10", "Reverse-Grip Cable Triceps Extension — triceps medial-head emphasis. Secondary: lateral head. First direct triceps exposure with lower joint stress.", 4)
   ],
   "Day 4 - Lower B": [
     progExercise("Romanian Deadlift", "6-10", "Hamstrings in the lengthened position. Secondary: glutes, spinal erectors. Main hip-hinge hypertrophy movement.", 4),
-    progExercise("Leg Press", "10-15", "Quads. Secondary: glutes. Second weekly quad exposure with a different resistance profile from hack squats.", 2),
-    progExercise("Standing Calf Raise", "10-20", "Gastrocnemius. Secondary: soleus. Second weekly calf exposure.", 3),
-    progExercise("Hanging Leg Raise", "8-15", "Abdominal musculature. Secondary: hip flexors. Direct core training without excessive spinal loading. Controlled repetitions.", 2)
+    progExercise("Leg Press", "6-10", "Quads. Secondary: glutes. Second weekly quad exposure with a different resistance profile from hack squats.", 2),
+    progExercise("Standing Calf Raise", "6-10", "Gastrocnemius. Secondary: soleus. Second weekly calf exposure.", 3),
+    progExercise("Hanging Leg Raise", "6-10", "Abdominal musculature. Secondary: hip flexors. Direct core training without excessive spinal loading. Controlled repetitions.", 2)
   ],
   "Day 5 - Upper C": [
     progExercise("Smith Incline Press", "6-10", "Upper chest / clavicular fibres. Secondary: front delts, triceps. Stable high-tension upper-chest overload.", 4),
-    progExercise("Single Arm Lat Pulldown", "8-12", "Single-Arm Lat Pulldown, per side. Lats. Unilateral lat work with controlled elbow-to-hip path.", 2),
-    progExercise("Wide Grip Lat Pulldown", "8-12", "Upper-lat and back-width contribution. Secondary: biceps. Completes the second weekly lat exposure with a different pull orientation.", 2),
-    progExercise("Cable Lateral Raise", "10-15", "Lateral delts. Second weekly shoulder-width exposure.", 4),
-    progExercise("Shrugs", "10-15", "Dumbbell Shrug — upper traps. Maintain balanced trap development without making traps a visual priority.", 2),
+    progExercise("Single Arm Lat Pulldown", "6-10", "Single-Arm Lat Pulldown, per side. Lats. Unilateral lat work with controlled elbow-to-hip path.", 2),
+    progExercise("Wide Grip Lat Pulldown", "6-10", "Upper-lat and back-width contribution. Secondary: biceps. Completes the second weekly lat exposure with a different pull orientation.", 2),
+    progExercise("Cable Lateral Raise", "6-10", "Lateral delts. Second weekly shoulder-width exposure.", 4),
+    progExercise("Shrugs", "6-10", "Dumbbell Shrug — upper traps. Maintain balanced trap development without making traps a visual priority.", 2),
     progExercise("Manual Neck Isometrics", "3 x 20-30 sec", "Neck flexors, extensors and lateral flexors. Controlled neck development without excessive trap emphasis.", 2)
   ],
   "Day 6 - Arms and Forearms": [
-    progExercise("Incline DB Curl", "8-12", "Incline Dumbbell Curl — biceps long head. Lengthened-position long-head hypertrophy.", 4),
-    progExercise("Hammer Curl", "8-12", "Brachialis. Secondary: brachioradialis. Increase upper-arm thickness beneath the biceps.", 2),
+    progExercise("Incline DB Curl", "6-10", "Incline Dumbbell Curl — biceps long head. Lengthened-position long-head hypertrophy.", 4),
+    progExercise("Hammer Curl", "6-10", "Brachialis. Secondary: brachioradialis. Increase upper-arm thickness beneath the biceps.", 2),
     // Rear-delt relocation (Gym App Exercise Optionality update, Section 5): receives the
     // direct rear-delt slot vacated on Day 3 - Upper B, in exchange for Reverse Curl moving
     // there. Same 2-set count and low-fatigue isolation profile, so this day's exercise count
     // and approximate duration stay balanced.
-    progExercise("Rear Delt Fly", "12-15", "Reverse Pec Deck — rear delts. Relocated from Day 3 - Upper B; no longer duplicated there.", 2),
-    progExercise("Overhead Triceps Extension", "8-12", "Overhead Cable Triceps Extension — triceps long head. Lengthened-position long-head hypertrophy.", 4),
-    progExercise("Triceps Pushdown", "10-15", "Rope Triceps Pushdown — triceps lateral head. Secondary: medial head. Shortened-position triceps work and visible outer-arm thickness.", 4),
-    progExercise("Wrist Curl", "12-20", "Wrist flexors. Increase flexor mass on the underside of the forearm.", 4),
-    progExercise("Reverse Wrist Curl", "12-20", "Wrist extensors. Increase extensor thickness and balance forearm development.", 4)
+    progExercise("Rear Delt Fly", "6-10", "Reverse Pec Deck — rear delts. Relocated from Day 3 - Upper B; no longer duplicated there.", 2),
+    progExercise("Overhead Triceps Extension", "6-10", "Overhead Cable Triceps Extension — triceps long head. Lengthened-position long-head hypertrophy.", 4),
+    progExercise("Triceps Pushdown", "6-10", "Rope Triceps Pushdown — triceps lateral head. Secondary: medial head. Shortened-position triceps work and visible outer-arm thickness.", 4),
+    progExercise("Wrist Curl", "6-10", "Wrist flexors. Increase flexor mass on the underside of the forearm.", 4),
+    progExercise("Reverse Wrist Curl", "6-10", "Wrist extensors. Increase extensor thickness and balance forearm development.", 4)
   ]
 };
 

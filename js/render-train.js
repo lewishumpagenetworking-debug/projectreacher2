@@ -16,6 +16,7 @@ import { isCustomSessionDay, customSessionIdFromDay, getCustomSession } from "./
 import { selectedVariantIdFor, variantDisplayName } from "./render-exercise-variants.js";
 import { CARDIO_DAY_VALUE, CARDIO_FINISHER_AFTER_DAY } from "./cardio.js";
 import { renderCardioDay, renderCardioFinisher } from "./render-cardio.js";
+import { buildProgressionAlert, sendNtfyNow, appUrl } from "./ntfy.js";
 
 const refreshAll = () => window.dispatchEvent(new CustomEvent("reacher:refresh"));
 
@@ -914,6 +915,9 @@ export function saveWorkout() {
   updateDraftStatusUI("workoutSaved");
   setTimeout(() => updateDraftStatusUI("clean"), 2500);
   if (summary) showOperationComplete(summary);
+  // ntfy heads-up when a lift just earned a load increase (no-op unless switched on).
+  const saved = getData();
+  sendNtfyNow(saved, buildProgressionAlert(saved, saved.workouts.at(-1), { clickUrl: appUrl() }));
 }
 
 function handleToggleGuide(toggle) {
