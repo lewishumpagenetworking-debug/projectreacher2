@@ -29,6 +29,7 @@ import {
 } from "./render-more.js";
 import { renderHistoricalImport } from "./historical.js";
 import { initSync, onSyncStatusChange, syncNow, cloudSignIn, cloudSignUp, cloudSignOut } from "./sync.js";
+import { setupAuthGate } from "./auth-gate.js";
 import { estimateMeal, saveMeal, renderMealTracking, syncMealsToDailyNutrition, setupMealEventDelegation, saveFoodTemplateFromCurrentMeal, savePreWorkoutLog, savePostWorkoutLog, renderPreWorkoutReadinessGate, renderPrePostWorkoutHistory, renderTrainingNutritionCorrelation, logPreWorkoutReadinessChoice } from "./render-meals.js";
 import { setupNavDrawer, updateMobilePageTitle } from "./nav-drawer.js";
 import { renderAllVisuals, setupVisualsEventDelegation } from "./render-visuals.js";
@@ -348,6 +349,8 @@ async function clearAppCacheAndReload() {
   window.location.replace(url.toString());
 }
 
+// Lock screen first, so a failure further down can never expose the app unlocked.
+setupAuthGate();
 migrateData();
 setupNav();
 setupNavDrawer();
@@ -403,5 +406,25 @@ function setupDashboardGroups() {
       const now = [...document.querySelectorAll("details.dash-group[open]")].map(d => d.dataset.dashGroup);
       try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* storage unavailable */ }
     });
+  });
+}
+
+// Installable app + automatic updates (sw.js). When a new service worker takes over,
+// reload once so the newest version is what's on screen.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      // Check for a new version whenever the app comes back to the foreground.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
+    }).catch(err => console.warn("[Project Reacher] Service worker registration failed", err));
   });
 }

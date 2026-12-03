@@ -239,3 +239,71 @@ details[open] > :not(summary) { animation: bp-rise 0.3s var(--ease) both; }
   margin: 0;
   color: var(--text);
 }
+
+/* ---------- Sign-in gate ---------- */
+body.locked .app { display: none !important; }
+body.locked { overflow: hidden; }
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201, 168, 76, 0.14) 0%, transparent 70%),
+    var(--bg);
+}
+.auth-gate-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 14px;
+  padding: 28px 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+  animation: bp-rise 0.5s var(--ease) both;
+}
+.auth-gate-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.auth-gate-card h1 { font-size: 46px; margin: 4px 0 18px; }
+.auth-gate-card h1 span { color: var(--accent); }
+.auth-gate-card form { display: flex; flex-direction: column; gap: 12px; }
+.auth-gate-card label { display: flex; flex-direction: column; gap: 6px; }
+.auth-gate-card input { width: 100%; }
+.auth-gate-card button[type="submit"] {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.auth-gate-card .link-button { align-self: center; font-size: 13px; }
+.auth-gate-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  color: #f2b8b0;
+  font-size: 13px;
+}
+.auth-gate-loading { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.auth-gate-spinner {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line-hi);
+  border-top-color: var(--accent);
+  animation: bp-spin 0.8s linear infinite;
+  flex: none;
+}
+@keyframes bp-spin { to { transform: rotate(360deg); } }

@@ -4,14 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Aesthetic Protocol</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="blueprint.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Reacher" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
 </head>
-<body>
+<body class="locked">
+  <!-- Sign-in gate (js/auth-gate.js): nothing in .app is shown until the account is signed in
+       and the cloud copy has been loaded. -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
+    <div class="auth-gate-card">
+      <p class="eyebrow">Physique Development System</p>
+      <h1 id="authGateTitle">Aesthetic <span>Protocol</span></h1>
+      <div id="authGateLoading" class="auth-gate-loading">
+        <div class="auth-gate-spinner" aria-hidden="true"></div>
+        <p id="authGateLoadingText" class="small">Checking your account…</p>
+      </div>
+      <form id="authGateForm" hidden autocomplete="on">
+        <p class="small">Sign in to open your training log.</p>
+        <label>Email <input id="authGateEmail" type="email" autocomplete="username" required></label>
+        <label>Password <input id="authGatePassword" type="password" autocomplete="current-password" required></label>
+        <p id="authGateError" class="auth-gate-error" role="alert" hidden></p>
+        <button type="submit" id="authGateSubmit">Sign In</button>
+        <button type="button" id="authGateCreate" class="link-button">First time here? Create an account</button>
+      </form>
+    </div>
+  </div>
   <div class="app">
     <header>
       <button id="menuBtn" class="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">

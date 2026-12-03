@@ -25,7 +25,14 @@ let state = {
   userId: null,
   userEmail: null,
   lastSyncedAt: null,
-  lastError: null
+  lastError: null,
+  // Sign-in gate (js/auth-gate.js): authChecked flips once the stored session has been
+  // looked up; dataLoaded once this session's first cloud pull has been merged in, so the
+  // app is only shown with the cloud copy already applied. offlineSession is set when the
+  // Supabase client can't load (no network) but this browser still holds a signed-in session.
+  authChecked: !isCloudConfigured(),
+  dataLoaded: false,
+  offlineSession: false
 };
 const listeners = new Set();
 let pushTimer = null;
@@ -152,6 +159,7 @@ async function runRound() {
         window.dispatchEvent(new CustomEvent("reacher:remote-applied"));
       }
       writeSyncBase(merged);
+      if (!state.dataLoaded) setState({ dataLoaded: true });
     } else {
       rerunRequested = true;
     }
@@ -208,7 +216,14 @@ export async function cloudSignIn(email, password) {
 
 export async function cloudSignOut() {
   await signOut();
-  setState({ status: STATUS.SIGNED_OUT, userId: null, userEmail: null });
+  setState({ status: STATUS.SIGNED_OUT, userId: null, userEmail: null, dataLoaded: false, offlineSession: false });
+}
+
+// Supabase keeps the signed-in session in localStorage under "sb-<project>-auth-token".
+function hasStoredSession() {
+  try {
+    return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k) && localStorage.getItem(k));
+  } catch { return false; }
 }
 
 export async function initSync() {
@@ -232,20 +247,29 @@ export async function initSync() {
     if (state.userId) setState({ status: STATUS.OFFLINE });
   });
 
-  const session = await getSession().catch(() => null);
+  let session = null;
+  let clientFailed = false;
+  try { session = await getSession(); } catch { clientFailed = true; }
   if (session?.user) {
-    setState({ status: STATUS.SYNCING, userId: session.user.id, userEmail: session.user.email });
+    setState({ status: STATUS.SYNCING, userId: session.user.id, userEmail: session.user.email, authChecked: true });
     await pullAndMerge();
+  } else if (clientFailed && hasStoredSession()) {
+    // No network to load Supabase, but this device is signed in: open on the local copy.
+    setState({ status: STATUS.OFFLINE, offlineSession: true, authChecked: true });
+    pendingPushWhileOffline = true;
+    window.addEventListener("online", () => location.reload(), { once: true });
+    return;
   } else {
-    setState({ status: STATUS.SIGNED_OUT });
+    setState({ status: STATUS.SIGNED_OUT, authChecked: true });
   }
 
   onAuthStateChange(async (session) => {
     if (session?.user) {
+      if (state.userId === session.user.id && state.dataLoaded) return; // token refresh
       setState({ userId: session.user.id, userEmail: session.user.email });
       await pullAndMerge();
     } else {
-      setState({ status: STATUS.SIGNED_OUT, userId: null, userEmail: null });
+      setState({ status: STATUS.SIGNED_OUT, userId: null, userEmail: null, dataLoaded: false, offlineSession: false });
     }
   });
 }
