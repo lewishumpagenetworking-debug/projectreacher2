@@ -11,12 +11,26 @@ export function isCloudConfigured() {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 }
 
-// Loaded from a CDN only on first real use, and only when configured — so an
+// The Supabase client ships with the app (vendor/), so sign-in never depends on a
+// third-party CDN being reachable. Loaded on first use as a classic script (UMD build),
+// which sets window.supabase.
+function loadSupabaseLibrary() {
+  if (window.supabase?.createClient) return Promise.resolve(window.supabase);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = new URL("../vendor/supabase-js-2.49.4.js", import.meta.url).href;
+    script.onload = () => window.supabase?.createClient ? resolve(window.supabase) : reject(new Error("Supabase library failed to initialise."));
+    script.onerror = () => { script.remove(); reject(new Error("Couldn't load the sign-in library. Check your connection and try again.")); };
+    document.head.appendChild(script);
+  });
+}
+
+// Loaded only on first real use, and only when configured — so an
 // unconfigured or fully-offline app never attempts this fetch.
 async function getClient() {
   if (!isCloudConfigured()) return null;
   if (!clientPromise) {
-    clientPromise = import("https://esm.sh/@supabase/supabase-js@2.49.4").then(({ createClient }) =>
+    clientPromise = loadSupabaseLibrary().then(({ createClient }) =>
       createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         auth: { persistSession: true, autoRefreshToken: true }
       })

@@ -80,6 +80,7 @@ async function submitCode(e) {
     const msg = err?.message || String(err);
     if (/invalid/i.test(msg)) showCodeForm("Wrong code. Try again.");
     else if (/rate|too many/i.test(msg)) showCodeForm("Too many tries. Wait a few minutes, then try again.");
+    else if (/failed to fetch|network/i.test(msg)) showCodeForm("Couldn't reach the server. Check your connection and try again.");
     else showCodeForm(`Couldn't unlock: ${msg}`);
   }
 }
