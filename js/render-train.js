@@ -6,6 +6,7 @@ import {
 } from "./calculations.js";
 import { getData, saveData, uid, DEFAULT_SESSION_REVIEW } from "./data.js";
 import { metricLabel } from "./metric-info.js";
+import { findVariant } from "./program.js";
 import { showMissionStart, celebrateSetRow, celebrateExerciseComplete, showOperationComplete, formatVolumeComparison } from "./reward-system.js";
 import { getSessionNutritionForDay } from "./session-nutrition.js";
 import { renderSavedWorkoutSessionNutrition } from "./render-session-nutrition.js";
@@ -80,6 +81,37 @@ function totalVolume(entry) {
 function formatSet(e) {
   if (!e) return "no data yet";
   return `${e.set1Weight ?? "-"}kg×${e.set1Reps ?? "-"}, ${e.set2Weight ?? "-"}kg×${e.set2Reps ?? "-"}`;
+}
+
+/**
+ * The one decision the lifter needs per exercise: what to do today, from the live
+ * progression status of the last logged session. Display only, never changes data.
+ */
+function todayCall(nextSession, last, def, isDistanceBased) {
+  const unit = isDistanceBased ? "lengths" : "reps";
+  const min = def?.repRangeMin, max = def?.repRangeMax;
+  const range = min != null && max != null ? `${min}-${max} ${unit}` : null;
+  if (!last) {
+    return { tone: "new", title: "Set your baseline", detail: range ? `Pick a weight you can do for ${range} with clean form, and log both sets.` : "Log both sets so next time has something to beat." };
+  }
+  const w = last.set1Weight;
+  const status = nextSession?.status;
+  if (status === "Increase Load") {
+    return { tone: "up", title: `Add weight${w ? `: go above ${w}kg` : ""}`, detail: `Both sets reached ${max} ${unit} with good form last time. Go heavier and build back up from ${min}.` };
+  }
+  if (status === "Pain Review") return { tone: "down", title: "Check the pain first", detail: nextSession.reason };
+  if (status === "Reduce Load") return { tone: "down", title: "Drop the weight a little", detail: nextSession.reason };
+  if (["Improve Form", "Improve ROM", "Improve Tempo"].includes(status)) {
+    return { tone: "hold", title: `Same weight${w ? ` (${w}kg)` : ""}, cleaner reps`, detail: nextSession.reason };
+  }
+  const bothAtTop = max != null && Number(last.set1Reps) >= max && Number(last.set2Reps) >= max;
+  return {
+    tone: "hold",
+    title: `Same weight${w ? ` (${w}kg)` : ""}, beat ${last.set1Reps ?? "-"} / ${last.set2Reps ?? "-"} ${unit}`,
+    detail: bothAtTop
+      ? "You hit the top of the range. Rate your form 4 or 5 this time and the app will tell you to add weight."
+      : (max != null ? `Push both sets toward ${max}. Once both reach ${max} with form 4+, add weight.` : "")
+  };
 }
 
 /** Farmer's Carry-only display: shows weight-per-hand × lengths and the resulting distance. */
@@ -228,10 +260,6 @@ export function renderWorkoutForm(data) {
     const nextSession = history.lastSession
       ? exerciseProgressionStatus(history.lastSession, exerciseDef, { previousEntry: history.previousWeek, readiness, mealCompliance })
       : null;
-    const recBadge = nextSession
-      ? `<span class="badge ${nextSession.status === "Increase Load" ? "status-on-target" : ["Pain Review", "Reduce Load"].includes(nextSession.status) ? "status-under" : ""}">NEXT SESSION: ${esc(nextSession.status)}</span>`
-      : "";
-    const reasonLine = nextSession ? `<p class="small">Reason: ${esc(nextSession.reason)}</p>` : "";
     // Non-blocking context only (Gym App spec Part 1) — readiness/nutrition never change
     // nextSession.status or .reason above; this is shown separately, purely informational.
     const contextNotesLines = nextSession?.contextNotes?.length
@@ -266,8 +294,15 @@ export function renderWorkoutForm(data) {
     const substitutionBadge = effective.isSubstituted
       ? `<p class="small important-note-banner">Substituted for this workout only — planned: ${esc(plannedName)}. Sets save under ${esc(effectiveName)}'s own history.</p>` : "";
 
+    const call = todayCall(nextSession, history.lastSession, exerciseDef, isDistanceBased);
+    const isBodyweight = findVariant(exerciseDef, selectedVariantId)?.loadingType === "bodyweight";
+    const lastSet = history.lastSession || {};
+    const ph = (v, fallback) => esc(v != null && v !== "" && v !== 0 ? `last ${v}` : fallback);
+    const lastW1 = ph(lastSet.set1Weight, "kg"), lastR1 = ph(lastSet.set1Reps, isDistanceBased ? "lengths" : "reps");
+    const lastW2 = ph(lastSet.set2Weight, "kg"), lastR2 = ph(lastSet.set2Reps, isDistanceBased ? "lengths" : "reps");
+
     return `
-    <div class="exercise" data-exercise="${esc(effectiveName)}" data-planned-exercise="${esc(plannedName)}" data-slot-day="${esc(day)}" data-slot-index="${i}" ${isDistanceBased ? `data-distance-based="true" data-track-length="${trackLength}"` : ""}>
+    <div class="exercise" data-exercise="${esc(effectiveName)}" ${isBodyweight ? `data-bodyweight="true"` : ""} data-last-w1="${esc(lastSet.set1Weight ?? "")}" data-last-w2="${esc(lastSet.set2Weight ?? "")}" data-planned-exercise="${esc(plannedName)}" data-slot-day="${esc(day)}" data-slot-index="${i}" ${isDistanceBased ? `data-distance-based="true" data-track-length="${trackLength}"` : ""}>
       <div class="exercise-header">
         <div class="exercise-header-info" data-toggle-guide="${esc(effectiveName)}">
           <h3>${i + 1}. ${esc(effectiveName)}</h3>
@@ -277,12 +312,8 @@ export function renderWorkoutForm(data) {
             ${exerciseDef?.primaryMuscle ? `<span class="exercise-state-tag tag-muscle">${esc(exerciseDef.primaryMuscle)}</span>` : ""}
             ${completedElsewhereBadge}
           </div>
-          <div class="small">Target: ${esc(x.repRange)} · Last: ${lastDisplay} · Best: ${bestDisplay}</div>
           <div class="small">Equipment: <strong>${esc(selectedVariant?.name || exerciseDef?.name || effectiveName)}</strong> ${!dayIsCustom ? `<button type="button" class="link-button" data-open-variants="${esc(effectiveName)}" data-open-variants-index="${i}" data-open-variants-planned="${esc(plannedName)}">Change</button>` : `<button type="button" class="link-button" data-open-variants="${esc(effectiveName)}">Change / View History</button>`}</div>
           ${substitutionBadge}
-          ${recBadge ? `<div class="badge-row">${recBadge}</div>` : ""}
-          ${reasonLine}
-          ${contextNotesLines}
           ${importantBanner}
           ${painBanner}
           ${notePreviewLine}
@@ -292,53 +323,66 @@ export function renderWorkoutForm(data) {
           <span class="technique-btn-label">${isExpanded ? "Hide Technique" : "See Technique"}</span>
         </button>
       </div>
-      ${isDistanceBased ? `<p class="small distance-helper">1 length = current gym track length (${trackLength}m, change in More &gt; Gym Profile). <strong class="calc-distance-readout">Total distance: 0m</strong></p>` : ""}
-      <div class="set-row">
-        <label>Warm-up<input class="warmup" placeholder="Optional"></label>
-        ${isDistanceBased
-          ? metricLabel("weight", "Set 1 Weight Per Hand", `<input class="set1w" type="number" step="0.5" placeholder="kg per hand">`)
-          : metricLabel("weight", "Set 1 Weight", `<input class="set1w" type="number" step="0.5" placeholder="kg">`)}
-        ${isDistanceBased
-          ? metricLabel("reps", "Set 1 Lengths", `<input class="set1r" type="number" placeholder="lengths">`)
-          : metricLabel("reps", "Set 1 Reps", `<input class="set1r" type="number" placeholder="reps">`)}
-        ${metricLabel("rir", "Set 1 RIR", `<input class="set1rir" type="number" min="0" max="5" placeholder="~1 for compounds">`)}
-        ${isDistanceBased
-          ? metricLabel("weight", "Set 2 Weight Per Hand", `<input class="set2w" type="number" step="0.5" placeholder="kg per hand">`)
-          : metricLabel("weight", "Set 2 Weight", `<input class="set2w" type="number" step="0.5" placeholder="kg">`)}
-        ${isDistanceBased
-          ? metricLabel("reps", "Set 2 Lengths", `<input class="set2r" type="number" placeholder="lengths">`)
-          : metricLabel("reps", "Set 2 Reps", `<input class="set2r" type="number" placeholder="reps">`)}
-        ${metricLabel("rir", "Set 2 RIR", `<input class="set2rir" type="number" min="0" max="5" placeholder="0 = failure">`)}
-        ${isDistanceBased
-          ? metricLabel("weight", "Optional Set 3 Weight Per Hand", `<input class="set3w" type="number" step="0.5" placeholder="kg per hand">`)
-          : metricLabel("weight", "Optional Set 3 Weight", `<input class="set3w" type="number" step="0.5" placeholder="kg">`)}
-        ${isDistanceBased
-          ? metricLabel("reps", "Optional Set 3 Lengths", `<input class="set3r" type="number" placeholder="lengths">`)
-          : metricLabel("reps", "Optional Set 3 Reps", `<input class="set3r" type="number" placeholder="reps">`)}
-        ${metricLabel("rpe", "RPE", `<input class="rpe" type="number" min="1" max="10">`)}
-        <label>Technical Failure Reached<input class="techfail" type="checkbox"></label>
-        ${metricLabel("formQuality", "Form Quality 1-5", `<input class="formq" type="number" min="1" max="5">`)}
-        ${metricLabel("targetMuscle", "Target Muscle Connection 1-5", `<input class="mmc" type="number" min="1" max="5">`)}
-        ${metricLabel("notes", "Notes", `<input class="exnotes" placeholder="form / machine / pain">`)}
-        <label>Note Category
-          <select class="notecategory">
-            <option value="">General</option>
-            <option value="technique">Technique</option>
-            <option value="machine-setup">Machine setup</option>
-            <option value="progression">Progression</option>
-            <option value="pain">Pain or discomfort</option>
-            <option value="range-of-motion">Range of motion</option>
-            <option value="grip">Grip</option>
-            <option value="stance">Stance</option>
-            <option value="tempo">Tempo</option>
-            <option value="mind-muscle">Mind-muscle connection</option>
-            <option value="equipment-issue">Equipment issue</option>
-            <option value="preference">Exercise preference</option>
-            <option value="recovery">Recovery</option>
-          </select>
-        </label>
-        <label class="checklist-row"><input class="importantnote" type="checkbox"> <span>Mark note as important</span></label>
+      <div class="today-call tone-${call.tone}">
+        <div class="today-call-last"><span>Last time</span><strong>${lastDisplay}</strong>${history.lastSession?.date ? `<em>${esc(history.lastSession.date)}</em>` : ""}</div>
+        <div class="today-call-title">${esc(call.title)}</div>
+        ${call.detail ? `<p class="today-call-detail">${esc(call.detail)}</p>` : ""}
+        <div class="today-call-meta">Target ${esc(x.repRange)} · Best ${bestDisplay}</div>
       </div>
+      ${isDistanceBased ? `<p class="small distance-helper">1 length = current gym track length (${trackLength}m, change in More &gt; Gym Profile). <strong class="calc-distance-readout">Total distance: 0m</strong></p>` : ""}
+      ${history.lastSession && !isBodyweight ? `<div class="set-core-tools"><button type="button" class="link-button" data-fill-last>Use last weights</button></div>` : ""}
+      <div class="set-row set-core">
+        <span class="set-core-head"></span>
+        <span class="set-core-head">${isDistanceBased ? "kg / hand" : "kg"}</span>
+        <span class="set-core-head">${isDistanceBased ? "lengths" : "reps"}</span>
+        <span class="set-core-tag">Set 1</span>
+        <input class="set1w" type="number" step="0.5" inputmode="decimal" aria-label="Set 1 weight" placeholder="${lastW1}">
+        <input class="set1r" type="number" inputmode="numeric" aria-label="Set 1 ${isDistanceBased ? "lengths" : "reps"}" placeholder="${lastR1}">
+        <span class="set-core-tag">Set 2</span>
+        <input class="set2w" type="number" step="0.5" inputmode="decimal" aria-label="Set 2 weight" placeholder="${lastW2}">
+        <input class="set2r" type="number" inputmode="numeric" aria-label="Set 2 ${isDistanceBased ? "lengths" : "reps"}" placeholder="${lastR2}">
+      </div>
+      <div class="form-rate-row">
+        <span class="form-rate-label">Form</span>
+        <div class="form-rate" role="radiogroup" aria-label="Form quality 1 to 5">
+          ${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="false" data-form-rate="${n}">${n}</button>`).join("")}
+        </div>
+        <input class="formq" type="hidden">
+      </div>
+      <p class="small form-rate-hint">5 = textbook, 4 = solid, 3 = some breakdown. Weight only goes up on 4 or 5.</p>
+      <details class="more-detail">
+        <summary>More detail <span>warm-up, RIR, set 3, RPE, notes</span></summary>
+        ${contextNotesLines}
+        <div class="form-grid more-detail-grid">
+          <label>Warm-up<input class="warmup" placeholder="Optional"></label>
+          ${metricLabel("rir", "Set 1 RIR", `<input class="set1rir" type="number" min="0" max="5" placeholder="~1 for compounds">`)}
+          ${metricLabel("rir", "Set 2 RIR", `<input class="set2rir" type="number" min="0" max="5" placeholder="0 = failure">`)}
+          ${metricLabel("weight", isDistanceBased ? "Set 3 Weight Per Hand" : "Set 3 Weight", `<input class="set3w" type="number" step="0.5" placeholder="optional">`)}
+          ${metricLabel("reps", isDistanceBased ? "Set 3 Lengths" : "Set 3 Reps", `<input class="set3r" type="number" placeholder="optional">`)}
+          ${metricLabel("rpe", "RPE", `<input class="rpe" type="number" min="1" max="10">`)}
+          ${metricLabel("targetMuscle", "Target Muscle Connection 1-5", `<input class="mmc" type="number" min="1" max="5">`)}
+          <label class="checklist-row"><input class="techfail" type="checkbox"> <span>Technical failure reached</span></label>
+          ${metricLabel("notes", "Notes", `<input class="exnotes" placeholder="form / machine / pain">`)}
+          <label>Note Category
+            <select class="notecategory">
+              <option value="">General</option>
+              <option value="technique">Technique</option>
+              <option value="machine-setup">Machine setup</option>
+              <option value="progression">Progression</option>
+              <option value="pain">Pain or discomfort</option>
+              <option value="range-of-motion">Range of motion</option>
+              <option value="grip">Grip</option>
+              <option value="stance">Stance</option>
+              <option value="tempo">Tempo</option>
+              <option value="mind-muscle">Mind-muscle connection</option>
+              <option value="equipment-issue">Equipment issue</option>
+              <option value="preference">Exercise preference</option>
+              <option value="recovery">Recovery</option>
+            </select>
+          </label>
+          <label class="checklist-row"><input class="importantnote" type="checkbox"> <span>Mark note as important</span></label>
+        </div>
+      </details>
       <div class="form-guide" ${isExpanded ? "" : "hidden"}>
         ${renderGuideContent(exerciseDef)}
       </div>
@@ -346,6 +390,7 @@ export function renderWorkoutForm(data) {
   }).join("");
 
   applyDraftAfterRender(data, day);
+  syncCardControls();
   initializeRewardState();
   renderTrainReadinessChip(data);
   updateAllDistanceReadouts();
@@ -791,10 +836,85 @@ function resetSessionReviewForm() {
   ["srPainNote", "srSetupChangeNote", "srNotes"].forEach(id => { if ($(id)) $(id).value = ""; });
 }
 
+/** Reflects hidden-input state (form rating) onto its buttons, and opens "More detail" when it holds data. */
+function syncCardControls(scope) {
+  const cards = scope ? [scope] : document.querySelectorAll("#workoutList .exercise");
+  cards.forEach(card => {
+    const v = card.querySelector(".formq")?.value || "";
+    card.querySelectorAll("[data-form-rate]").forEach(b => {
+      const on = b.dataset.formRate === v;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    const more = card.querySelector(".more-detail");
+    if (more && !scope) {
+      const hasExtra = [...more.querySelectorAll("input, select")].some(f => f.type === "checkbox" ? f.checked : f.value !== "");
+      if (hasExtra) more.open = true;
+    }
+  });
+}
+
+const CORE_FIELDS = [[".set1w", "Set 1 weight"], [".set1r", "Set 1 reps"], [".set2w", "Set 2 weight"], [".set2r", "Set 2 reps"], [".formq", "form rating"]];
+
+/**
+ * Data-consistency check before saving: every exercise that has been started must have
+ * weight and reps for both working sets plus a form rating, so each session adds complete,
+ * comparable rows to the history. Untouched exercises are reported separately.
+ */
+export function validateWorkoutCards(cards) {
+  const incomplete = [], untouched = [];
+  cards.forEach(card => {
+    const bodyweight = card.dataset.bodyweight === "true";
+    const fields = CORE_FIELDS.filter(([sel]) => !(bodyweight && sel.endsWith("w")));
+    const missing = fields.filter(([sel]) => (card.querySelector(sel)?.value ?? "") === "");
+    const extrasTouched = [...card.querySelectorAll(".more-detail input, .more-detail select")].some(f => f.type === "checkbox" ? f.checked : f.value !== "");
+    if (missing.length === fields.length && !extrasTouched) { untouched.push(card); return; }
+    if (missing.length) incomplete.push({ card, missing });
+  });
+  return { incomplete, untouched };
+}
+
+function showSaveProblem(text) {
+  let el = $("saveValidation");
+  if (!el) {
+    el = document.createElement("p");
+    el.id = "saveValidation";
+    el.className = "save-validation";
+    el.setAttribute("role", "alert");
+    $("saveWorkout")?.closest(".actions")?.before(el);
+  }
+  el.textContent = text || "";
+  el.hidden = !text;
+}
+
 export function saveWorkout() {
   const data = getData();
   const day = $("daySelect").value;
   if (day === CARDIO_DAY_VALUE) return; // cardio has its own dedicated save button (js/render-cardio.js)
+
+  const cards = [...document.querySelectorAll("#workoutList .exercise")];
+  cards.forEach(c => c.querySelectorAll(".field-missing").forEach(f => f.classList.remove("field-missing")));
+  const { incomplete, untouched } = validateWorkoutCards(cards);
+  if (incomplete.length) {
+    incomplete.forEach(({ card, missing }) => missing.forEach(([sel]) => {
+      const f = sel === ".formq" ? card.querySelector(".form-rate-row") : card.querySelector(sel);
+      f?.classList.add("field-missing");
+    }));
+    const first = incomplete[0];
+    showSaveProblem(`Not saved yet. ${first.card.dataset.exercise} still needs: ${first.missing.map(m => m[1]).join(", ")}.` +
+      (incomplete.length > 1 ? ` ${incomplete.length - 1} more exercise${incomplete.length > 2 ? "s" : ""} also incomplete.` : ""));
+    first.card.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (untouched.length === cards.length) {
+    showSaveProblem("Nothing logged yet. Enter weight and reps for at least one exercise.");
+    return;
+  }
+  if (untouched.length && !confirm(`${untouched.length} exercise${untouched.length > 1 ? "s have" : " has"} nothing logged (${untouched.map(c => c.dataset.exercise).join(", ")}). Save the workout without ${untouched.length > 1 ? "them" : "it"}?`)) {
+    untouched[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  showSaveProblem("");
   const now = new Date().toISOString();
   let summary = null;
   try {
@@ -805,7 +925,8 @@ export function saveWorkout() {
       ...rawMealCompliance,
       preWorkoutComplete: rawMealCompliance.preWorkoutComplete || !!preWorkoutReadinessToday(data.preWorkoutLogs)
     };
-    const exercises = [...document.querySelectorAll("#workoutList .exercise")].map(el => {
+    // Untouched exercises are left out so the history only holds real, complete sets.
+    const exercises = cards.filter(c => !untouched.includes(c)).map(el => {
       const name = el.dataset.exercise;
       const exerciseDef = data.exercises.find(e => e.name === name);
       // Gym App spec Part 2: today's selected equipment variant is attached to the saved
@@ -966,6 +1087,27 @@ function handleAskAI(btn) {
 
 export function setupTrainEventDelegation() {
   document.addEventListener("click", (e) => {
+    const rateBtn = e.target.closest("#workoutList [data-form-rate]");
+    if (rateBtn) {
+      const card = rateBtn.closest(".exercise");
+      const input = card.querySelector(".formq");
+      input.value = input.value === rateBtn.dataset.formRate ? "" : rateBtn.dataset.formRate;
+      syncCardControls(card);
+      card.querySelector(".form-rate-row")?.classList.remove("field-missing");
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      return;
+    }
+
+    const fillLast = e.target.closest("#workoutList [data-fill-last]");
+    if (fillLast) {
+      const card = fillLast.closest(".exercise");
+      [[".set1w", card.dataset.lastW1], [".set2w", card.dataset.lastW2]].forEach(([sel, v]) => {
+        const f = card.querySelector(sel);
+        if (f && f.value === "" && v !== "" && v != null) { f.value = v; f.classList.remove("field-missing"); f.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+      return;
+    }
+
     const toggle = e.target.closest("[data-toggle-guide]");
     if (toggle) { handleToggleGuide(toggle); scheduleDraftAutosave(); updateExerciseVisualStates(); return; }
 

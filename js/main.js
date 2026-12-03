@@ -1,4 +1,5 @@
 import { $ } from "./dom.js";
+import { buildAiExport, downloadAiExport } from "./ai-export.js";
 import { getData, migrateData, exportData, importData, fullRestoreFromBackup, deleteItem } from "./data.js";
 import { renderDashboard } from "./render-dashboard.js";
 import {
@@ -129,6 +130,7 @@ function setupNav() {
       tabs.forEach(t => t.hidden = t.dataset.tab !== target);
       document.querySelectorAll(`.nav-btn[data-tab="${target}"]`).forEach(b => b.classList.add("active"));
       document.querySelectorAll(`.nav-btn:not([data-tab="${target}"])`).forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".drawer-extra").forEach(d => { if (d.querySelector(".nav-btn.active")) d.open = true; });
       updateMobilePageTitle(target);
       window.scrollTo({ top: 0, behavior: "instant" });
     });
@@ -272,6 +274,11 @@ function setupEventListeners() {
 
   $("exportBtn").addEventListener("click", exportData);
   $("exportBtnDrawer").addEventListener("click", exportData);
+  $("aiExportDownload")?.addEventListener("click", () => { downloadAiExport(getData()); aiExportNote("Downloaded. Attach the .md file to a chat with your AI."); });
+  $("aiExportCopy")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildAiExport(getData())); aiExportNote("Copied. Paste it into a chat with your AI."); }
+    catch { aiExportNote("Couldn't copy on this device. Use Download instead."); }
+  });
   $("importBackup").addEventListener("change", (evt) => {
     const file = evt.target.files[0];
     if (!file) return;
@@ -427,4 +434,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
       });
     }).catch(err => console.warn("[Project Reacher] Service worker registration failed", err));
   });
+}
+
+function aiExportNote(text) {
+  const el = $("aiExportStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
 }
