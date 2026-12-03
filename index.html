@@ -47,6 +47,7 @@
       </div>
       <div class="nav-drawer-footer">
         <button id="exportBtnDrawer" class="secondary">Export Data</button>
+        <button type="button" class="secondary" data-goto-tab="more" data-goto-anchor="cloudAccountCard">☁️ Cloud sync &amp; account</button>
         <div id="drawerSyncStatus" class="small"></div>
       </div>
     </nav>
@@ -1146,6 +1147,27 @@
 
     <!-- ================= MORE ================= -->
     <section class="tab-panel" data-tab="more" hidden>
+      <section class="card" id="cloudAccountCard">
+        <h2>Cloud Account</h2>
+        <div id="cloudStatus"></div>
+        <div id="cloudAuthForm">
+          <div class="form-grid">
+            <label>Email <input id="cloudEmail" type="email" autocomplete="email"></label>
+            <label>Password <input id="cloudPassword" type="password" autocomplete="current-password"></label>
+          </div>
+          <div class="actions">
+            <button id="cloudSignIn">Sign In</button>
+            <button class="secondary" id="cloudSignUp">Create Account</button>
+          </div>
+        </div>
+        <div id="cloudSignedInPanel" hidden>
+          <div class="actions">
+            <button id="cloudSyncNow">Sync Now</button>
+            <button class="secondary" id="cloudSignOut">Sign Out</button>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <h2>Reacher Visual Mode</h2>
         <p class="small">Private, personal motivational visuals. Off by default. Paste your own image URLs (e.g. CloudFront) wherever you see a visual card — this app never generates or stores images itself.</p>
@@ -1397,26 +1419,6 @@
         <div id="hypertrophyAllocationSummary"></div>
       </section>
 
-      <section class="card">
-        <h2>Cloud Account</h2>
-        <div id="cloudStatus"></div>
-        <div id="cloudAuthForm">
-          <div class="form-grid">
-            <label>Email <input id="cloudEmail" type="email" autocomplete="email"></label>
-            <label>Password <input id="cloudPassword" type="password" autocomplete="current-password"></label>
-          </div>
-          <div class="actions">
-            <button id="cloudSignIn">Sign In</button>
-            <button class="secondary" id="cloudSignUp">Create Account</button>
-          </div>
-        </div>
-        <div id="cloudSignedInPanel" hidden>
-          <div class="actions">
-            <button id="cloudSyncNow">Sync Now</button>
-            <button class="secondary" id="cloudSignOut">Sign Out</button>
-          </div>
-        </div>
-      </section>
 
       <section class="card">
         <h2>Data Health / Backup</h2>
