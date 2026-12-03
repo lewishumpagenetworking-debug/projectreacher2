@@ -70,7 +70,6 @@
     <!-- ================= DASHBOARD ================= -->
     <section class="tab-panel" data-tab="dashboard">
       <div id="visual-dashboard"></div>
-
       <section class="card command-hero" id="heroMissionCard">
         <div id="heroTargetImageLayer" class="hero-target-image-layer" hidden></div>
         <div class="hero-content">
@@ -85,211 +84,203 @@
           <button type="button" class="hero-cta" id="heroStartWorkoutBtn" data-goto-tab="train">Start / Resume Workout</button>
         </div>
       </section>
-
-      <section class="card" id="progressTaskListCard">
-        <h2>Task List</h2>
-        <div id="progressTaskSummary"></div>
-        <div id="progressTaskSections"></div>
+      <section class="card" id="draftBannerCard" hidden>
+        <h2>Active Workout Draft</h2>
+        <div id="dashDraftStatus"></div>
+        <button type="button" id="resumeDraftBtn" class="secondary">Resume Workout Draft</button>
       </section>
-
       <section class="card" id="attentionPanelCard" hidden>
         <h2>Requires Attention</h2>
         <p class="small">Ranked by urgency — tap any item to jump straight to it.</p>
         <div id="attentionPanel" class="attention-panel"></div>
       </section>
-
+      <section class="card" id="progressTaskListCard">
+        <h2>Task List</h2>
+        <div id="progressTaskSummary"></div>
+        <div id="progressTaskSections"></div>
+      </section>
       <section class="card" id="peptideCyclesCard" hidden>
         <div class="section-title"><h2>Active Peptide Cycles</h2><button type="button" class="card-link-hint link-button" data-goto-tab="peptides" data-goto-anchor="peptidesCard">Open Peptides →</button></div>
         <div id="peptideCyclesAlerts"></div>
         <div id="peptideCyclesWidget"></div>
       </section>
-
-      <section class="card" id="visionPreviewCard" hidden>
-        <div class="section-title"><h2>Vision Preview</h2><button type="button" class="card-link-hint link-button" data-goto-tab="more" data-goto-anchor="visionBoardCard">Open Vision Board →</button></div>
-        <div id="visionPreviewStrip" class="vision-preview-strip"></div>
+      <section class="card">
+        <h2>Next Workout</h2>
+        <div id="nextWorkout"></div>
       </section>
-
+      <section class="card">
+        <h2>Exercises to Increase Next Week</h2>
+        <div id="increaseNextWeek"></div>
+      </section>
       <section class="card">
         <h2>Today's Sequenced Flow</h2>
         <div id="dailyFlowNextStep"></div>
         <div id="dailyChecklist"></div>
       </section>
 
-      <section class="card">
-        <h2>Monthly Checklist</h2>
-        <div id="monthlyChecklist"></div>
-      </section>
-
-      <section class="card" id="draftBannerCard" hidden>
-        <h2>Active Workout Draft</h2>
-        <div id="dashDraftStatus"></div>
-        <button type="button" id="resumeDraftBtn" class="secondary">Resume Workout Draft</button>
-      </section>
-
-      <section class="card" id="recoveryModeCard" hidden>
-        <h2>Recovery Analysis</h2>
-        <p class="small">Shown on days without a logged workout — combines readiness, this week's bottleneck, nutrition confidence and caffeine load into one direction.</p>
-        <div id="recoveryModeContent"></div>
-      </section>
-
-      <section class="card">
-        <h2>Closed-Loop Intelligence</h2>
-        <p class="small">One consolidated read of training progression, nutrition confidence, recovery direction and any active intervention.</p>
-        <div id="closedLoopIntelligence"></div>
-      </section>
-
-      <section class="card">
-        <h2>Progress Command Grid</h2>
-        <div id="progressCommandGrid" class="grid"></div>
-      </section>
-
-      <section class="card next-objective-card">
-        <div id="dashNextObjective"></div>
-      </section>
-
-      <section class="card">
-        <h2>Recovery Command Grid</h2>
-        <div id="dashRecoveryGrid" class="grid"></div>
-      </section>
-
-      <section class="card next-objective-card">
-        <div id="dashRecoveryNextObjective"></div>
-      </section>
-
-      <section class="card" id="dashWeekendRecoveryWindow" hidden></section>
-
-      <section class="card">
-        <h2>Mission Streaks</h2>
-        <div id="streakGrid" class="streak-grid"></div>
-      </section>
-
-      <section class="card">
-        <h2>Reward Unlocks</h2>
-        <div id="badgeGrid" class="badge-tile-grid"></div>
-      </section>
-
-      <section class="card" id="progressionFeedCard" hidden>
-        <h2>Progression Feed</h2>
-        <div id="progressionFeed"></div>
-      </section>
-
-      <section class="grid stats">
-        <div class="card"><span>Current Weight</span><strong id="currentWeight">73.0kg</strong></div>
-        <div class="card"><span>7-Day Average</span><strong id="sevenDayAvg">--</strong></div>
-        <div class="card"><span>Weekly Gain</span><strong id="weeklyGain">--</strong></div>
-        <div class="card"><span>Reacher Score</span><strong id="score">--/100</strong></div>
-      </section>
-
-      <section class="card">
-        <div class="section-title"><h2>Progress to Ambitious Target</h2><span id="progressText">0%</span></div>
-        <div class="bar"><div id="progressBar"></div></div>
-        <p class="small" id="progressSubtext"></p>
-      </section>
-
-      <section class="card" id="weightTrendCard">
-        <h2>Weight Trend</h2>
-        <div class="time-range-toggle" id="weightTrendRange" role="group" aria-label="Weight trend time range"></div>
-        <div class="chart-box" id="weightTrendChart"></div>
-        <button type="button" class="card-link-hint link-button" data-goto-tab="body">Open full Body history →</button>
-      </section>
-
-      <section class="card" id="gainStatusCard">
-        <h2>Weekly Gain vs Target</h2>
-        <div id="gainStatus"></div>
-      </section>
-
-      <section class="grid stats">
-        <div class="card"><span>Calories</span><strong id="dashCalories">--</strong></div>
-        <div class="card"><span>Protein</span><strong id="dashProtein">--</strong></div>
-        <div class="card"><span>Protein / kg</span><strong id="dashProteinPerKg">--</strong></div>
-        <div class="card"><span>Carbs</span><strong id="dashCarbs">--</strong></div>
-        <div class="card"><span>Fats</span><strong id="dashFats">--</strong></div>
-        <div class="card"><span>Current Phase</span><strong id="dashPhase">--</strong></div>
-      </section>
-
-      <section class="card">
-        <div class="section-title"><h2>Today's Macro Split</h2></div>
-        <div class="chart-type-toggle" id="macroSplitChartType" role="group" aria-label="Macro split chart type"></div>
-        <div class="chart-box small-chart" id="dashMacroSplitChart"></div>
-      </section>
-
-      <section class="card">
-        <h2>Nutrition Recommendation</h2>
-        <div id="nutritionRecommendation"></div>
-      </section>
-
-      <section class="card">
-        <div class="section-title"><h2>Meals Today</h2><span id="dashMealStatus" class="badge"></span></div>
-        <div id="dashMealSummary"></div>
-        <div class="actions">
-          <button class="secondary" data-goto-tab="nutrition">Add Meal</button>
+      <details class="dash-group" data-dash-group="training">
+        <summary><span class="dash-group-title">Training</span><span class="dash-group-sub">This week, last session, volume</span></summary>
+        <div class="dash-group-body">
+        <section class="card">
+          <h2>This Week's Sessions</h2>
+          <div id="weekSessions"></div>
+        </section>
+        <section class="card">
+          <h2>Last Workout Performance</h2>
+          <div id="lastWorkout"></div>
+        </section>
+        <section class="card" id="progressionFeedCard" hidden>
+          <h2>Progression Feed</h2>
+          <div id="progressionFeed"></div>
+        </section>
+        <section class="card">
+          <h2>Weekly Volume Summary</h2>
+          <div id="weeklyVolumeSummary"></div>
+        </section>
+        <section class="card">
+          <h2>Arm + Forearm + Delt Specialisation</h2>
+          <div id="armForearmDeltSummary"></div>
+          <div id="armForearmDeltWarnings"></div>
+        </section>
+        <section class="card">
+          <h2>Strength Milestones</h2>
+          <div id="strengthMilestones"></div>
+        </section>
         </div>
-      </section>
+      </details>
 
-      <section class="grid stats">
-        <div class="card"><span>Sleep Duration</span><strong id="dashSleep">--</strong></div>
-        <div class="card"><span>Recovery Score</span><strong id="dashRecovery">--</strong></div>
-        <div class="card"><span>Energy Score</span><strong id="dashEnergy">--</strong></div>
-        <div class="card"><span>Caffeine / Nicotine</span><strong id="dashStims">--</strong></div>
-      </section>
+      <details class="dash-group" data-dash-group="recovery">
+        <summary><span class="dash-group-title">Recovery</span><span class="dash-group-sub">Readiness, sleep, warnings</span></summary>
+        <div class="dash-group-body">
+        <section class="card" id="recoveryModeCard" hidden>
+          <h2>Recovery Analysis</h2>
+          <p class="small">Shown on days without a logged workout — combines readiness, this week's bottleneck, nutrition confidence and caffeine load into one direction.</p>
+          <div id="recoveryModeContent"></div>
+        </section>
+        <section class="card">
+          <h2>Closed-Loop Intelligence</h2>
+          <p class="small">One consolidated read of training progression, nutrition confidence, recovery direction and any active intervention.</p>
+          <div id="closedLoopIntelligence"></div>
+        </section>
+        <section class="card">
+          <h2>Recovery Command Grid</h2>
+          <div id="dashRecoveryGrid" class="grid"></div>
+        </section>
+        <section class="card next-objective-card">
+          <div id="dashRecoveryNextObjective"></div>
+        </section>
+        <section class="card" id="dashWeekendRecoveryWindow" hidden></section>
+        <section class="grid stats">
+          <div class="card"><span>Sleep Duration</span><strong id="dashSleep">--</strong></div>
+          <div class="card"><span>Recovery Score</span><strong id="dashRecovery">--</strong></div>
+          <div class="card"><span>Energy Score</span><strong id="dashEnergy">--</strong></div>
+          <div class="card"><span>Caffeine / Nicotine</span><strong id="dashStims">--</strong></div>
+        </section>
+        <div id="visual-low-motivation"></div>
+        <section class="card" id="recoveryWarningsCard">
+          <h2>Recovery Warnings</h2>
+          <div id="recoveryWarnings"></div>
+        </section>
+        </div>
+      </details>
 
-      <div id="visual-low-motivation"></div>
+      <details class="dash-group" data-dash-group="body">
+        <summary><span class="dash-group-title">Body &amp; nutrition</span><span class="dash-group-sub">Weight trend, macros, meals</span></summary>
+        <div class="dash-group-body">
+        <section class="grid stats">
+          <div class="card"><span>Current Weight</span><strong id="currentWeight">73.0kg</strong></div>
+          <div class="card"><span>7-Day Average</span><strong id="sevenDayAvg">--</strong></div>
+          <div class="card"><span>Weekly Gain</span><strong id="weeklyGain">--</strong></div>
+          <div class="card"><span>Reacher Score</span><strong id="score">--/100</strong></div>
+        </section>
+        <section class="card">
+          <div class="section-title"><h2>Progress to Ambitious Target</h2><span id="progressText">0%</span></div>
+          <div class="bar"><div id="progressBar"></div></div>
+          <p class="small" id="progressSubtext"></p>
+        </section>
+        <section class="card" id="weightTrendCard">
+          <h2>Weight Trend</h2>
+          <div class="time-range-toggle" id="weightTrendRange" role="group" aria-label="Weight trend time range"></div>
+          <div class="chart-box" id="weightTrendChart"></div>
+          <button type="button" class="card-link-hint link-button" data-goto-tab="body">Open full Body history →</button>
+        </section>
+        <section class="card" id="gainStatusCard">
+          <h2>Weekly Gain vs Target</h2>
+          <div id="gainStatus"></div>
+        </section>
+        <section class="grid stats">
+          <div class="card"><span>Calories</span><strong id="dashCalories">--</strong></div>
+          <div class="card"><span>Protein</span><strong id="dashProtein">--</strong></div>
+          <div class="card"><span>Protein / kg</span><strong id="dashProteinPerKg">--</strong></div>
+          <div class="card"><span>Carbs</span><strong id="dashCarbs">--</strong></div>
+          <div class="card"><span>Fats</span><strong id="dashFats">--</strong></div>
+          <div class="card"><span>Current Phase</span><strong id="dashPhase">--</strong></div>
+        </section>
+        <section class="card">
+          <div class="section-title"><h2>Today's Macro Split</h2></div>
+          <div class="chart-type-toggle" id="macroSplitChartType" role="group" aria-label="Macro split chart type"></div>
+          <div class="chart-box small-chart" id="dashMacroSplitChart"></div>
+        </section>
+        <section class="card">
+          <h2>Nutrition Recommendation</h2>
+          <div id="nutritionRecommendation"></div>
+        </section>
+        <section class="card">
+          <div class="section-title"><h2>Meals Today</h2><span id="dashMealStatus" class="badge"></span></div>
+          <div id="dashMealSummary"></div>
+          <div class="actions">
+            <button class="secondary" data-goto-tab="nutrition">Add Meal</button>
+          </div>
+        </section>
+        <section class="grid stats">
+          <div class="card"><span>Shoulder:Waist Ratio</span><strong id="dashShoulderWaist">--</strong></div>
+          <div class="card"><span>Chest:Waist Ratio</span><strong id="dashChestWaist">--</strong></div>
+        </section>
+        <section class="card">
+          <h2>Bodyweight Milestones</h2>
+          <div id="bodyweightMilestones"></div>
+        </section>
+        </div>
+      </details>
 
-      <section class="card" id="recoveryWarningsCard">
-        <h2>Recovery Warnings</h2>
-        <div id="recoveryWarnings"></div>
-      </section>
+      <details class="dash-group" data-dash-group="goals">
+        <summary><span class="dash-group-title">Goals &amp; streaks</span><span class="dash-group-sub">Vision, streaks, rewards</span></summary>
+        <div class="dash-group-body">
+        <section class="card" id="visionPreviewCard" hidden>
+          <div class="section-title"><h2>Vision Preview</h2><button type="button" class="card-link-hint link-button" data-goto-tab="more" data-goto-anchor="visionBoardCard">Open Vision Board →</button></div>
+          <div id="visionPreviewStrip" class="vision-preview-strip"></div>
+        </section>
+        <section class="card">
+          <h2>Progress Command Grid</h2>
+          <div id="progressCommandGrid" class="grid"></div>
+        </section>
+        <section class="card next-objective-card">
+          <div id="dashNextObjective"></div>
+        </section>
+        <section class="card">
+          <h2>Mission Streaks</h2>
+          <div id="streakGrid" class="streak-grid"></div>
+        </section>
+        <section class="card">
+          <h2>Reward Unlocks</h2>
+          <div id="badgeGrid" class="badge-tile-grid"></div>
+        </section>
+        </div>
+      </details>
 
-      <section class="card">
-        <h2>This Week's Sessions</h2>
-        <div id="weekSessions"></div>
-      </section>
-
-      <section class="card">
-        <h2>Next Workout</h2>
-        <div id="nextWorkout"></div>
-      </section>
-
-      <section class="card">
-        <h2>Last Workout Performance</h2>
-        <div id="lastWorkout"></div>
-      </section>
-
-      <section class="card">
-        <h2>Exercises to Increase Next Week</h2>
-        <div id="increaseNextWeek"></div>
-      </section>
-
-      <section class="grid stats">
-        <div class="card"><span>Shoulder:Waist Ratio</span><strong id="dashShoulderWaist">--</strong></div>
-        <div class="card"><span>Chest:Waist Ratio</span><strong id="dashChestWaist">--</strong></div>
-      </section>
-
-      <section class="card">
-        <h2>Bodyweight Milestones</h2>
-        <div id="bodyweightMilestones"></div>
-      </section>
-
-      <section class="card">
-        <h2>Strength Milestones</h2>
-        <div id="strengthMilestones"></div>
-      </section>
-
-      <section class="card">
-        <h2>Weekly Volume Summary</h2>
-        <div id="weeklyVolumeSummary"></div>
-      </section>
-
-      <section class="card">
-        <h2>Arm + Forearm + Delt Specialisation</h2>
-        <div id="armForearmDeltSummary"></div>
-        <div id="armForearmDeltWarnings"></div>
-      </section>
-
-      <section class="card" id="monthlyReviewReminderCard">
-        <h2>Monthly Review</h2>
-        <div id="monthlyReviewReminder"></div>
-      </section>
+      <details class="dash-group" data-dash-group="monthly">
+        <summary><span class="dash-group-title">Monthly</span><span class="dash-group-sub">Checklist and review</span></summary>
+        <div class="dash-group-body">
+        <section class="card">
+          <h2>Monthly Checklist</h2>
+          <div id="monthlyChecklist"></div>
+        </section>
+        <section class="card" id="monthlyReviewReminderCard">
+          <h2>Monthly Review</h2>
+          <div id="monthlyReviewReminder"></div>
+        </section>
+        </div>
+      </details>
     </section>
 
     <!-- ================= TRAIN ================= -->

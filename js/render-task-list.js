@@ -4,7 +4,8 @@
 import { $, esc } from "./dom.js";
 import { generateProgressTasks, groupTasksBySection, taskListSummary, TASK_SECTIONS, TASK_SECTION_LABELS } from "./task-engine.js";
 
-const OPEN_BY_DEFAULT = new Set([TASK_SECTIONS.ACT_NOW, TASK_SECTIONS.COMPLETE_TODAY, TASK_SECTIONS.PROTECT_WEEK, TASK_SECTIONS.ACTIVE_PLAN]);
+// "Complete Today" mirrors the Today's Sequenced Flow card on the Dashboard, so it starts collapsed.
+const OPEN_BY_DEFAULT = new Set([TASK_SECTIONS.ACT_NOW, TASK_SECTIONS.ACTIVE_PLAN]);
 
 const PRIORITY_BADGE_CLASS = { critical: "status-under", high: "status-under", normal: "", low: "" };
 

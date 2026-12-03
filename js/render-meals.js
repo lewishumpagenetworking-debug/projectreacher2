@@ -835,6 +835,8 @@ export function setupMealEventDelegation() {
         setTimeout(() => {
           const target = document.getElementById(anchorId);
           if (!target) return;
+          // Open any collapsed group (e.g. a Dashboard section) the target sits inside.
+          for (let d = target.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           target.focus?.({ preventScroll: true });
         }, 60);

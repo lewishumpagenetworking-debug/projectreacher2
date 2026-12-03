@@ -379,8 +379,24 @@ setupAiEventDelegation();
 setupCardioEventDelegation();
 refreshAll();
 renderHistoricalImport();
+setupDashboardGroups();
 
 onSyncStatusChange(renderCloudStatus);
 // Another device's changes were merged in: redraw every screen from the merged data.
 window.addEventListener("reacher:remote-applied", () => refreshAll());
 initSync().catch(err => console.warn("[Project Reacher] Cloud sync init failed", err));
+
+// Dashboard groups remember which ones you left open, per device only (localStorage, never
+// the synced data blob), so opening a section on your phone doesn't change your laptop.
+function setupDashboardGroups() {
+  const KEY = "projectReacher.dashGroupsOpen";
+  let open = [];
+  try { open = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { open = []; }
+  document.querySelectorAll("details.dash-group").forEach(el => {
+    if (open.includes(el.dataset.dashGroup)) el.open = true;
+    el.addEventListener("toggle", () => {
+      const now = [...document.querySelectorAll("details.dash-group[open]")].map(d => d.dataset.dashGroup);
+      try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* storage unavailable */ }
+    });
+  });
+}
