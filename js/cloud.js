@@ -16,7 +16,7 @@ export function isCloudConfigured() {
 async function getClient() {
   if (!isCloudConfigured()) return null;
   if (!clientPromise) {
-    clientPromise = import("https://esm.sh/@supabase/supabase-js@2").then(({ createClient }) =>
+    clientPromise = import("https://esm.sh/@supabase/supabase-js@2.49.4").then(({ createClient }) =>
       createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         auth: { persistSession: true, autoRefreshToken: true }
       })
@@ -65,14 +65,29 @@ export async function onAuthStateChange(callback) {
   return () => data.subscription.unsubscribe();
 }
 
-/** Upserts the caller's single data row. Throws on network/RLS failure — caller decides how to surface it. */
-export async function pushToCloud(userId, data, schemaVersion) {
+/**
+ * Writes the caller's data row only if the cloud row is still at `expectedUpdatedAt`
+ * (the version this device pulled; null when there was no row yet). Returns false
+ * when another device wrote first, so the caller can pull and merge again.
+ * Throws on network/RLS failure.
+ */
+export async function pushToCloud(userId, data, schemaVersion, expectedUpdatedAt) {
   const client = await getClient();
   if (!client) throw new Error("Cloud sync is not configured.");
-  const { error } = await client
+  if (expectedUpdatedAt == null) {
+    const { error } = await client.from(TABLE).insert({ user_id: userId, data, schema_version: schemaVersion });
+    if (error?.code === "23505") return false; // row appeared since the pull
+    if (error) throw error;
+    return true;
+  }
+  const { data: rows, error } = await client
     .from(TABLE)
-    .upsert({ user_id: userId, data, schema_version: schemaVersion }, { onConflict: "user_id" });
+    .update({ data, schema_version: schemaVersion })
+    .eq("user_id", userId)
+    .eq("updated_at", expectedUpdatedAt)
+    .select("user_id");
   if (error) throw error;
+  return rows.length > 0;
 }
 
 /** Returns { data, schemaVersion, updatedAt } or null if the user has no cloud row yet. */
