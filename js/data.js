@@ -270,6 +270,42 @@ export function applyRepRangeProfile(data) {
   return touched;
 }
 
+// December 2026 programme swaps (Lewis's call after reviewing his most-skipped exercises).
+// Applied once, in place, to the v2 split and the active programme view: only the named rows
+// change, so any other edits he made to those days stay. Logged history is never touched —
+// Face Pull, Wide Grip Lat Pulldown etc. keep their past sessions under their own names.
+export const PROGRAMME_REVISION = "2026-12-swaps";
+const PROGRAMME_SWAPS = {
+  "Face Pull": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 1 - Upper A"].find(r => r.name === "Single-Arm Cable Rear Delt Fly"),
+  "Wide Grip Lat Pulldown": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Seated DB Shoulder Press"),
+  "Manual Neck Isometrics": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Leg Curl"),
+  "Hanging Leg Raise": null // removed, no replacement
+};
+
+export function applyProgrammeSwaps(days) {
+  let touched = false;
+  Object.keys(days || {}).forEach(day => {
+    const rows = days[day];
+    if (!Array.isArray(rows)) return;
+    const next = [];
+    rows.forEach(row => {
+      if (row && Object.prototype.hasOwnProperty.call(PROGRAMME_SWAPS, row.name)) {
+        touched = true;
+        const replacement = PROGRAMME_SWAPS[row.name];
+        if (replacement && !rows.some(r => r.name === replacement.name)) next.push(structuredClone(replacement));
+        return;
+      }
+      if (row?.name === "Shrugs" && /dumbbell shrug/i.test(row.note || "")) {
+        row.note = row.note.replace(/dumbbell shrug/i, "Smith-Machine Shrug");
+        touched = true;
+      }
+      next.push(row);
+    });
+    days[day] = next;
+  });
+  return touched;
+}
+
 export function migrateData() {
   const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   const incomingVersion = raw?.schemaVersion || (raw ? 1 : SCHEMA_VERSION);
@@ -725,6 +761,17 @@ export function migrateData() {
   // programme/custom-session row onto 6-10, gated on `repRangeProfile` so it never re-runs
   // and never overrides a range the user edits afterwards. Distance-based (lengths) and
   // timed/hold exercises (no numeric range) keep their own targets. Logged history is untouched.
+  if (data.programmeRevision !== PROGRAMME_REVISION) {
+    const v2 = data.trainingSplits.find(sp => sp.splitKey === "aesthetic-protocol-v2");
+    if (v2) applyProgrammeSwaps(v2.days);
+    if (!v2 || data.activeSplitId === v2.id) applyProgrammeSwaps(data.trainingProgram);
+    // Smith machine shrugs by default, unless an equipment choice was already made.
+    if (!data.preferredVariants) data.preferredVariants = {};
+    if (!data.preferredVariants["Shrugs"]) data.preferredVariants["Shrugs"] = "ex_shrugs__var_smith_machine_shrug";
+    data.programmeRevision = PROGRAMME_REVISION;
+    changed = true;
+  }
+
   if (data.repRangeProfile !== REP_RANGE_PROFILE) {
     if (applyRepRangeProfile(data)) changed = true;
     data.repRangeProfile = REP_RANGE_PROFILE;

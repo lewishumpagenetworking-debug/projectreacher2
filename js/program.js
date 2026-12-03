@@ -544,6 +544,16 @@ export const EXERCISE_DATABASE = [
       variant({ name: "Hanging Knee Raise", equipmentType: "pull-up bar", loadingType: "bodyweight", techniqueNotes: "Reduced lever length — only offered where straight-leg raises aren't achievable with good control." }),
       variant({ name: "Ab Straps Leg Raise", equipmentType: "ab straps", loadingType: "bodyweight" })
     ]
+  }),
+  // December 2026 programme swaps: replaces Face Pull on Day 1 (skipped 18 of 19 times, unstable
+  // footing). Its own exercise rather than a Rear Delt Fly variant, so the Day 2 / Day 6 reverse
+  // pec deck keeps its own history and equipment choice.
+  exercise({
+    name: "Single-Arm Cable Rear Delt Fly", category: "isolation", primaryMuscle: "rear delts", movementPattern: "horizontal abduction", equipment: "cable", repRangeMin: 6, repRangeMax: 10, targetRIRSet1: 0, targetRIRSet2: 0, failureRule: "Both sets to technical failure, per side.", notes: "Stable, braced rear-delt isolation one arm at a time.",
+    muscleHeadContributions: { rear_delts: 1.0 },
+    variants: [
+      variant({ name: "Seated Dumbbell Rear Delt Fly", equipmentType: "dumbbell", loadingType: "free_weight" })
+    ]
   })
 ];
 
@@ -718,6 +728,19 @@ const EXERCISE_GUIDES = {
     safetyNotes: [],
     progressionCriteria: ["Both sets to technical failure", "Form quality 4+"],
     todayFocusCue: "Elbows high"
+  },
+  single_arm_cable_rear_delt_fly: {
+    targetMuscleCue: "Rear delts",
+    setupCues: ["Cable at shoulder height, stand side-on", "Brace with the free hand on the stack"],
+    executionCues: ["Sweep the arm out and back in a wide arc", "Lead with the elbow, not the hand"],
+    tempoDescription: "Controlled out, 2 seconds back",
+    eccentricSeconds: 2, pauseBottomSeconds: 0, concentricSeconds: null, pauseTopSeconds: 0,
+    rangeOfMotionStandard: "Arm reaches in line with the body, no torso twist",
+    validRepCriteria: ["No torso rotation", "Rear delt doing the work"],
+    commonMistakes: ["Twisting the torso", "Shrugging", "Pulling it into a row"],
+    safetyNotes: [],
+    progressionCriteria: ["Both sets to technical failure", "Form quality 4+"],
+    todayFocusCue: "Stay square, rear delt only"
   },
   rear_delt_fly: {
     targetMuscleCue: "Rear delts",
@@ -1066,7 +1089,7 @@ export const AESTHETIC_PROTOCOL_V2_PROGRAM = {
     progExercise("Neutral Grip Lat Pulldown", "6-10", "Lats / width. Secondary: biceps, brachialis. Heavy bilateral vertical pulling with a lat-biased elbow path.", 4),
     progExercise("Chest Supported Row", "6-10", "Mid-back / rhomboids. Secondary: lats, rear delts, biceps. Mid-back thickness with reduced lower-back fatigue.", 2),
     progExercise("Cable Lateral Raise", "6-10", "Lateral delts. Shoulder-width development with consistent cable tension.", 4),
-    progExercise("Face Pull", "6-10", "Rear delts. Secondary: external rotators, upper back. Rear-delt stimulus with scapular control and external rotation.", 2)
+    progExercise("Single-Arm Cable Rear Delt Fly", "6-10", "Rear delts, one arm at a time with the free hand braced. Swap to Seated Dumbbell Rear Delt Fly under Change if the cable is busy.", 2)
   ],
   "Day 2 - Lower A": [
     progExercise("Hack Squat", "6-10", "Quads. Secondary: glutes. Main heavy knee-dominant hypertrophy movement.", 4),
@@ -1089,16 +1112,15 @@ export const AESTHETIC_PROTOCOL_V2_PROGRAM = {
   "Day 4 - Lower B": [
     progExercise("Romanian Deadlift", "6-10", "Hamstrings in the lengthened position. Secondary: glutes, spinal erectors. Main hip-hinge hypertrophy movement.", 4),
     progExercise("Leg Press", "6-10", "Quads. Secondary: glutes. Second weekly quad exposure with a different resistance profile from hack squats.", 2),
-    progExercise("Standing Calf Raise", "6-10", "Gastrocnemius. Secondary: soleus. Second weekly calf exposure.", 3),
-    progExercise("Hanging Leg Raise", "6-10", "Abdominal musculature. Secondary: hip flexors. Direct core training without excessive spinal loading. Controlled repetitions.", 2)
+    progExercise("Standing Calf Raise", "6-10", "Gastrocnemius. Secondary: soleus. Second weekly calf exposure.", 3)
   ],
   "Day 5 - Upper C": [
     progExercise("Smith Incline Press", "6-10", "Upper chest / clavicular fibres. Secondary: front delts, triceps. Stable high-tension upper-chest overload.", 4),
     progExercise("Single Arm Lat Pulldown", "6-10", "Single-Arm Lat Pulldown, per side. Lats. Unilateral lat work with controlled elbow-to-hip path.", 2),
-    progExercise("Wide Grip Lat Pulldown", "6-10", "Upper-lat and back-width contribution. Secondary: biceps. Completes the second weekly lat exposure with a different pull orientation.", 2),
+    progExercise("Seated DB Shoulder Press", "6-10", "Front and side delts. Secondary: triceps. The only overhead press in the week, for overall shoulder mass and the capped-shoulder look.", 2),
     progExercise("Cable Lateral Raise", "6-10", "Lateral delts. Second weekly shoulder-width exposure.", 4),
-    progExercise("Shrugs", "6-10", "Dumbbell Shrug — upper traps. Maintain balanced trap development without making traps a visual priority.", 2),
-    progExercise("Manual Neck Isometrics", "3 x 20-30 sec", "Neck flexors, extensors and lateral flexors. Controlled neck development without excessive trap emphasis.", 2)
+    progExercise("Shrugs", "6-10", "Smith-Machine Shrug — upper traps. Maintain balanced trap development without making traps a visual priority.", 2),
+    progExercise("Leg Curl", "6-10", "Seated Leg Curl — second weekly hamstring exposure, so hamstrings still get trained when Lower B is missed.", 2)
   ],
   "Day 6 - Arms and Forearms": [
     progExercise("Incline DB Curl", "6-10", "Incline Dumbbell Curl — biceps long head. Lengthened-position long-head hypertrophy.", 4),
