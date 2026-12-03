@@ -1,4 +1,5 @@
 import { findVariant } from "./program.js";
+import { dailyDietTotals } from "./skincare.js";
 
 // Export for AI: one Markdown file that lays out every section's data so an LLM can read
 // it in one go. Training (the core of the app) gets per-exercise tables in date order; every
@@ -11,7 +12,7 @@ const SECTION_GROUPS = [
   ["Recovery", ["sleepLogs", "recoveryLogs", "stimulantLogs"]],
   ["Supplements", ["supplements", "supplementLogs"]],
   ["Cycle, peptides and bloodwork", ["peptideRecords", "administrationSchedules", "administrationLogs", "vialRecords", "peptideSources", "bloodworkReports", "bloodworkMarkers", "bloodworkReminders"]],
-  ["Appearance", ["skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
+  ["Appearance", ["skincareProducts", "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
   ["Constraints and interventions", ["constraintCases", "externalConstraintLogs", "interventions"]],
   ["Reviews and records", ["monthlyReviews", "reviews", "prs", "aiSavedInsights"]],
   ["Legacy history", ["historical"]]
@@ -24,7 +25,7 @@ const EXCLUDED_KEYS = new Set([
   "images", "imageCategories", "motivationalVisuals", "libraryFavorites", "libraryRecentlyViewed", "_deleted",
   "changeHistory", "tasks", "reminders", "exercises", "trainingSplits", "referenceSources", "equipmentProfiles"
 ]);
-const HANDLED_KEYS = new Set(["schemaVersion", "profile", "trainingProgram", "activeSplitId", "workouts", "customSessions", "preferredVariants"]);
+const HANDLED_KEYS = new Set(["schemaVersion", "profile", "trainingProgram", "activeSplitId", "workouts", "customSessions", "preferredVariants", "skincareLogs"]);
 
 const DROP_FIELDS = new Set(["imageId", "imageIds", "photoId", "thumbnail", "dataUrl", "blob", "fileData", "createdAt", "updatedAt", "aiAdvice"]);
 
@@ -100,6 +101,25 @@ function trainingSection(data) {
   return lines;
 }
 
+// Skincare day by day, next to that day's and the previous day's diet, so an LLM can look
+// for links between skin quality, products and food without joining tables itself.
+function skincareSection(data) {
+  const logs = [...(data.skincareLogs || [])].sort(byDate);
+  if (!logs.length) return [];
+  const diet = dailyDietTotals(data);
+  const prev = (date) => { const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA"); };
+  const food = (t) => (t && t.calories ? `${Math.round(t.calories)} kcal, P${Math.round(t.protein)} C${Math.round(t.carbs)} F${Math.round(t.fat)} Fi${Math.round(t.fibre)}` : "");
+  const lines = ["## Skincare log (day by day)", "",
+    "Rating is skin quality out of 10 (blank = not rated). AM/PM show the products used, or \"skipped\". Derma pen is a weekly Thursday treatment. Diet columns are grams (P protein, C carbs, F fat, Fi fibre) from the meal log.", "",
+    "| Date | Rating | AM | PM | Derma pen | Diet that day | Diet day before | Notes |", "|---|---|---|---|---|---|---|---|"];
+  logs.forEach(l => {
+    const slot = (done, products) => (done ? ((products || []).join(", ") || "done") : "skipped");
+    lines.push(`| ${cell(l.date)} | ${cell(l.rating)} | ${cell(slot(l.amDone, l.amProducts))} | ${cell(slot(l.pmDone, l.pmProducts))} | ${l.dermaPen ? "yes" : ""} | ${cell(food(diet[l.date]))} | ${cell(food(diet[prev(l.date)]))} | ${cell(l.notes)} |`);
+  });
+  lines.push("");
+  return lines;
+}
+
 function jsonSection(title, data, keys) {
   const present = keys.filter(k => {
     const v = data[k];
@@ -140,6 +160,7 @@ export function buildAiExport(data, now = new Date()) {
   const profile = clean(data.profile || {});
   if (Object.keys(profile).length) lines.push("## Profile", "", "```json", JSON.stringify(profile), "```", "");
   lines.push(...trainingSection(data), "");
+  lines.push(...skincareSection(data));
 
   const covered = new Set([...HANDLED_KEYS, ...EXCLUDED_KEYS]);
   SECTION_GROUPS.forEach(([title, keys]) => { keys.forEach(k => covered.add(k)); lines.push(...jsonSection(title, data, keys)); });

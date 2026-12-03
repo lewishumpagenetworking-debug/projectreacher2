@@ -1,3 +1,4 @@
+import { renderSkincare, setupSkincareEventDelegation } from "./render-skincare.js";
 import { $ } from "./dom.js";
 import { buildAiExport, downloadAiExport } from "./ai-export.js";
 import { getData, migrateData, exportData, importData, fullRestoreFromBackup, deleteItem } from "./data.js";
@@ -79,6 +80,7 @@ export function refreshAll() {
   renderPhotoCompare(data);
   renderBodyMilestoneVision(data);
   renderAppearance(data);
+  renderSkincare(data);
   renderAiSpecialists(data);
   renderNutrition(data);
   renderSupplements(data);
@@ -144,7 +146,7 @@ const COLLECTION_LABELS = {
   stimulantLogs: "Stimulant logs", supplementLogs: "Supplement logs", mealLogs: "Meal logs",
   progressPhotos: "Progress photos", monthlyReviews: "Monthly reviews", motivationalVisuals: "Motivational visuals",
   sleepLogs: "Sleep logs", hydrationLogs: "Hydration logs",
-  skinLogs: "Skin logs", hairLogs: "Hair logs", productExperiments: "Product experiments",
+  skinLogs: "Skin logs", skincareLogs: "Skincare logs", skincareProducts: "Skincare products", hairLogs: "Hair logs", productExperiments: "Product experiments",
   appearanceCheckins: "Appearance check-ins", aiConversationsPerformance: "Performance Coach conversations",
   aiConversationsAppearance: "Appearance Director conversations", aiConversationsShared: "Shared AI conversations",
   aiSavedInsights: "Saved AI insights",
@@ -406,6 +408,7 @@ setupMilestonesEventDelegation();
 setupImageLibraryEventDelegation();
 setupRecoveryEventDelegation();
 setupAppearanceEventDelegation();
+setupSkincareEventDelegation();
 setupAiEventDelegation();
 setupCardioEventDelegation();
 refreshAll();
