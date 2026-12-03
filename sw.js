@@ -8,14 +8,14 @@
 // are served from the saved copy first, which also lets sign-in work offline.
 // Supabase API calls are never cached.
 
-const CACHE = "reacher-v1";
+const CACHE = "reacher-v2";
 const NETWORK_TIMEOUT_MS = 4000;
 const CDN_HOSTS = ["esm.sh", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(["./", "index.html", "style.css", "blueprint.css", "js/main.js", "manifest.webmanifest"]))
+      .then(c => c.addAll(["./", "index.html", "style.css", "blueprint.css", "js/main.js", "js/cloud.js", "vendor/supabase-js-2.49.4.js", "manifest.webmanifest"]))
       .catch(() => {})
       .then(() => self.skipWaiting())
   );
