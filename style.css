@@ -1,44 +1,46 @@
 :root {
-  /* ---- Blueprint visual system (matches "The Blueprint" guide: black, gold, Bebas Neue) ---- */
-  --bg: #080808;
-  --bg-hi: #111111;
-  --card: #141414;
-  --card-hi: #1a1a1a;
-  --surface-deep: #0d0d0d;  /* deep neutral surface: inputs, chart boxes, code-like fills */
-  --track-bg: #1c1c1c;      /* progress-bar/track background */
-  --line: #2a2a2a;
-  --line-hi: #3a3a3a;
-  --muted: #8f8f8f;
-  --text: #e6e6e6;
+  /* ---- Aesthetic Protocol visual system ---- */
+  --bg: #08090a;
+  --bg-hi: #14161a;
+  --card: #16171b;
+  --card-hi: #1c1e23;
+  --surface-deep: #0d0e10;  /* deep neutral surface: inputs, chart boxes, code-like fills */
+  --track-bg: #1c1d22;      /* progress-bar/track background */
+  --line: #2b2c31;
+  --line-hi: #3a3c43;
+  --muted: #9a9ba5;
+  --text: #f5f4f0;
 
-  --accent: #c9a84c;       /* Blueprint gold - primary accent (CTAs, active states, primary chart series) */
-  --accent-2: #e8c97a;     /* light gold - secondary accent */
-  --accent-soft: rgba(201, 168, 76, 0.12);
-  --accent-2-soft: rgba(232, 201, 122, 0.12);
-  --accent-ink: #140f02;   /* dark text for on-gold surfaces */
+  --accent: #c9ff3b;       /* acid lime - primary brand accent (CTAs, active states, primary chart series) */
+  --accent-2: #4c7eff;     /* steel blue - secondary accent */
+  --accent-soft: rgba(201, 255, 59, 0.14);
+  --accent-2-soft: rgba(76, 126, 255, 0.14);
+  --accent-ink: #0d1400;   /* dark text for on-accent (lime) surfaces */
 
-  --good: #3cc27a;         /* success / on-target */
-  --good-soft: rgba(60, 194, 122, 0.12);
-  --good-ink: #04150a;
+  --good: #33d17a;         /* success / on-target (distinct semantic colour, not the brand accent) */
+  --good-soft: rgba(51, 209, 122, 0.12);
+  --good-ink: #04150a;     /* dark text for on-good (green) surfaces */
 
-  --warn: #e0a83c;         /* caution / monitor */
+  --warn: #e0a83c;         /* caution / monitor - controlled amber */
   --warn-soft: rgba(224, 168, 60, 0.12);
 
-  --danger: #e0533f;       /* critical / constraint */
-  --danger-soft: rgba(224, 83, 63, 0.12);
+  --danger: #e8453d;       /* critical / constraint - controlled red */
+  --danger-soft: rgba(232, 69, 61, 0.12);
   --danger-ink: #1c0000;
 
-  --shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 0 1px rgba(201, 168, 76, 0.4), 0 10px 28px rgba(201, 168, 76, 0.14);
-  --radius: 10px;
-  --t-fast: 160ms;
-  --t-med: 280ms;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(201, 255, 59, 0.35), 0 10px 28px rgba(201, 255, 59, 0.14);
+  --radius: 16px;
+  --t-fast: 150ms;
+  --t-med: 240ms;
   --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 
-  /* Bebas Neue + Inter load from Google Fonts (index.html). Offline, the system stack
-     below takes over, so the app still works with no network. */
-  --font-display: "Bebas Neue", Impact, "Arial Narrow", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Display type: no webfont is loaded (this app runs fully offline, with zero passive
+     network requests at load time) — the bold/condensed/high-impact "instrument readout"
+     look is achieved with heavy weight + tightened tracking on the system-font stack
+     rather than adding an external font dependency. */
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,8 +58,8 @@ body {
   margin: 0;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 15% 0%, rgba(201, 168, 76, 0.07) 0%, transparent 38%),
-    radial-gradient(circle at 100% 0%, rgba(232, 201, 122, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 15% 0%, rgba(201, 255, 59, 0.07) 0%, transparent 38%),
+    radial-gradient(circle at 100% 0%, rgba(76, 126, 255, 0.06) 0%, transparent 45%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -145,7 +147,7 @@ button, select {
   cursor: pointer;
   min-height: 44px;
   transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.20);
+  box-shadow: 0 6px 18px rgba(201, 255, 59, 0.20);
 }
 button:active { transform: scale(0.97); }
 @media (hover: hover) {
@@ -164,7 +166,7 @@ select { width: 100%; margin-bottom: 12px; background: var(--card-hi); color: va
 
 /* ---- Exercise card visual states (Train tab reward system) ---- */
 .exercise.is-active {
-  background: linear-gradient(160deg, rgba(201, 168, 76, 0.10), rgba(201, 168, 76, 0.02));
+  background: linear-gradient(160deg, rgba(201, 255, 59, 0.10), rgba(201, 255, 59, 0.02));
   border-color: var(--accent);
   box-shadow: var(--shadow-glow);
 }
@@ -248,7 +250,7 @@ textarea { min-height: 88px; margin: 12px 0; resize: vertical; }
 .small-chart { min-height: 120px; }
 .chart-svg { width: 100%; height: auto; display: block; }
 .axis { stroke: var(--line-hi); stroke-width: 2; }
-.line { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(201, 168, 76, 0.35)); }
+.line { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(201, 255, 59, 0.35)); }
 .dot { fill: var(--good); }
 .chart-label { fill: var(--muted); font-size: 14px; font-weight: 700; }
 .donut-svg { max-width: 200px; margin: 0 auto; }
@@ -607,7 +609,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.24);
+  box-shadow: 0 4px 14px rgba(201, 255, 59, 0.24);
 }
 .technique-btn:focus-visible {
   outline: 2px solid var(--good);
@@ -630,7 +632,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .valid-rep-checklist { margin: 8px 0; }
 .valid-rep-checklist .checklist-row { grid-template-columns: auto 1fr; }
 .ai-answer {
-  background: linear-gradient(160deg, rgba(201, 168, 76, 0.06), transparent 60%), var(--surface-deep);
+  background: linear-gradient(160deg, rgba(201, 255, 59, 0.06), transparent 60%), var(--surface-deep);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: 12px;
@@ -1003,10 +1005,10 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 /* ---- Hero mission card ---- */
 .command-hero {
   background:
-    linear-gradient(160deg, rgba(201, 168, 76, 0.09), rgba(232, 201, 122, 0.03) 45%, transparent 70%),
+    linear-gradient(160deg, rgba(201, 255, 59, 0.09), rgba(76, 126, 255, 0.03) 45%, transparent 70%),
     linear-gradient(160deg, var(--card-hi), var(--card));
   border: 1px solid var(--line-hi);
-  box-shadow: var(--shadow), inset 0 0 0 1px rgba(201, 168, 76, 0.06);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(201, 255, 59, 0.06);
   position: relative;
   overflow: hidden;
 }
@@ -1229,7 +1231,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   padding: 12px;
   text-align: center;
 }
-.streak-tile.streak-active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.25); }
+.streak-tile.streak-active { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(201, 255, 59, 0.25); }
 .streak-number { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .streak-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 
@@ -1283,12 +1285,12 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .mission-overlay-card {
   width: 100%;
   max-width: 420px;
-  background: linear-gradient(165deg, #17130a, var(--card));
+  background: linear-gradient(165deg, #10160a, var(--card));
   border: 1px solid var(--accent);
   border-radius: 18px;
   padding: 26px 22px;
   text-align: center;
-  box-shadow: 0 0 60px rgba(201, 168, 76, 0.20), var(--shadow);
+  box-shadow: 0 0 60px rgba(201, 255, 59, 0.20), var(--shadow);
   position: relative;
   overflow: hidden;
   animation: mission-in var(--t-med) var(--ease);
@@ -1301,7 +1303,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   content: "";
   position: absolute;
   inset: -40% -10%;
-  background: linear-gradient(100deg, transparent 40%, rgba(201, 168, 76, 0.18) 50%, transparent 60%);
+  background: linear-gradient(100deg, transparent 40%, rgba(201, 255, 59, 0.18) 50%, transparent 60%);
   animation: mission-sweep 1.4s ease-in-out 1;
 }
 @keyframes mission-sweep {
@@ -1379,7 +1381,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
   border: 1px solid var(--accent);
   border-radius: 20px;
   padding: 24px 22px 22px;
-  box-shadow: 0 0 70px rgba(201, 168, 76, 0.18), var(--shadow);
+  box-shadow: 0 0 70px rgba(201, 255, 59, 0.18), var(--shadow);
   animation: mission-in var(--t-med) var(--ease);
   max-height: 90vh;
   overflow-y: auto;
@@ -1394,11 +1396,11 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .completion-section h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .pr-highlight-card {
   border: 1px solid var(--accent-2);
-  background: linear-gradient(160deg, rgba(232, 201, 122, 0.16), rgba(201, 168, 76, 0.05));
+  background: linear-gradient(160deg, rgba(76, 126, 255, 0.16), rgba(201, 255, 59, 0.05));
   border-radius: 12px;
   padding: 12px 14px;
   margin-top: 10px;
-  box-shadow: 0 0 24px rgba(232, 201, 122, 0.18);
+  box-shadow: 0 0 24px rgba(76, 126, 255, 0.18);
 }
 .pr-highlight-title { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 4px; }
 .next-objective-card {
@@ -1502,7 +1504,7 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .deep-link-row { cursor: pointer; transition: background var(--t-fast) var(--ease); border-radius: 8px; padding-left: 4px; padding-right: 4px; }
 .deep-link-row:active { background: var(--accent-soft); }
 @media (hover: hover) {
-  .deep-link-row:hover { background: rgba(201, 168, 76, 0.06); }
+  .deep-link-row:hover { background: rgba(201, 255, 59, 0.06); }
 }
 
 /* ---- AI Specialists chat ---- */
@@ -1713,93 +1715,226 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 #cycleSundayPrepCard details ul { margin: 0; padding: 0 12px 10px 28px; }
 #cycleSundayPrepCard details li { font-size: 13px; color: var(--text); margin-bottom: 2px; }
 
-/* ---- UI clean-up (Dec 2026) ---- */
-/* The `hidden` attribute always wins over component display rules, so state tags such as
-   "Active Exercise" / "Exercise Complete" never show at the same time. */
-[hidden] { display: none !important; }
+/* ══════════════════════════════════════════════════════════════════════
+   CYCLE PROTOCOL SYSTEM
+   ══════════════════════════════════════════════════════════════════════ */
 
-/* Dashboard: secondary cards live in collapsible groups so the top of the page stays
-   focused on today's session, tasks and what to progress next. */
-.dash-group {
-  margin: 14px 0;
+/* ─── Pill selectors ───────────────────────────────────────────────── */
+.proto-selector-block { margin-bottom: 16px; }
+.proto-selector-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.proto-pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.proto-pill {
+  background: var(--card-hi);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  line-height: 1.4;
+}
+.proto-pill:hover { border-color: var(--accent); color: var(--accent); }
+.proto-pill--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ─── Badges ──────────────────────────────────────────────────────── */
+.badge-good { background: rgba(51,209,122,.15); color: var(--good); border-color: rgba(51,209,122,.3); }
+.badge-warn { background: rgba(255,180,0,.12); color: var(--warn); border-color: rgba(255,180,0,.3); }
+.badge-muted { background: var(--card-hi); color: var(--muted); border-color: var(--line); }
+
+/* ─── Cycle snapshot ─────────────────────────────────────────────── */
+.cycle-snapshot { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.cycle-snapshot-header { display: flex; flex-wrap: wrap; gap: 6px; }
+.cycle-snapshot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.snapshot-list { margin: 0; padding: 0 0 0 4px; list-style: none; }
+.snapshot-list li { font-size: 12px; padding: 3px 0; color: var(--text); }
+.snapshot-list--good li { color: var(--good); }
+.snapshot-list--warn li { color: var(--warn); }
+
+/* ─── Dose compounds ─────────────────────────────────────────────── */
+.dose-compounds-list { display: flex; flex-direction: column; gap: 6px; }
+.dose-compound-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 140px;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.dose-compound-name { font-weight: 600; color: var(--text); }
+.dose-compound-route { color: var(--muted); font-size: 12px; }
+.dose-compound-freq { color: var(--accent); font-size: 12px; font-weight: 500; }
+@media (max-width: 480px) {
+  .dose-compound-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ─── Dose table ──────────────────────────────────────────────────── */
+.dose-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dose-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.dose-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dose-table tr:last-child td { border-bottom: none; }
+
+/* ─── Week timeline ───────────────────────────────────────────────── */
+.week-timeline { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.week-row {
+  border-radius: 8px;
+  border-left: 3px solid var(--line);
+  padding: 8px 12px;
+  background: var(--surface-deep);
+}
+.week-row-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.week-label { font-size: 13px; font-weight: 700; color: var(--text); }
+.week-phase-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--card-hi);
+  color: var(--muted);
+}
+.week-row-notes { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* Phase accent colours */
+.phase-foundation { border-left-color: var(--accent-2); }
+.phase-foundation .week-phase-badge { background: var(--accent-2-soft); color: var(--accent-2); }
+.phase-building { border-left-color: var(--good); }
+.phase-building .week-phase-badge { background: rgba(51,209,122,.15); color: var(--good); }
+.phase-peak { border-left-color: var(--accent); }
+.phase-peak .week-phase-badge { background: var(--accent-soft); color: var(--accent); }
+.phase-transition { border-left-color: var(--warn); }
+.phase-transition .week-phase-badge { background: rgba(255,180,0,.12); color: var(--warn); }
+.phase-clearance { border-left-color: var(--muted); }
+.phase-finish { border-left-color: var(--danger); }
+.phase-finish .week-phase-badge { background: rgba(255,80,80,.12); color: var(--danger); }
+
+/* ─── Info boxes ──────────────────────────────────────────────────── */
+.proto-info-box {
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.proto-info-box--good { border-color: rgba(51,209,122,.3); background: rgba(51,209,122,.06); }
+.proto-info-box--warn { border-color: rgba(255,180,0,.3); background: rgba(255,180,0,.06); }
+
+/* ─── Support protocol ───────────────────────────────────────────── */
+.supp-group { margin-bottom: 14px; }
+.supp-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.supp-group ul { margin: 0; padding: 0 0 0 16px; }
+.supp-group li { font-size: 13px; padding: 2px 0; color: var(--text); }
+.monitor-list { margin: 0; padding: 0 0 0 16px; }
+.monitor-list li { font-size: 13px; padding: 3px 0; color: var(--text); }
+
+/* ─── E2 management ───────────────────────────────────────────────── */
+.e2-target-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.e2-target-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.e2-target-value { font-size: 16px; font-weight: 700; color: var(--accent); }
+.e2-symptom-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.e2-symptom-col ul { margin: 4px 0 0; padding: 0 0 0 16px; }
+.e2-symptom-col li { font-size: 12px; padding: 2px 0; color: var(--text); }
+
+/* ─── Injection protocol ─────────────────────────────────────────── */
+.inj-freq-box { background: var(--surface-deep); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.inj-freq-row { padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
+.inj-freq-row:last-child { border-bottom: none; }
+.inj-freq-preferred { background: var(--accent-soft); }
+.inj-freq-preferred .proto-selector-label { color: var(--accent); }
+.inj-freq-preferred span:last-child { color: var(--accent); font-size: 12px; }
+
+/* ─── Bloodwork ───────────────────────────────────────────────────── */
+.bloodwork-checkpoint {
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.bloodwork-checkpoint-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+.bloodwork-label { font-size: 13px; font-weight: 700; color: var(--text); }
+.bloodwork-markers { margin: 0; padding: 0 0 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.bloodwork-markers li { font-size: 12px; color: var(--muted); padding: 1px 0; }
+@media (max-width: 480px) { .bloodwork-markers { grid-template-columns: 1fr; } }
+
+/* ─── Peptide stacks ──────────────────────────────────────────────── */
+.peptide-stack-card {
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.peptide-stack-header { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.peptide-stack-icon { font-size: 22px; }
+.peptide-stack-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.peptide-compound-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 8px;
   overflow: hidden;
 }
-.dash-group > summary {
-  list-style: none;
-  cursor: pointer;
+.peptide-compound-card summary {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 16px 18px;
-  min-height: 48px;
-  box-sizing: border-box;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 12px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  background: var(--card-hi);
 }
-.dash-group > summary::-webkit-details-marker { display: none; }
-.dash-group > summary::after {
-  content: "▾";
-  margin-left: auto;
-  color: var(--muted);
-  transition: transform var(--t-med, 0.2s) ease;
-}
-.dash-group[open] > summary::after { transform: rotate(180deg); }
-.dash-group-title { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text); }
-.dash-group-sub { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dash-group-body { padding: 0 10px 10px; }
-.dash-group-body > .card,
-.dash-group-body > .grid { margin-left: 0; margin-right: 0; }
-.dash-group-body > .card:first-child,
-.dash-group-body > .grid:first-child { margin-top: 0; }
+.peptide-compound-card summary::-webkit-details-marker { display: none; }
+.peptide-compound-card[open] summary { border-bottom: 1px solid var(--line); }
+.peptide-compound-card > *:not(summary) { padding: 10px 12px; }
+.peptide-name { font-size: 13px; font-weight: 600; color: var(--text); }
 
-/* Sticky Save Workout bar: solid backing so it never looks like it's floating over content. */
-@media (max-width: 620px) {
-  section.card:has(#saveWorkout) .actions {
-    background: var(--bg);
-    border-top: 1px solid var(--line);
-    margin: 10px -14px -14px;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-  }
-  section.card:has(#saveWorkout) .actions #saveWorkout { flex: 1; }
-}
-
-/* Collapsible section headers (task list, Session Images, During training...) were inheriting the big stat-number style from `.card strong`. */
-.card summary strong {
-  display: inline;
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: 0;
-  line-height: 1.3;
-}
-.dash-group-title { white-space: nowrap; }
-.dash-group-sub { flex: 1 1 auto; min-width: 0; }
-/* Bold words inside small helper text (e.g. "Equipment: Incline DB Press") stay text-sized. */
-.card .small strong {
-  display: inline;
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: 0;
-}
-/* "See Technique" label was picking up the muted `.card span` colour on the lime button. */
-.card .technique-btn span { color: inherit; }
-#ntfyCard a { color: var(--accent); }
-#ntfyNudgeDays { margin: 6px 0 10px; }
-
-/* Navigation drawer: scrolls when the screen is shorter than the menu (phones with the
-   browser toolbar showing), so More and the sync button are always reachable. */
-.nav-drawer {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-}
-.nav-drawer-items { flex: 0 0 auto; }
-@media (max-height: 760px) {
-  .nav-drawer-items .nav-btn { padding: 9px 12px; min-height: 40px; }
-  .nav-drawer-header { margin-bottom: 10px; }
+/* ─── Responsive fixes ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .cycle-snapshot-cols { grid-template-columns: 1fr; }
+  .e2-symptom-cols { grid-template-columns: 1fr; }
+  .inj-freq-row { flex-direction: column; gap: 4px; }
 }
