@@ -1120,7 +1120,7 @@ export const AESTHETIC_PROTOCOL_V2_PROGRAM = {
     progExercise("Seated DB Shoulder Press", "6-10", "Front and side delts. Secondary: triceps. The only overhead press in the week, for overall shoulder mass and the capped-shoulder look.", 2),
     progExercise("Cable Lateral Raise", "6-10", "Lateral delts. Second weekly shoulder-width exposure.", 4),
     progExercise("Shrugs", "6-10", "Smith-Machine Shrug — upper traps. Maintain balanced trap development without making traps a visual priority.", 2),
-    progExercise("Leg Curl", "6-10", "Seated Leg Curl — second weekly hamstring exposure, so hamstrings still get trained when Lower B is missed.", 2)
+    progExercise("Hack Squat", "6-10", "Quads. Secondary: glutes. Second weekly quad exposure; hamstrings are covered on Lower B.", 2)
   ],
   "Day 6 - Arms and Forearms": [
     progExercise("Incline DB Curl", "6-10", "Incline Dumbbell Curl — biceps long head. Lengthened-position long-head hypertrophy.", 4),

@@ -14,7 +14,7 @@ test("swaps replace only the named rows and keep the user's other edits", () => 
   assert.ok(applyProgrammeSwaps(days));
   assert.deepEqual(names(days["Day 1 - Upper A"]), ["Incline DB Press", "My Custom Raise", "Single-Arm Cable Rear Delt Fly"]);
   assert.deepEqual(names(days["Day 4 - Lower B"]), ["Romanian Deadlift"]);
-  assert.deepEqual(names(days["Day 5 - Upper C"]), ["Smith Incline Press", "Seated DB Shoulder Press", "Shrugs", "Leg Curl"]);
+  assert.deepEqual(names(days["Day 5 - Upper C"]), ["Smith Incline Press", "Seated DB Shoulder Press", "Shrugs", "Hack Squat"]);
   assert.match(days["Day 5 - Upper C"][2].note, /Smith-Machine Shrug/);
   assert.equal(applyProgrammeSwaps(days), false, "second run changes nothing");
 });

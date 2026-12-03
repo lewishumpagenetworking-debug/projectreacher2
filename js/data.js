@@ -278,7 +278,7 @@ export const PROGRAMME_REVISION = "2026-12-swaps";
 const PROGRAMME_SWAPS = {
   "Face Pull": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 1 - Upper A"].find(r => r.name === "Single-Arm Cable Rear Delt Fly"),
   "Wide Grip Lat Pulldown": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Seated DB Shoulder Press"),
-  "Manual Neck Isometrics": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Leg Curl"),
+  "Manual Neck Isometrics": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Hack Squat"),
   "Hanging Leg Raise": null // removed, no replacement
 };
 
