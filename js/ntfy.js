@@ -13,7 +13,8 @@
 //
 // What gets sent (Lewis's choice, Dec 2026): his existing reminders, a training-day nudge
 // naming the session and any lift ready to add load, and a heads-up after a saved workout
-// when a lift has earned a load increase. Added later: a Thursday derma pen reminder.
+// when a lift has earned a load increase. Added later: a Thursday derma pen reminder, and
+// an evening nudge to send Claude the day's food list (skipped once the day is logged).
 //
 // Settings live in the synced blob (data.ntfySettings) so every device uses the same
 // topic. What THIS device last scheduled lives in localStorage only.
@@ -33,7 +34,9 @@ export const NTFY_DEFAULTS = {
   progressionAlerts: true,
   dermaPenNudge: true,
   dermaPenTime: "19:00",
-  modelProtocolNudges: true
+  modelProtocolNudges: true,
+  foodLogNudge: true,
+  foodLogTime: "20:30"
 };
 
 const STATE_KEY = "projectReacher.ntfyScheduled";
@@ -205,6 +208,22 @@ export function buildNtfyPlan(data, now = new Date(), { clickUrl = null } = {}) 
         push("pr-mpm", mp.pmTime, "Night skincare",
           penTomorrow ? "Night routine, but no retinol or acids tonight: derma pen tomorrow." : `Night routine, then lights out by ${mp.lightsOut}.`, ["crescent_moon"]);
       }
+    });
+  }
+
+  if (s.foodLogNudge) {
+    days.forEach(day => {
+      const iso = isoDay(day);
+      if ((data.mealLogs || []).some(m => m && m.date === iso && !m.isDraft)) return; // day already logged
+      const at = atLocal(day, s.foodLogTime);
+      if (!inWindow(at)) return;
+      plan.push({
+        seq: `pr-food-${ymd(day)}`,
+        at: at.toISOString(),
+        title: "Log today's food",
+        message: "Send Claude what you ate today. Rough amounts are fine; it works out the macros and logs the day.",
+        tags: ["fork_and_knife"], priority: 3, click: clickUrl
+      });
     });
   }
 

@@ -73,3 +73,16 @@ test("Thursday derma pen nudge at 19:00, skipped once logged or switched off", (
   const off = base(); off.ntfySettings.dermaPenNudge = false;
   assert.deepEqual(seqs(off), []);
 });
+
+test("evening food-log nudge is planned at 20:30 and skipped once that day is logged", () => {
+  const nudges = buildNtfyPlan(base(), NOW).filter(p => p.seq.startsWith("pr-food-"));
+  // Thu, Fri and Sat 20:30; Sun 20:30 is past the 71h horizon.
+  assert.deepEqual(nudges.map(n => n.seq), ["pr-food-20261203", "pr-food-20261204", "pr-food-20261205"]);
+  assert.equal(nudges[0].title, "Log today's food");
+  const logged = base(); logged.mealLogs = [{ id: "m1", date: "2026-12-03", calories: 2600 }];
+  assert.ok(!buildNtfyPlan(logged, NOW).some(p => p.seq === "pr-food-20261203"));
+  const draft = base(); draft.mealLogs = [{ id: "m2", date: "2026-12-03", isDraft: true }];
+  assert.ok(buildNtfyPlan(draft, NOW).some(p => p.seq === "pr-food-20261203"));
+  const off = base(); off.ntfySettings.foodLogNudge = false;
+  assert.ok(!buildNtfyPlan(off, NOW).some(p => p.seq.startsWith("pr-food-")));
+});
