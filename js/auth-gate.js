@@ -4,9 +4,10 @@
 //   - signed in                   -> show "Loading your data…" until the first cloud pull
 //                                    has been merged, then unlock
 //   - signed in but offline       -> unlock on this device's copy (it syncs when back online)
-//   - signed out                  -> show the sign-in form; signing out later locks again
+//   - signed out                  -> show the 6-digit code pad (email sign-in is a fallback);
+//                                    signing out later locks again
 import { onSyncStatusChange, cloudSignIn, cloudSignUp, STATUS } from "./sync.js";
-import { sendPasswordReset, updatePassword, onAuthStateChange } from "./cloud.js";
+import { sendPasswordReset, updatePassword, onAuthStateChange, signInWithCode, isValidCode } from "./cloud.js";
 
 const $ = id => document.getElementById(id);
 const FIRST_PULL_TIMEOUT_MS = 12000;
@@ -16,6 +17,7 @@ let recovering = false; // arrived from a password-reset link: stay locked until
 let lastState = null;
 let linkError = ""; // shown once on the sign-in form when an emailed link failed
 let slowTimer = null;
+let mode = "code"; // "code" (default 6-digit pad) or "email" (fallback form)
 
 function setLocked(locked) {
   unlocked = !locked;
@@ -27,6 +29,7 @@ function setLocked(locked) {
 function showLoading(text) {
   $("authGateLoading").hidden = false;
   $("authGateForm").hidden = true;
+  $("authGateCode").hidden = true;
   $("authGateReset").hidden = true;
   $("authGateLoadingText").textContent = text;
 }
@@ -34,6 +37,8 @@ function showLoading(text) {
 function showForm(error = "") {
   $("authGateLoading").hidden = true;
   $("authGateReset").hidden = true;
+  if (mode === "code") { showCodeForm(error); return; }
+  $("authGateCode").hidden = true;
   $("authGateForm").hidden = false;
   const err = $("authGateError");
   err.textContent = error;
@@ -42,8 +47,46 @@ function showForm(error = "") {
   $("authGateSubmit").textContent = "Sign In";
 }
 
+function showCodeForm(error = "") {
+  $("authGateLoading").hidden = true;
+  $("authGateReset").hidden = true;
+  $("authGateForm").hidden = true;
+  $("authGateCode").hidden = false;
+  const err = $("authGateCodeError");
+  err.textContent = error;
+  err.hidden = !error;
+  const input = $("authGateCodeInput");
+  input.disabled = false;
+  if (error) input.value = "";
+  $("authGateCodeSubmit").disabled = false;
+  $("authGateCodeSubmit").textContent = "Unlock";
+  setTimeout(() => input.focus(), 50);
+}
+
+
+async function submitCode(e) {
+  e?.preventDefault();
+  const input = $("authGateCodeInput");
+  input.value = input.value.replace(/\D/g, "").slice(0, 6);
+  if (!isValidCode(input.value)) { showCodeForm("Enter all 6 digits."); return; }
+  input.disabled = true;
+  $("authGateCodeSubmit").disabled = true;
+  $("authGateCodeSubmit").textContent = "Unlocking…";
+  try {
+    await signInWithCode(input.value);
+    input.value = "";
+    showLoading("Loading your data from the cloud…");
+  } catch (err) {
+    const msg = err?.message || String(err);
+    if (/invalid/i.test(msg)) showCodeForm("Wrong code. Try again.");
+    else if (/rate|too many/i.test(msg)) showCodeForm("Too many tries. Wait a few minutes, then try again.");
+    else showCodeForm(`Couldn't unlock: ${msg}`);
+  }
+}
+
 function showResetForm(error = "") {
   $("authGateLoading").hidden = true;
+  $("authGateCode").hidden = true;
   $("authGateForm").hidden = true;
   $("authGateReset").hidden = false;
   const err = $("authGateResetError");
@@ -60,7 +103,7 @@ function onStatus(state) {
 
   if (!state.userId && !state.offlineSession) {
     clearTimeout(slowTimer); slowTimer = null;
-    if (!unlocked && !$("authGateForm").hidden) return; // keep what the user typed
+    if (!unlocked && (!$("authGateForm").hidden || !$("authGateCode").hidden)) return; // keep what the user typed
     setLocked(true);
     showForm(linkError);
     linkError = "";
@@ -161,11 +204,21 @@ export function setupAuthGate() {
     linkError = /expired/i.test(hashParams.get("error_code") || hashParams.get("error_description") || "")
       ? "That email link has expired or was already used. Sign in, or tap \"Forgot password?\" for a new one."
       : `That email link didn't work (${hashParams.get("error_description") || hashParams.get("error_code") || hashParams.get("error")}). Sign in, or tap "Forgot password?" for a new one.`;
+    mode = "email";
     history.replaceState(null, "", location.pathname + location.search);
   }
   $("authGateForm").addEventListener("submit", submit);
   $("authGateCreate").addEventListener("click", createAccount);
   $("authGateForgot").addEventListener("click", forgotPassword);
+  $("authGateCode").addEventListener("submit", submitCode);
+  $("authGateCodeInput").addEventListener("input", () => {
+    const input = $("authGateCodeInput");
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+      $("authGateCodeError").hidden = true;
+    if (input.value.length === 6) submitCode();
+  });
+  $("authGateUseEmail").addEventListener("click", () => { mode = "email"; showForm(); });
+  $("authGateUseCode").addEventListener("click", () => { mode = "code"; showForm(); });
   $("authGateReset").addEventListener("submit", saveNewPassword);
   onSyncStatusChange(onStatus);
   onAuthStateChange((_session, event) => {

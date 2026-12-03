@@ -2,7 +2,7 @@
 // gracefully: if cloud isn't configured (js/cloud-config.js left blank),
 // nothing in this file ever touches the network, and the app runs exactly
 // as it did before cloud sync existed.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./cloud-config.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, OWNER_LOGIN } from "./cloud-config.js";
 
 const TABLE = "reacher_cloud_data";
 let clientPromise = null;
@@ -61,6 +61,32 @@ export async function updatePassword(password) {
   if (!client) throw new Error("Cloud sync is not configured.");
   const { error } = await client.auth.updateUser({ password });
   if (error) throw error;
+}
+
+// The 6-digit code is never sent as-is: it's stretched into the account password, so the
+// stored password is never a bare common number like 123456.
+export async function codeToPassword(code) {
+  const bytes = new TextEncoder().encode(`aesthetic-protocol:${code}`);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return "ap1-" + [...new Uint8Array(hash)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+export function isValidCode(code) {
+  return /^\d{6}$/.test(code);
+}
+
+export async function signInWithCode(code) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { data, error } = await client.auth.signInWithPassword({ email: OWNER_LOGIN, password: await codeToPassword(code) });
+  if (error) throw error;
+  return data;
+}
+
+/** Signed-in only: makes `code` the app code for this account (replaces the password). */
+export async function setAppCode(code) {
+  if (!isValidCode(code)) throw new Error("The code must be exactly 6 digits.");
+  await updatePassword(await codeToPassword(code));
 }
 
 export async function signOut() {

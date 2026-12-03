@@ -29,14 +29,22 @@
         <div class="auth-gate-spinner" aria-hidden="true"></div>
         <p id="authGateLoadingText" class="small">Checking your account…</p>
       </div>
+      <form id="authGateCode" hidden autocomplete="off">
+        <p class="small">Enter your 6-digit code.</p>
+        <input id="authGateCodeInput" class="auth-code-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="6-digit code">
+        <p id="authGateCodeError" class="auth-gate-error" role="alert" hidden></p>
+        <button type="submit" id="authGateCodeSubmit">Unlock</button>
+        <button type="button" id="authGateUseEmail" class="link-button">Use email and password instead</button>
+      </form>
       <form id="authGateForm" hidden autocomplete="on">
-        <p class="small">Sign in to open your training log.</p>
+        <p class="small">Sign in with email. Once in, set a 6-digit code in More &gt; Cloud Account.</p>
         <label>Email <input id="authGateEmail" type="email" autocomplete="username" required></label>
         <label>Password <input id="authGatePassword" type="password" autocomplete="current-password" required></label>
         <p id="authGateError" class="auth-gate-error" role="alert" hidden></p>
         <button type="submit" id="authGateSubmit">Sign In</button>
         <button type="button" id="authGateCreate" class="link-button">First time here? Create an account</button>
         <button type="button" id="authGateForgot" class="link-button">Forgot password?</button>
+        <button type="button" id="authGateUseCode" class="link-button">Back to code</button>
       </form>
       <form id="authGateReset" hidden>
         <p class="small">Choose a new password for your account.</p>
@@ -1204,6 +1212,13 @@
           </div>
         </div>
         <div id="cloudSignedInPanel" hidden>
+          <div class="app-code-setup">
+            <label>6-digit app code
+              <input id="appCodeInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••••">
+            </label>
+            <button type="button" id="appCodeSave">Set code</button>
+          </div>
+          <p class="small" id="appCodeStatus">This code unlocks the app on any device. Setting it replaces your account password.</p>
           <div class="actions">
             <button id="cloudSyncNow">Sync Now</button>
             <button class="secondary" id="cloudSignOut">Sign Out</button>
