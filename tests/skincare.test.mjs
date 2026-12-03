@@ -13,8 +13,14 @@ test("one log per day, with a deterministic id that merges across devices", () =
   assert.equal(a.id, skincareLogId("2026-12-03"));
   const phone = { skincareLogs: [{ ...a, amDone: true, updatedAt: "2026-12-03T08:00:00Z" }] };
   const laptop = { skincareLogs: [{ ...a, pmDone: true, updatedAt: "2026-12-03T21:00:00Z" }] };
-  const merged = mergeBlobs(phone, laptop, null);
-  assert.equal(merged.skincareLogs.length, 1);
+  assert.equal(mergeBlobs(phone, laptop, null).skincareLogs.length, 1);
+  // With field times (as the card writes them), both devices' ticks survive the merge.
+  const p2 = { skincareLogs: [{ ...a, amDone: true, rating: 7, updatedAt: "2026-12-03T08:00:00Z", _fieldTimes: { amDone: "2026-12-03T08:00:00Z", rating: "2026-12-03T08:00:00Z" } }] };
+  const l2 = { skincareLogs: [{ ...a, pmDone: true, rating: 6, updatedAt: "2026-12-03T21:00:00Z", _fieldTimes: { pmDone: "2026-12-03T21:00:00Z" } }] };
+  const m = mergeBlobs(p2, l2, null).skincareLogs[0];
+  assert.equal(m.amDone, true); assert.equal(m.pmDone, true);
+  assert.equal(m.rating, 7, "rating last changed on the phone");
+  assert.deepEqual(mergeBlobs(l2, p2, null).skincareLogs[0].rating, 7, "same result either way round");
 });
 
 test("Thursday is derma pen day", () => {
@@ -37,8 +43,10 @@ test("insights compare products and the previous day's diet", () => {
     mealLogs.push({ date: day(i), calories: 2000 + i * 100, protein: 150, carbs: 200 + i * 20, fat: 60, fibre: 30 });
   }
   mealLogs.push({ date: day(3), calories: 9999, isDraft: true });
-  const data = { skincareLogs, mealLogs };
-  assert.equal(dailyDietTotals(data)[day(3)].calories, 2300, "drafts ignored");
+  const nutritionLogs = [{ date: day(3), calories: 2300, protein: 150 }, { date: "2026-10-01", calories: 1800 }];
+  const data = { skincareLogs, mealLogs, nutritionLogs };
+  assert.equal(dailyDietTotals(data)[day(3)].calories, 2300, "drafts ignored, daily entry not double-counted");
+  assert.equal(dailyDietTotals(data)["2026-10-01"].calories, 1800, "daily entry used when no meals");
   const ins = skinRatingInsights(data);
   const ret = ins.productRows.find(r => r.name === "Retinol");
   assert.equal(ret.withAvg, 8); assert.equal(ret.withoutAvg, 6);

@@ -1118,6 +1118,8 @@ export function importAndMergeData(importedRaw, currentState) {
   record("sleepLogs", mergeByIdGeneric(current.sleepLogs, imported.sleepLogs, detectDuplicateById));
   record("hydrationLogs", mergeByIdGeneric(current.hydrationLogs, imported.hydrationLogs, detectDuplicateById));
   record("skinLogs", mergeByIdGeneric(current.skinLogs, imported.skinLogs, detectDuplicateById));
+  record("skincareLogs", mergeByIdGeneric(current.skincareLogs, imported.skincareLogs, detectDuplicateById));
+  record("skincareProducts", mergeByIdGeneric(current.skincareProducts, imported.skincareProducts, detectDuplicateById));
   record("hairLogs", mergeByIdGeneric(current.hairLogs, imported.hairLogs, detectDuplicateById));
   record("productExperiments", mergeByIdGeneric(current.productExperiments, imported.productExperiments, detectDuplicateById));
   record("appearanceCheckins", mergeByIdGeneric(current.appearanceCheckins, imported.appearanceCheckins, detectDuplicateById));

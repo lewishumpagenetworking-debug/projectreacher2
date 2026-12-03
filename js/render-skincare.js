@@ -5,7 +5,7 @@ import { getData, saveData, uid } from "./data.js";
 import { lineChart } from "./charts.js";
 import {
   ensureSkincareLog, findSkincareLog, isDermaPenDay, activeProducts, lastUsedProducts,
-  skinRatingInsights, describeCorrelation, MIN_DAYS_PER_GROUP, MIN_DIET_DAYS
+  skinRatingInsights, describeCorrelation, stampChangedFields, MIN_DAYS_PER_GROUP, MIN_DIET_DAYS
 } from "./skincare.js";
 
 const todayISO = () => new Date().toLocaleDateString("en-CA");
@@ -124,7 +124,9 @@ function productsHtml(data) {
 function update(mutator) {
   const data = getData();
   const log = ensureSkincareLog(data, currentDate());
+  const before = structuredClone(log);
   mutator(log, data);
+  stampChangedFields(before, log);
   log.updatedAt = new Date().toISOString();
   saveData(data);
   renderSkincare(data);

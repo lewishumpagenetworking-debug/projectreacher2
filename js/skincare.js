@@ -46,17 +46,32 @@ export function lastUsedProducts(data, slot, beforeDate) {
   return activeProducts(data, slot).map(p => p.name);
 }
 
-/** Calories and macros eaten per date, from meal logs (non-draft) plus daily nutrition logs. */
+/** Calories and macros eaten per date. Meal logs (non-draft) win; a daily nutrition entry
+ *  is only the fallback for dates with no meals, since meals can be copied into it. */
 export function dailyDietTotals(data) {
-  const out = {};
-  const add = (date, r) => {
-    if (!date) return;
-    const t = out[date] || (out[date] = { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 });
-    ["calories", "protein", "carbs", "fat", "fibre"].forEach(k => { t[k] += Number(r[k]) || 0; });
+  const sum = (rows) => {
+    const out = {};
+    rows.forEach(r => {
+      if (!r.date) return;
+      const t = out[r.date] || (out[r.date] = { calories: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 });
+      ["calories", "protein", "carbs", "fat", "fibre"].forEach(k => { t[k] += Number(r[k]) || 0; });
+    });
+    return out;
   };
-  (data.mealLogs || []).forEach(m => { if (!m.isDraft) add(m.date, m); });
-  (data.nutritionLogs || []).forEach(n => add(n.date, n));
-  return out;
+  const meals = sum((data.mealLogs || []).filter(m => !m.isDraft));
+  const daily = sum(data.nutritionLogs || []);
+  return { ...daily, ...meals };
+}
+
+/** Stamps which fields changed and when, so sync can merge one day's record field by field. */
+export function stampChangedFields(before, after, nowIso = new Date().toISOString()) {
+  const times = { ...(after._fieldTimes || {}) };
+  Object.keys(after).forEach(k => {
+    if (k.startsWith("_") || k === "updatedAt" || k === "createdAt") return;
+    if (JSON.stringify(before?.[k]) !== JSON.stringify(after[k])) times[k] = nowIso;
+  });
+  after._fieldTimes = times;
+  return after;
 }
 
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;

@@ -118,6 +118,28 @@ function choose(l, c, baseFp, hasBase, tieBreak) {
 
 const preferNewerRecord = (l, c) => (recordTime(c) > recordTime(l) ? c : l);
 
+/**
+ * Records that carry `_fieldTimes` (field -> ISO time it last changed, e.g. a day's skincare
+ * log) merge field by field: each field comes from whichever side changed it last, so a
+ * morning tick on the phone and a night tick on the laptop both survive.
+ */
+function mergeFieldwise(l, c) {
+  const lt = l._fieldTimes || {}, ct = c._fieldTimes || {};
+  const out = { ...preferNewerRecord(l, c) };
+  const fields = new Set([...Object.keys(l), ...Object.keys(c)].filter(k => !k.startsWith("_") && k !== "updatedAt" && k !== "createdAt"));
+  const times = {};
+  fields.forEach(k => {
+    const fromCloud = time(ct[k]) > time(lt[k]) || (!(k in l) && k in c);
+    const src = fromCloud ? c : l;
+    if (k in src) out[k] = src[k]; else delete out[k];
+    const t = fromCloud ? ct[k] : lt[k];
+    if (t) times[k] = t;
+  });
+  out._fieldTimes = times;
+  out.updatedAt = recordTime(c) > recordTime(l) ? c.updatedAt : l.updatedAt;
+  return out;
+}
+
 function mergeIdArrays(localArr, cloudArr, dead, baseRecords, hasBase) {
   const order = [];
   const byId = new Map();
@@ -133,6 +155,7 @@ function mergeIdArrays(localArr, cloudArr, dead, baseRecords, hasBase) {
     const { l, c } = byId.get(id);
     if (!l) return c;
     if (!c) return l;
+    if (l._fieldTimes && c._fieldTimes && fingerprint(l) !== fingerprint(c)) return mergeFieldwise(l, c);
     return choose(l, c, baseRecords?.[id], hasBase, preferNewerRecord);
   });
 }
