@@ -208,9 +208,12 @@ export function getData() {
   }
 }
 
-export function saveData(data) {
+// opts.fromSync: the write is the cloud sync applying a merge, so it keeps the merged
+// _modifiedAt and doesn't announce itself as a fresh local edit (which would echo a push).
+export function saveData(data, opts = {}) {
+  if (!opts.fromSync) data._modifiedAt = new Date().toISOString();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  window.dispatchEvent(new CustomEvent("reacher:data-changed"));
+  if (!opts.fromSync) window.dispatchEvent(new CustomEvent("reacher:data-changed"));
 }
 
 // Keeps a timestamped snapshot of the pre-migration blob so a bad migration is always recoverable

@@ -2,7 +2,11 @@
 // read/write layer (nothing about existing screens changes); this module's only
 // job is keeping a Supabase row in sync with it whenever a connection + login exist.
 import { getData, saveData, SCHEMA_VERSION } from "./data.js";
-import { isCloudConfigured, getSession, onAuthStateChange, pushToCloud, pullFromCloud, signIn, signUp, signOut } from "./cloud.js";
+import { mergeBlobs, buildBase } from "./sync-merge.js";
+import { isCloudConfigured, getSession, onAuthStateChange, pushToCloud, pullFromCloud, signIn, signUp, signOut,
+  listCloudFiles, uploadCloudFile, downloadCloudFile, removeCloudFiles } from "./cloud.js";
+import { listImageIds, getImageBlob, putImageBlob, deleteImageBlob } from "./image-store.js";
+import { listBloodworkFileIds, getBloodworkFileBlob, putBloodworkFileBlob, deleteBloodworkFileBlob } from "./bloodwork-files.js";
 
 const PUSH_DEBOUNCE_MS = 2000;
 
@@ -43,27 +47,31 @@ export function getSyncState() {
   return state;
 }
 
-const ID_COLLECTIONS = [
-  "checkins", "measurements", "workouts", "bodyweightLogs", "nutritionLogs",
-  "recoveryLogs", "stimulantLogs", "supplementLogs", "mealLogs", "progressPhotos", "prs",
-  "monthlyReviews", "exercises", "supplements"
-];
+// localStorage key holding the ids present after this device's last successful
+// sync. Comparing against it is how deletions made by any screen are detected.
+const SYNC_BASE_KEY = "projectReacher_syncBase";
 
-/** Union of two id-keyed arrays. On an id collision the local record wins — it reflects the device currently in front of the user. */
-function mergeArraysById(localArr = [], cloudArr = []) {
-  const byId = new Map();
-  cloudArr.forEach(item => { if (item?.id) byId.set(item.id, item); });
-  localArr.forEach(item => { if (item?.id) byId.set(item.id, item); });
-  return Array.from(byId.values());
+// Which account this device's local data (localStorage + IndexedDB files) belongs
+// to. The first account to sync claims the device; signing in as a different
+// account afterwards is refused rather than mixing two people's data.
+const DEVICE_OWNER_KEY = "projectReacher_syncOwner";
+
+function claimDevice(userId) {
+  const owner = localStorage.getItem(DEVICE_OWNER_KEY);
+  if (owner && owner !== userId) {
+    throw new Error("This device's data belongs to a different account. Sign in with that account, or clear this browser's site data first.");
+  }
+  if (!owner) localStorage.setItem(DEVICE_OWNER_KEY, userId);
 }
 
-/** Merges a freshly-pulled cloud blob into the local blob without ever dropping a record from either side. */
-function mergeCloudIntoLocal(local, cloud) {
-  const merged = { ...local };
-  ID_COLLECTIONS.forEach(key => {
-    merged[key] = mergeArraysById(local[key], cloud[key]);
-  });
-  return merged;
+function readSyncBase() {
+  try { return JSON.parse(localStorage.getItem(SYNC_BASE_KEY) || "null"); } catch { return null; }
+}
+
+function writeSyncBase(blob) {
+  try { localStorage.setItem(SYNC_BASE_KEY, JSON.stringify(buildBase(blob))); } catch (err) {
+    console.warn("[Project Reacher] Could not record sync base", err);
+  }
 }
 
 function schedulePush() {
@@ -72,43 +80,117 @@ function schedulePush() {
   pushTimer = setTimeout(flushPush, PUSH_DEBOUNCE_MS);
 }
 
-async function flushPush() {
+// The image and bloodwork-file bytes live in IndexedDB, outside the JSON blob,
+// so they sync separately to Supabase Storage. Same idea as records: anything
+// on only one side is copied across, unless it was there at the last file sync
+// and has since been removed on one side, in which case it's removed on both.
+const FILE_STORES = {
+  images: { list: listImageIds, get: getImageBlob, put: putImageBlob, remove: deleteImageBlob },
+  bloodwork: { list: listBloodworkFileIds, get: getBloodworkFileBlob, put: putBloodworkFileBlob, remove: deleteBloodworkFileBlob }
+};
+const FILE_BASE_KEY = "projectReacher_fileSyncBase";
+
+async function syncFiles(userId) {
+  let base = {};
+  try { base = JSON.parse(localStorage.getItem(FILE_BASE_KEY) || "{}"); } catch { base = {}; }
+  let downloaded = false;
+  for (const [kind, store] of Object.entries(FILE_STORES)) {
+    const local = new Set((await store.list()).map(String));
+    const remote = new Set(await listCloudFiles(userId, kind));
+    const known = new Set(base[kind] || []);
+    const removeRemote = [];
+    for (const id of local) {
+      if (remote.has(id)) continue;
+      if (known.has(id)) { await store.remove(id); local.delete(id); continue; } // deleted on another device
+      const blob = await store.get(id);
+      if (blob) await uploadCloudFile(userId, kind, id, blob);
+    }
+    for (const id of remote) {
+      if (local.has(id)) continue;
+      if (known.has(id)) { removeRemote.push(id); continue; } // deleted on this device
+      await store.put(id, await downloadCloudFile(userId, kind, id));
+      local.add(id);
+      downloaded = true;
+    }
+    await removeCloudFiles(userId, kind, removeRemote);
+    base[kind] = Array.from(local);
+  }
+  localStorage.setItem(FILE_BASE_KEY, JSON.stringify(base));
+  if (downloaded) window.dispatchEvent(new CustomEvent("reacher:remote-applied"));
+}
+
+let syncInFlight = null;
+let rerunRequested = false;
+const MAX_CONFLICT_RETRIES = 5;
+
+/**
+ * One full sync round: pull the cloud copy, merge it with this device's copy,
+ * save the result locally, then push it back. The push only succeeds if the
+ * cloud row is still the version that was pulled (optimistic concurrency), so
+ * if another device synced in between, the round pulls again and re-merges
+ * instead of overwriting that device's changes.
+ */
+async function runRound() {
+  claimDevice(state.userId);
+  for (let attempt = 0; attempt < MAX_CONFLICT_RETRIES; attempt++) {
+    const remote = await pullFromCloud(state.userId);
+    const local = getData();
+    const merged = mergeBlobs(local, remote?.data || null, readSyncBase());
+    merged.schemaVersion = SCHEMA_VERSION;
+    const needsPush = !remote || JSON.stringify(merged) !== JSON.stringify(remote.data);
+    if (needsPush) {
+      const ok = await pushToCloud(state.userId, merged, SCHEMA_VERSION, remote?.updatedAt ?? null);
+      if (!ok) continue; // someone else synced first: pull their version and merge again
+    }
+    // Only now is `merged` known to be the cloud copy. A local edit made while
+    // this round was in flight is kept: it'll be in the next round.
+    if (JSON.stringify(getData()) === JSON.stringify(local)) {
+      if (JSON.stringify(merged) !== JSON.stringify(local)) {
+        applyingRemoteChange = true;
+        saveData(merged, { fromSync: true });
+        applyingRemoteChange = false;
+        window.dispatchEvent(new CustomEvent("reacher:remote-applied"));
+      }
+      writeSyncBase(merged);
+    } else {
+      rerunRequested = true;
+    }
+    await syncFiles(state.userId);
+    return;
+  }
+  throw new Error("Another device kept syncing at the same time. Try again in a moment.");
+}
+
+async function syncRound() {
   if (!state.userId) return;
   if (!navigator.onLine) {
     pendingPushWhileOffline = true;
     setState({ status: STATUS.OFFLINE });
     return;
   }
-  setState({ status: STATUS.SYNCING, lastError: null });
-  try {
-    await pushToCloud(state.userId, getData(), SCHEMA_VERSION);
-    pendingPushWhileOffline = false;
-    setState({ status: STATUS.SYNCED, lastSyncedAt: new Date().toISOString() });
-  } catch (err) {
-    console.warn("[Project Reacher] Cloud push failed", err);
-    setState({ status: STATUS.ERROR, lastError: err.message || String(err) });
-  }
+  if (syncInFlight) { rerunRequested = true; return syncInFlight; }
+  syncInFlight = (async () => {
+    setState({ status: STATUS.SYNCING, lastError: null });
+    try {
+      do {
+        rerunRequested = false;
+        await runRound();
+      } while (rerunRequested && state.userId);
+      pendingPushWhileOffline = false;
+      setState({ status: STATUS.SYNCED, lastSyncedAt: new Date().toISOString() });
+    } catch (err) {
+      applyingRemoteChange = false;
+      console.warn("[Project Reacher] Cloud sync failed", err);
+      setState({ status: STATUS.ERROR, lastError: err.message || String(err) });
+    } finally {
+      syncInFlight = null;
+    }
+  })();
+  return syncInFlight;
 }
 
-/** Runs once right after sign-in: reconciles local data with whatever's already in the cloud, then pushes the merged result back up. */
-async function pullAndMerge() {
-  setState({ status: STATUS.SYNCING, lastError: null });
-  try {
-    const remote = await pullFromCloud(state.userId);
-    applyingRemoteChange = true;
-    if (remote) {
-      const merged = mergeCloudIntoLocal(getData(), remote.data);
-      saveData(merged);
-    }
-    applyingRemoteChange = false;
-    await pushToCloud(state.userId, getData(), SCHEMA_VERSION);
-    setState({ status: STATUS.SYNCED, lastSyncedAt: new Date().toISOString() });
-  } catch (err) {
-    applyingRemoteChange = false;
-    console.warn("[Project Reacher] Initial cloud sync failed", err);
-    setState({ status: STATUS.ERROR, lastError: err.message || String(err) });
-  }
-}
+const flushPush = syncRound;
+const pullAndMerge = syncRound;
 
 export async function syncNow() {
   if (!state.userId) return;
@@ -141,6 +223,10 @@ export async function initSync() {
   });
   window.addEventListener("online", () => {
     if (pendingPushWhileOffline && state.userId) flushPush();
+  });
+  // Pick up changes made on other devices whenever the app comes back to the foreground.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && state.userId) syncRound();
   });
   window.addEventListener("offline", () => {
     if (state.userId) setState({ status: STATUS.OFFLINE });

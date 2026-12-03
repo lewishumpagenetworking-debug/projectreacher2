@@ -33,30 +33,62 @@ alter table public.reacher_cloud_data enable row level security;
 -- cannot be spoofed by the client since the anon key alone can't forge it.
 drop policy if exists "select own data" on public.reacher_cloud_data;
 create policy "select own data" on public.reacher_cloud_data
-  for select using (auth.uid() = user_id);
+  for select to authenticated using ((select auth.uid()) = user_id);
 
 drop policy if exists "insert own data" on public.reacher_cloud_data;
 create policy "insert own data" on public.reacher_cloud_data
-  for insert with check (auth.uid() = user_id);
+  for insert to authenticated with check ((select auth.uid()) = user_id);
 
 drop policy if exists "update own data" on public.reacher_cloud_data;
 create policy "update own data" on public.reacher_cloud_data
-  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
 drop policy if exists "delete own data" on public.reacher_cloud_data;
 create policy "delete own data" on public.reacher_cloud_data
-  for delete using (auth.uid() = user_id);
+  for delete to authenticated using ((select auth.uid()) = user_id);
 
 -- Keep updated_at accurate without relying on the client to set it correctly.
 create or replace function public.set_reacher_cloud_data_updated_at()
-returns trigger as $$
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
 begin
   new.updated_at = now();
   return new;
 end;
-$$ language plpgsql;
+$$;
 
 drop trigger if exists trg_reacher_cloud_data_updated_at on public.reacher_cloud_data;
 create trigger trg_reacher_cloud_data_updated_at
   before update on public.reacher_cloud_data
   for each row execute function public.set_reacher_cloud_data_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- File storage: progress photos, vision images and bloodwork files.
+-- One private bucket; each user's files live under "<user id>/<kind>/<id>",
+-- and these policies only let a signed-in user touch their own folder.
+insert into storage.buckets (id, name, public)
+values ('reacher-files', 'reacher-files', false)
+on conflict (id) do nothing;
+
+drop policy if exists "reacher files: read own" on storage.objects;
+create policy "reacher files: read own" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: insert own" on storage.objects;
+create policy "reacher files: insert own" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: update own" on storage.objects;
+create policy "reacher files: update own" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "reacher files: delete own" on storage.objects;
+create policy "reacher files: delete own" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'reacher-files' and (storage.foldername(name))[1] = (select auth.uid())::text);

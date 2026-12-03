@@ -5,5 +5,5 @@
 // Level Security policies (not secrecy of this key) are what protect data.
 // Leaving these blank keeps the app running in local-only mode: everything
 // works exactly as before, just without cloud sync.
-export const SUPABASE_URL = "";
-export const SUPABASE_ANON_KEY = "";
+export const SUPABASE_URL = "https://rtftgxyetrsmxpfhfxki.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_zHRiOxv1FqHpOg-Cq1OgyA_aiC-Q1PH";
