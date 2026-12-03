@@ -1572,3 +1572,145 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .allocation-pass-summary { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .allocation-pass-summary li { font-size: 13px; color: var(--muted); }
 .ai-message button { margin-top: 6px; font-size: 12px; padding: 6px 10px; min-height: 32px; }
+
+/* ============================================================
+   CYCLE TAB STYLES
+   ============================================================ */
+
+/* Overview grid */
+.cycle-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.cycle-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.cycle-stat-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.cycle-stat-value { font-size: 15px; color: var(--text); font-weight: 700; }
+
+/* Cycle progress bar */
+.cycle-progress-bar-wrap {
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.cycle-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Support list */
+.cycle-support-list { margin: 8px 0 0; padding-left: 18px; }
+.cycle-support-list li { font-size: 13px; color: var(--muted); margin-bottom: 3px; }
+
+/* Food rules grid */
+.food-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.food-rules-group h4 { margin: 0 0 6px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.food-rules-group ul { margin: 0; padding-left: 16px; }
+.food-rules-group li { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+
+/* Eliminated list */
+.eliminated-list { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.eliminated-list li { font-size: 13px; color: var(--danger, #e55); padding: 5px 0; border-bottom: 1px solid var(--line); }
+.eliminated-list li:last-child { border-bottom: none; }
+
+/* Macro bars */
+.macro-day-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0;
+}
+@media (max-width: 540px) {
+  .macro-day-cols { grid-template-columns: 1fr; }
+}
+.macro-day-col { display: flex; flex-direction: column; gap: 6px; }
+.macro-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.macro-bar-label { width: 48px; color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.macro-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.macro-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.macro-bar-val { width: 36px; text-align: right; color: var(--muted); flex-shrink: 0; }
+
+/* Micronutrient table */
+.cycle-micro-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cycle-micro-table th { text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+.cycle-micro-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cycle-micro-table tr:last-child td { border-bottom: none; }
+
+/* Meal plan cards */
+.cycle-meals-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.cycle-meal-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-deep);
+}
+.cycle-meal-card summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.cycle-meal-card summary::-webkit-details-marker { display: none; }
+.cycle-meal-card summary::before { content: "▸"; color: var(--muted); flex-shrink: 0; }
+.cycle-meal-card[open] summary::before { content: "▾"; }
+.meal-slot-time { font-size: 12px; color: var(--muted); font-weight: 700; min-width: 42px; flex-shrink: 0; }
+.meal-slot-label { flex: 1 1 auto; font-size: 13px; font-weight: 600; color: var(--text); }
+.meal-slot-macros { font-size: 11px; color: var(--muted); flex-shrink: 0; white-space: nowrap; }
+.cycle-meal-card ul.meal-items-list { margin: 0; padding: 0 12px 10px 24px; }
+.cycle-meal-card ul.meal-items-list li { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+.cycle-meal-card p.small { padding: 0 12px 8px; margin: 0; }
+
+/* Carb timing table */
+.cycle-carb-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.cycle-carb-table th { text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.cycle-carb-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cycle-carb-table tr:last-child td { border-bottom: none; }
+
+/* Rotation bank */
+.rotation-group { margin-bottom: 14px; }
+.rotation-group h4 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 6px; }
+.rotation-group ul { margin: 0; padding-left: 16px; }
+.rotation-group li { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+
+/* Sunday prep */
+#cycleSundayPrepCard details { margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; }
+#cycleSundayPrepCard details summary { padding: 10px 12px; cursor: pointer; list-style: none; user-select: none; }
+#cycleSundayPrepCard details summary::-webkit-details-marker { display: none; }
+#cycleSundayPrepCard details ul { margin: 0; padding: 0 12px 10px 28px; }
+#cycleSundayPrepCard details li { font-size: 13px; color: var(--text); margin-bottom: 2px; }

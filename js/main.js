@@ -51,6 +51,7 @@ import { renderCustomSessionsList, setupCustomSessionBuilderEventDelegation, ope
 import { renderPeptidesList, renderEquipmentProfiles, setupPeptidesEventDelegation } from "./render-peptides.js";
 import { renderBloodworkCard, setupBloodworkEventDelegation } from "./render-bloodwork.js";
 import { renderPeptideLibraryGrid, setupPeptideLibraryEventDelegation } from "./render-peptide-library.js";
+import { renderCycleTab } from "./render-cycle.js";
 import { setupCardioEventDelegation } from "./render-cardio.js";
 
 export function refreshAll() {
@@ -112,6 +113,7 @@ export function refreshAll() {
   renderPeptidesList(data);
   renderEquipmentProfiles(data);
   renderPeptideLibraryGrid();
+  renderCycleTab();
 }
 
 function setupNav() {
