@@ -1,0 +1,241 @@
+/* =====================================================================
+   Blueprint theme layer
+   Matches the look of "The Blueprint" guide: near-black surfaces, gold
+   accents, Bebas Neue display type over Inter body text, quiet borders.
+   Loaded after style.css; only presentation lives here — no element ids,
+   no layout of data, no behaviour.
+   ===================================================================== */
+
+/* ---------- Typography ---------- */
+body { font-size: 15px; line-height: 1.55; letter-spacing: 0; }
+
+/* Bebas Neue ships one weight; forcing 800/900 makes browsers fake-bold it. */
+h1, h2, .card strong, .hero-headline, .instrument-readout, .exercise h3,
+.set-row input, .workout-progress-label span:last-child, .constraint-cause-title {
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+h1 { font-size: 40px; line-height: 0.95; color: #fff; }
+h2 { font-size: 24px; line-height: 1.05; color: #fff; margin-bottom: 14px; }
+h3 {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card strong { font-size: 32px; line-height: 1; color: #fff; }
+.grid.stats .card strong, .hero-stat strong { color: var(--accent-2); }
+.hero-headline { font-size: 34px; line-height: 1; color: #fff; text-transform: uppercase; }
+.exercise h3 { font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.small { color: var(--muted); line-height: 1.55; }
+
+/* Gold eyebrow labels, like the guide's "Chapter One" labels */
+.eyebrow, .mission-tag, .command-hero .mission-tag, .next-objective-card .mission-tag {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+/* ---------- Surfaces ---------- */
+body {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(201, 168, 76, 0.08) 0%, transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.card {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+@media (hover: hover) {
+  .card:hover { border-color: rgba(201, 168, 76, 0.35); }
+}
+
+/* Hero: the guide's centred gold glow */
+.command-hero {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% -20%, rgba(201, 168, 76, 0.16) 0%, transparent 70%),
+    linear-gradient(160deg, #121212 0%, #0c0c0c 100%);
+  border-color: rgba(201, 168, 76, 0.3);
+}
+.command-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+}
+.hero-stat { background: rgba(0, 0, 0, 0.35); border-color: var(--line); }
+
+/* Header + drawer */
+header { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.mobile-page-title { font-family: var(--font-display); font-weight: 400; font-size: 24px; letter-spacing: 0.06em; color: var(--accent); }
+.nav-drawer { background: #0a0a0a; }
+.nav-drawer-header h2 { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.05em; color: var(--accent); }
+.nav-drawer-items .nav-btn.active { color: var(--accent-2); background: var(--accent-soft); border-color: rgba(201, 168, 76, 0.45); }
+
+/* ---------- Controls ---------- */
+button, select { border-radius: 8px; letter-spacing: 0.02em; }
+button {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 18px rgba(201, 168, 76, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+/* soft sheen that sweeps across primary buttons on hover/press */
+button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease);
+  pointer-events: none;
+}
+@media (hover: hover) { button:hover::after { transform: translateX(120%); } }
+button:active::after { transform: translateX(120%); }
+button.secondary, .chart-type-toggle button, .time-range-toggle button, .meal-filter-row button {
+  background: var(--card-hi);
+  color: var(--text);
+  border: 1px solid var(--line-hi);
+  box-shadow: none;
+}
+button.secondary::after, button.link-button::after, .nav-btn::after, .technique-btn::after { display: none; }
+@media (hover: hover) {
+  button.secondary:hover { border-color: var(--accent); color: var(--accent-2); filter: none; }
+}
+button.link-button { color: var(--accent); }
+.hero-cta {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+}
+#saveWorkout {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+input, textarea, select {
+  background: var(--surface-deep);
+  border-color: var(--line);
+  border-radius: 8px;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
+  background: #111;
+  outline: none;
+}
+.set-row input { font-size: 24px; color: #fff; }
+
+/* Pills / badges in the guide's style */
+.badge, .exercise-state-tag {
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+}
+.exercise-state-tag.tag-active::before {
+  content: "●";
+  font-size: 8px;
+  animation: bp-pulse-dot 1.5s ease-in-out infinite;
+}
+
+/* Tables like the guide: gold-tinted header row */
+table { border-collapse: collapse; }
+thead, th { background: rgba(201, 168, 76, 0.1); }
+th { color: var(--accent); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Progress bars: gold fill with the existing shimmer */
+#progressBar, .bar-bg div, .workout-progress-fill { background: linear-gradient(90deg, #8f7430, var(--accent), var(--accent-2)); }
+
+/* Dashboard groups */
+.dash-group { background: var(--card); border-radius: var(--radius); }
+.dash-group > summary { transition: background var(--t-fast) var(--ease); }
+@media (hover: hover) { .dash-group > summary:hover { background: rgba(201, 168, 76, 0.05); } }
+.dash-group-title { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: 0.06em; }
+.dash-group[open] { border-color: rgba(201, 168, 76, 0.35); }
+.dash-group > summary::after { color: var(--accent); }
+
+/* Active exercise on the Train tab: gold rail + glow */
+.exercise.is-active, .exercise.active {
+  border-color: rgba(201, 168, 76, 0.55);
+  box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.25), 0 12px 30px rgba(201, 168, 76, 0.08);
+}
+
+/* ---------- Motion ---------- */
+@keyframes bp-pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes bp-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bp-slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Tab switch: the panel fades up, then its cards follow in a short stagger. */
+.tab-panel:not([hidden]) { animation: bp-rise 0.35s var(--ease) both; }
+.tab-panel:not([hidden]) > .card,
+.tab-panel:not([hidden]) > .grid,
+.tab-panel:not([hidden]) > .dash-group,
+.tab-panel:not([hidden]) > section {
+  animation: bp-rise 0.5s var(--ease) both;
+}
+.tab-panel:not([hidden]) > :nth-child(2) { animation-delay: 40ms; }
+.tab-panel:not([hidden]) > :nth-child(3) { animation-delay: 80ms; }
+.tab-panel:not([hidden]) > :nth-child(4) { animation-delay: 120ms; }
+.tab-panel:not([hidden]) > :nth-child(5) { animation-delay: 160ms; }
+.tab-panel:not([hidden]) > :nth-child(6) { animation-delay: 200ms; }
+.tab-panel:not([hidden]) > :nth-child(n+7) { animation-delay: 240ms; }
+
+/* Opening a dashboard group eases its contents in */
+.dash-group[open] > .dash-group-body { animation: bp-rise 0.4s var(--ease) both; }
+details[open] > :not(summary) { animation: bp-rise 0.3s var(--ease) both; }
+
+/* Drawer items slide in one after another when the menu opens */
+.nav-drawer.open .nav-drawer-items .nav-btn { animation: bp-slide-in 0.38s var(--ease) both; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(2) { animation-delay: 20ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(3) { animation-delay: 40ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(4) { animation-delay: 60ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(5) { animation-delay: 80ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(6) { animation-delay: 100ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(7) { animation-delay: 120ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(8) { animation-delay: 140ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(9) { animation-delay: 160ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(10) { animation-delay: 180ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(11) { animation-delay: 200ms; }
+.nav-drawer.open .nav-drawer-items .nav-btn:nth-child(n+12) { animation-delay: 220ms; }
+
+/* Press feedback on anything tappable */
+.nav-btn, .dash-group > summary, .category-section > summary, .checklist-row { transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+.nav-btn:active, .dash-group > summary:active, .checklist-row:active { transform: scale(0.985); }
+
+/* style.css already collapses all animation/transition time under prefers-reduced-motion. */
+
+/* Hero stat values: keep short values like "+0.25kg/wk" on one line */
+.hero-stat strong { font-size: 24px; word-break: normal; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Placeholders stay in the body face so hints read as hints, not values */
+.set-row input::placeholder { font-family: var(--font-body); font-size: 14px; letter-spacing: 0; color: #5f5f5f; }
+
+/* Bold labels inside log/history rows are text, not stat readouts: keep them body-sized
+   (beats the `.card strong` readout rule above on specificity). */
+.card .history-item strong {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--text);
+}
