@@ -38,6 +38,8 @@ import { renderReviewCentre, setupReviewEventDelegation } from "./render-reviews
 import { renderTasks, setupTasksEventDelegation } from "./render-tasks.js";
 import { setupDashboardChartEventDelegation } from "./render-dashboard.js";
 import { renderReminders, setupRemindersEventDelegation, startReminderScheduler } from "./render-reminders.js";
+import { renderNtfySettings, setupNtfyEventDelegation } from "./render-ntfy.js";
+import { startNtfyScheduler } from "./ntfy.js";
 import { renderVisionBoard, renderTargetPhysiqueBoard, setupVisionBoardEventDelegation } from "./render-vision-board.js";
 import { renderGoals, setupGoalsEventDelegation } from "./render-goals.js";
 import { renderMilestonesTimeline, setupMilestonesEventDelegation } from "./render-milestones.js";
@@ -103,6 +105,7 @@ export function refreshAll() {
   renderPageTasks(data, "peptides", "peptidesPageTasks");
   renderTasks(data);
   renderReminders(data);
+  renderNtfySettings(data);
   renderGoals(data);
   renderMilestonesTimeline(data);
   renderImageLibrary(data);
@@ -369,6 +372,7 @@ setupBloodworkEventDelegation();
 setupPeptideLibraryEventDelegation();
 setupRemindersEventDelegation();
 startReminderScheduler();
+setupNtfyEventDelegation();
 setupVisionBoardEventDelegation();
 setupGoalsEventDelegation();
 setupMilestonesEventDelegation();
@@ -384,6 +388,7 @@ setupDashboardGroups();
 onSyncStatusChange(renderCloudStatus);
 // Another device's changes were merged in: redraw every screen from the merged data.
 window.addEventListener("reacher:remote-applied", () => refreshAll());
+startNtfyScheduler(getData);
 initSync().catch(err => console.warn("[Project Reacher] Cloud sync init failed", err));
 
 // Dashboard groups remember which ones you left open, per device only (localStorage, never

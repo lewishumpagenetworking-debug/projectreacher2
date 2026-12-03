@@ -1224,9 +1224,44 @@
         <div id="taskList"></div>
       </section>
 
+      <section class="card" id="ntfyCard">
+        <h2>Phone Notifications (ntfy)</h2>
+        <p class="small">Sends your reminders, a training-day nudge and a "ready to add load" heads-up to the free <a href="https://ntfy.sh" target="_blank" rel="noopener">ntfy</a> app, even when this page is closed. Setup: install ntfy on your phone, tap + and subscribe to the topic below. Anyone who knows the topic name can read it, so keep the generated one.</p>
+        <div id="ntfyStatus"></div>
+        <label class="checklist-row"><input type="checkbox" id="ntfyEnabled"><span>Send notifications through ntfy</span></label>
+        <div class="form-grid">
+          <input type="text" id="ntfyTopic" placeholder="Topic, e.g. reacher-…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button type="button" id="ntfyGenerateTopicBtn" class="secondary">Generate topic</button>
+        </div>
+        <label class="checklist-row"><input type="checkbox" id="ntfyReminders"><span>Reminders (replaces the in-tab notification)</span></label>
+        <label class="checklist-row"><input type="checkbox" id="ntfyTrainingNudge"><span>Training-day nudge with today's session</span></label>
+        <div class="form-grid">
+          <label class="small">Nudge time <input type="time" id="ntfyNudgeTime" /></label>
+        </div>
+        <div class="badge-row" id="ntfyNudgeDays">
+          <label><input type="checkbox" class="ntfy-day-check" value="1"> Mon</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="2"> Tue</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="3"> Wed</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="4"> Thu</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="5"> Fri</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="6"> Sat</label>
+          <label><input type="checkbox" class="ntfy-day-check" value="0"> Sun</label>
+        </div>
+        <label class="checklist-row"><input type="checkbox" id="ntfyProgression"><span>Heads-up after a workout when a lift is ready to add load</span></label>
+        <details class="advanced-restore">
+          <summary>Advanced</summary>
+          <input type="url" id="ntfyServer" placeholder="https://ntfy.sh" />
+          <p class="small">Only change this if you run your own ntfy server.</p>
+        </details>
+        <div class="actions">
+          <button type="button" id="ntfySaveBtn">Save</button>
+          <button type="button" id="ntfyTestBtn" class="secondary">Send test</button>
+        </div>
+      </section>
+
       <section class="card" id="remindersCard">
         <h2>Reminders</h2>
-        <p class="small">Recurring reminders fire as browser notifications while this tab is open.</p>
+        <p class="small">Recurring reminders. With ntfy switched on above they reach your phone even when the app is closed; otherwise they fire as browser notifications while this tab is open.</p>
         <div id="reminderPermissionStatus"></div>
 
         <div class="form-grid">
