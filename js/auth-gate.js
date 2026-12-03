@@ -14,6 +14,7 @@ const FIRST_PULL_TIMEOUT_MS = 12000;
 let unlocked = false;
 let recovering = false; // arrived from a password-reset link: stay locked until a new password is saved
 let lastState = null;
+let linkError = ""; // shown once on the sign-in form when an emailed link failed
 let slowTimer = null;
 
 function setLocked(locked) {
@@ -61,7 +62,8 @@ function onStatus(state) {
     clearTimeout(slowTimer); slowTimer = null;
     if (!unlocked && !$("authGateForm").hidden) return; // keep what the user typed
     setLocked(true);
-    showForm();
+    showForm(linkError);
+    linkError = "";
     return;
   }
 
@@ -153,6 +155,14 @@ export function setupAuthGate() {
   // A password-reset link lands here with type=recovery in the URL hash. Read it now,
   // before the Supabase client consumes and clears the hash.
   if (/type=recovery/.test(location.hash)) recovering = true;
+  // An expired or already-used email link comes back with an error instead.
+  const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+  if (hashParams.get("error_code") || hashParams.get("error")) {
+    linkError = /expired/i.test(hashParams.get("error_code") || hashParams.get("error_description") || "")
+      ? "That email link has expired or was already used. Sign in, or tap \"Forgot password?\" for a new one."
+      : `That email link didn't work (${hashParams.get("error_description") || hashParams.get("error_code") || hashParams.get("error")}). Sign in, or tap "Forgot password?" for a new one.`;
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   $("authGateForm").addEventListener("submit", submit);
   $("authGateCreate").addEventListener("click", createAccount);
   $("authGateForgot").addEventListener("click", forgotPassword);
