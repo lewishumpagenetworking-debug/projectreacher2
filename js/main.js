@@ -1,4 +1,5 @@
 import { $ } from "./dom.js";
+import { buildAiExport, downloadAiExport } from "./ai-export.js";
 import { getData, migrateData, exportData, importData, fullRestoreFromBackup, deleteItem } from "./data.js";
 import { renderDashboard } from "./render-dashboard.js";
 import {
@@ -29,6 +30,7 @@ import {
 } from "./render-more.js";
 import { renderHistoricalImport } from "./historical.js";
 import { initSync, onSyncStatusChange, syncNow, cloudSignIn, cloudSignUp, cloudSignOut } from "./sync.js";
+import { setupAuthGate } from "./auth-gate.js";
 import { estimateMeal, saveMeal, renderMealTracking, syncMealsToDailyNutrition, setupMealEventDelegation, saveFoodTemplateFromCurrentMeal, savePreWorkoutLog, savePostWorkoutLog, renderPreWorkoutReadinessGate, renderPrePostWorkoutHistory, renderTrainingNutritionCorrelation, logPreWorkoutReadinessChoice } from "./render-meals.js";
 import { setupNavDrawer, updateMobilePageTitle } from "./nav-drawer.js";
 import { renderAllVisuals, setupVisualsEventDelegation } from "./render-visuals.js";
@@ -128,6 +130,7 @@ function setupNav() {
       tabs.forEach(t => t.hidden = t.dataset.tab !== target);
       document.querySelectorAll(`.nav-btn[data-tab="${target}"]`).forEach(b => b.classList.add("active"));
       document.querySelectorAll(`.nav-btn:not([data-tab="${target}"])`).forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".drawer-extra").forEach(d => { if (d.querySelector(".nav-btn.active")) d.open = true; });
       updateMobilePageTitle(target);
       window.scrollTo({ top: 0, behavior: "instant" });
     });
@@ -271,6 +274,11 @@ function setupEventListeners() {
 
   $("exportBtn").addEventListener("click", exportData);
   $("exportBtnDrawer").addEventListener("click", exportData);
+  $("aiExportDownload")?.addEventListener("click", () => { downloadAiExport(getData()); aiExportNote("Downloaded. Attach the .md file to a chat with your AI."); });
+  $("aiExportCopy")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(buildAiExport(getData())); aiExportNote("Copied. Paste it into a chat with your AI."); }
+    catch { aiExportNote("Couldn't copy on this device. Use Download instead."); }
+  });
   $("importBackup").addEventListener("change", (evt) => {
     const file = evt.target.files[0];
     if (!file) return;
@@ -348,6 +356,8 @@ async function clearAppCacheAndReload() {
   window.location.replace(url.toString());
 }
 
+// Lock screen first, so a failure further down can never expose the app unlocked.
+setupAuthGate();
 migrateData();
 setupNav();
 setupNavDrawer();
@@ -404,4 +414,36 @@ function setupDashboardGroups() {
       try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* storage unavailable */ }
     });
   });
+}
+
+// Installable app + automatic updates (sw.js). When a new service worker takes over,
+// reload once so the newest version is what's on screen.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then(reg => {
+      // Hand the worker everything this page loaded so an offline launch has the full module graph.
+      navigator.serviceWorker.ready.then(r => {
+        const urls = [location.href.split("#")[0], ...performance.getEntriesByType("resource").map(e => e.name)];
+        r.active?.postMessage({ type: "cache-urls", urls });
+      }).catch(() => {});
+      // Check for a new version whenever the app comes back to the foreground.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
+    }).catch(err => console.warn("[Project Reacher] Service worker registration failed", err));
+  });
+}
+
+function aiExportNote(text) {
+  const el = $("aiExportStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = false;
 }
