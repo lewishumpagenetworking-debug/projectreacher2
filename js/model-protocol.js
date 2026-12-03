@@ -25,7 +25,7 @@ export const PROTOCOL_DEFAULTS = {
 // keep plant milks and nut butters out of the dairy group.
 export const BANNED_GROUPS = [
   { key: "dairy", label: "Dairy (incl. whey and casein)",
-    re: /\b(?<!(?:almond|oat|coconut|soy|soya|rice|cashew) )milks?\b|\bcheeses?\b|\byog(?:h)?urts?\b|\bwhey\b|\bcasein\b|\b(?<!(?:peanut|nut|almond|cashew|seed|cocoa|shea) )butter\b|\bcream\b|\bkefir\b|\bskyr\b|\bquark\b|\blattes?\b|\bmilkshakes?\b|\bparmesan\b|\bmozzarella\b|\bcheddar\b/i },
+    re: /\b(?<!(?:almond|oat|coconut|soy|soya|rice|cashew) )milks?\b|\bcheeses?\b|\byog(?:h)?urts?\b|\bwhey\b|\bcasein\b|\b(?<!(?:peanut|nut|almond|cashew|seed|cocoa|shea) )butter\b|\b(?<!(?:coconut|oat|soy|soya|almond|cashew|rice) )cream\b(?! of rice)|\bkefir\b|\bskyr\b|\bquark\b|\blattes?\b|\bmilkshakes?\b|\bparmesan\b|\bmozzarella\b|\bcheddar\b/i },
   { key: "sugar", label: "Processed sugar",
     re: /\bsugar(?!.free)\b|\bsweets\b|\bchocolates?\b|\bcandy\b|\bfizzy\b|\bcoke\b|\bcola\b|\bsoda\b|\b(?<!(?:rice|fish|oat|potato) )cakes?\b|\bbiscuits?\b|\bcookies?\b|\bdoughnuts?\b|\bdonuts?\b|\bsyrup\b|\bice cream\b|\bpastr(?:y|ies)\b|\bcroissants?\b/i },
   { key: "alcohol", label: "Alcohol",
@@ -110,5 +110,5 @@ export function weeklyProgress(data, date) {
 
 /** Score history for the graph: every day that has a record, oldest first. */
 export function protocolScoreHistory(data, limit = 60) {
-  return (data.skincareLogs || []).slice(-limit).map(l => ({ date: l.date, pct: dailyProtocolScore(data, l.date).pct, rating: l.rating ?? null }));
+  return [...(data.skincareLogs || [])].sort((a, b) => a.date.localeCompare(b.date)).slice(-limit).map(l => ({ date: l.date, pct: dailyProtocolScore(data, l.date).pct, rating: l.rating ?? null }));
 }

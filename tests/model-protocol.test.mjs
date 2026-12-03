@@ -10,7 +10,7 @@ test("food slips catch banned groups without false alarms", () => {
   const data = { mealLogs: [
     meal("Whey shake"), meal("Peanut butter on rice cakes"), meal("Oat milk porridge"),
     meal("Chicken, rice and broccoli"), meal("Battered chicken"), meal("Lunch", { rawDescription: "2 pints of lager" }),
-    meal("Almond butter"), meal("Sugar-free jelly"), meal("Draft cheese", { isDraft: true }), meal("Cheese", { date: "2026-12-02" })
+    meal("Almond butter"), meal("Sugar-free jelly"), meal("Coconut cream curry"), meal("Cream of rice"), meal("Strawberries and cream"), meal("Draft cheese", { isDraft: true }), meal("Cheese", { date: "2026-12-02" })
   ] };
   const slips = Object.fromEntries(foodSlips(data, "2026-12-03").map(s => [s.id, s.groups]));
   assert.deepEqual(slips["Whey shake"], ["Dairy (incl. whey and casein)"]);
@@ -18,7 +18,8 @@ test("food slips catch banned groups without false alarms", () => {
   assert.deepEqual(slips["Almond butter"], ["Nuts and nut butters"]);
   assert.deepEqual(slips["Battered chicken"], ["Pre-made and ultra-processed food"]);
   assert.deepEqual(slips["Lunch"], ["Alcohol"]);
-  for (const ok of ["Oat milk porridge", "Chicken, rice and broccoli", "Sugar-free jelly", "Draft cheese", "Cheese"]) assert.ok(!slips[ok], ok);
+  assert.deepEqual(slips["Strawberries and cream"], ["Dairy (incl. whey and casein)"]);
+  for (const ok of ["Oat milk porridge", "Chicken, rice and broccoli", "Sugar-free jelly", "Coconut cream curry", "Cream of rice", "Draft cheese", "Cheese"]) assert.ok(!slips[ok], ok);
   data.modelProtocol = { bannedGroups: { alcohol: false } };
   assert.ok(!foodSlips(data, "2026-12-03").some(s => s.id === "Lunch"), "unticked rule isn't checked");
   assert.equal(protocolSettings(data).bannedGroups.dairy, true, "other rules keep their defaults");
@@ -58,4 +59,10 @@ test("ntfy plans morning and night nudges, skipping what's ticked, with a no-act
 test("export shows habits, protocol score and slips per day", () => {
   const md = buildAiExport({ workouts: [], skincareLogs: [{ date: "2026-12-03", spf: true, water: true, amDone: true, rating: 8 }], mealLogs: [meal("Whey shake")] }, new Date("2026-12-03"));
   assert.match(md, /\| 2026-12-03 \| 8 \| done \| skipped \|  \| SPF, water \| 43% \| Dairy \(incl\. whey and casein\): Whey shake \|/);
+});
+
+test("score history is date-ordered even when sync leaves the array unsorted", async () => {
+  const { protocolScoreHistory } = await import("../js/model-protocol.js");
+  const data = { skincareLogs: [{ date: "2026-12-03" }, { date: "2026-12-01" }, { date: "2026-12-02" }] };
+  assert.deepEqual(protocolScoreHistory(data, 2).map(h => h.date), ["2026-12-02", "2026-12-03"]);
 });
