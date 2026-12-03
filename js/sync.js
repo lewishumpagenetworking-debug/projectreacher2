@@ -58,17 +58,21 @@ export function getSyncState() {
 // sync. Comparing against it is how deletions made by any screen are detected.
 const SYNC_BASE_KEY = "projectReacher_syncBase";
 
-// Which account this device's local data (localStorage + IndexedDB files) belongs
-// to. The first account to sync claims the device; signing in as a different
-// account afterwards is refused rather than mixing two people's data.
+// Which account this device's last sync was with. This is a single-owner app, so when the
+// account changes (e.g. the old account was replaced) the device simply adopts the new one.
+// The sync bases are cleared first: they describe what the OLD account's cloud copy held,
+// and keeping them would make records missing from the new cloud copy look deleted.
+// With empty bases, the merge only ever adds, so nothing on this device is lost.
 const DEVICE_OWNER_KEY = "projectReacher_syncOwner";
 
 function claimDevice(userId) {
   const owner = localStorage.getItem(DEVICE_OWNER_KEY);
-  if (owner && owner !== userId) {
-    throw new Error("This device's data belongs to a different account. Sign in with that account, or clear this browser's site data first.");
+  if (owner === userId) return;
+  if (owner) {
+    localStorage.removeItem(SYNC_BASE_KEY);
+    localStorage.removeItem(FILE_BASE_KEY);
   }
-  if (!owner) localStorage.setItem(DEVICE_OWNER_KEY, userId);
+  localStorage.setItem(DEVICE_OWNER_KEY, userId);
 }
 
 function readSyncBase() {

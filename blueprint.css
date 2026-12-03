@@ -375,3 +375,16 @@ body.locked { overflow: hidden; }
 .drawer-extra .nav-btn { margin-top: 4px; display: flex; width: 100%; }
 .drawer-extra[open] .nav-btn { animation: bp-slide-in .3s var(--ease) both; }
 .side-nav-divider { display: block; margin: 10px 0 2px; padding: 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+/* ---- 6-digit code pad on the lock screen ---- */
+.auth-gate-card .auth-code-input {
+  display: block; width: 100%; margin: 14px 0 8px; padding: 14px 0; text-align: center;
+  font-family: var(--font-display); font-size: 40px; letter-spacing: .5em; text-indent: .5em;
+  background: var(--surface-deep); border: 1px solid var(--line-hi); border-radius: var(--radius); color: #fff;
+}
+.auth-gate-card .auth-code-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+.auth-code-dots { display: none; }
+#authGateCode { position: relative; }
+.app-code-setup { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+.app-code-setup label { flex: 1 1 160px; }
+.app-code-setup input { letter-spacing: .4em; font-size: 20px; }

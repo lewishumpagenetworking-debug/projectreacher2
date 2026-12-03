@@ -29,6 +29,7 @@ import {
   renderCloudStatus, renderVisualModeToggle, toggleVisualMode
 } from "./render-more.js";
 import { renderHistoricalImport } from "./historical.js";
+import { setAppCode, isValidCode } from "./cloud.js";
 import { initSync, onSyncStatusChange, syncNow, cloudSignIn, cloudSignUp, cloudSignOut } from "./sync.js";
 import { setupAuthGate } from "./auth-gate.js";
 import { estimateMeal, saveMeal, renderMealTracking, syncMealsToDailyNutrition, setupMealEventDelegation, saveFoodTemplateFromCurrentMeal, savePreWorkoutLog, savePostWorkoutLog, renderPreWorkoutReadinessGate, renderPrePostWorkoutHistory, renderTrainingNutritionCorrelation, logPreWorkoutReadinessChoice } from "./render-meals.js";
@@ -271,6 +272,22 @@ function setupEventListeners() {
   });
   $("cloudSignOut").addEventListener("click", () => cloudSignOut());
   $("cloudSyncNow").addEventListener("click", () => syncNow());
+  $("appCodeSave")?.addEventListener("click", async () => {
+    const input = $("appCodeInput");
+    const status = $("appCodeStatus");
+    const code = input.value.trim();
+    if (!isValidCode(code)) { status.textContent = "The code must be exactly 6 digits."; return; }
+    $("appCodeSave").disabled = true;
+    try {
+      await setAppCode(code);
+      input.value = "";
+      status.textContent = "Code set. Use it to unlock the app on any device.";
+    } catch (err) {
+      status.textContent = `Couldn't set the code: ${err?.message || err}`;
+    } finally {
+      $("appCodeSave").disabled = false;
+    }
+  });
 
   $("exportBtn").addEventListener("click", exportData);
   $("exportBtnDrawer").addEventListener("click", exportData);
