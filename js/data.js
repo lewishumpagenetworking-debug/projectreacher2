@@ -306,6 +306,44 @@ export function applyProgrammeSwaps(days) {
   return touched;
 }
 
+const SWAPPED_NAMES = Object.keys(PROGRAMME_SWAPS);
+const hasSwappedRow = days => Object.values(days || {}).some(rows => Array.isArray(rows) && rows.some(r => SWAPPED_NAMES.includes(r?.name)));
+
+/**
+ * Brings the Aesthetic Protocol v2 split (and the live programme, when v2 is active) up to
+ * PROGRAMME_REVISION. The marker lives on the split record itself, so it travels with the
+ * days it describes: if a sync merge brings back an older cloud copy of the split, the
+ * marker comes back missing too and the swaps run again. Safe to call after every merge.
+ */
+export function applyProgrammeRevision(data) {
+  if (!data) return false;
+  const v2 = (data.trainingSplits || []).find(sp => sp.splitKey === "aesthetic-protocol-v2");
+  let changed = false;
+  if (v2) {
+    const active = data.activeSplitId === v2.id;
+    if (v2.programmeRevision !== PROGRAMME_REVISION) {
+      applyProgrammeSwaps(v2.days);
+      if (active) applyProgrammeSwaps(data.trainingProgram);
+      v2.programmeRevision = PROGRAMME_REVISION;
+      changed = true;
+    } else if (active && hasSwappedRow(data.trainingProgram) && !hasSwappedRow(v2.days)) {
+      // The live programme is older than its (already updated) split, e.g. after a merge.
+      applyProgrammeSwaps(data.trainingProgram);
+      changed = true;
+    }
+  } else if (data.programmeRevision !== PROGRAMME_REVISION) {
+    applyProgrammeSwaps(data.trainingProgram);
+    data.programmeRevision = PROGRAMME_REVISION;
+    changed = true;
+  }
+  if (changed) {
+    // Smith machine shrugs by default, unless an equipment choice was already made.
+    if (!data.preferredVariants) data.preferredVariants = {};
+    if (!data.preferredVariants["Shrugs"]) data.preferredVariants["Shrugs"] = "ex_shrugs__var_smith_machine_shrug";
+  }
+  return changed;
+}
+
 export function migrateData() {
   const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   const incomingVersion = raw?.schemaVersion || (raw ? 1 : SCHEMA_VERSION);
@@ -757,21 +795,13 @@ export function migrateData() {
     });
   }
 
+  // December 2026 exercise swaps (also re-checked after every sync merge).
+  if (applyProgrammeRevision(data)) changed = true;
+
   // 6-10 rep-range programming: one-time move of every rep-based exercise target and every
   // programme/custom-session row onto 6-10, gated on `repRangeProfile` so it never re-runs
   // and never overrides a range the user edits afterwards. Distance-based (lengths) and
   // timed/hold exercises (no numeric range) keep their own targets. Logged history is untouched.
-  if (data.programmeRevision !== PROGRAMME_REVISION) {
-    const v2 = data.trainingSplits.find(sp => sp.splitKey === "aesthetic-protocol-v2");
-    if (v2) applyProgrammeSwaps(v2.days);
-    if (!v2 || data.activeSplitId === v2.id) applyProgrammeSwaps(data.trainingProgram);
-    // Smith machine shrugs by default, unless an equipment choice was already made.
-    if (!data.preferredVariants) data.preferredVariants = {};
-    if (!data.preferredVariants["Shrugs"]) data.preferredVariants["Shrugs"] = "ex_shrugs__var_smith_machine_shrug";
-    data.programmeRevision = PROGRAMME_REVISION;
-    changed = true;
-  }
-
   if (data.repRangeProfile !== REP_RANGE_PROFILE) {
     if (applyRepRangeProfile(data)) changed = true;
     data.repRangeProfile = REP_RANGE_PROFILE;

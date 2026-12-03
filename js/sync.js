@@ -1,7 +1,7 @@
 // Offline-first sync orchestration. localStorage stays the fast, always-available
 // read/write layer (nothing about existing screens changes); this module's only
 // job is keeping a Supabase row in sync with it whenever a connection + login exist.
-import { getData, saveData, SCHEMA_VERSION } from "./data.js";
+import { getData, saveData, SCHEMA_VERSION, applyProgrammeRevision } from "./data.js";
 import { mergeBlobs, buildBase } from "./sync-merge.js";
 import { isCloudConfigured, getSession, onAuthStateChange, pushToCloud, pullFromCloud, signIn, signUp, signOut,
   listCloudFiles, uploadCloudFile, downloadCloudFile, removeCloudFiles } from "./cloud.js";
@@ -148,6 +148,8 @@ async function runRound() {
     const local = getData();
     const merged = mergeBlobs(local, remote?.data || null, readSyncBase());
     merged.schemaVersion = SCHEMA_VERSION;
+    // An older cloud copy of the programme can win the merge on a new device; bring it up to date.
+    applyProgrammeRevision(merged);
     const needsPush = !remote || JSON.stringify(merged) !== JSON.stringify(remote.data);
     if (needsPush) {
       const ok = await pushToCloud(state.userId, merged, SCHEMA_VERSION, remote?.updatedAt ?? null);
