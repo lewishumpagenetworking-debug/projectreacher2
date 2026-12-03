@@ -232,6 +232,44 @@ function backupBeforeMigration(rawData, fromVersion) {
  * Non-destructive migration: only ADDS missing fields/collections with safe defaults.
  * Never renames, deletes, or overwrites an existing user-entered value.
  */
+export const REP_RANGE_PROFILE = "6-10";
+export const TARGET_REP_MIN = 6;
+export const TARGET_REP_MAX = 10;
+const NUMERIC_RANGE = /^\s*\d+\s*[-–]\s*\d+\s*$/;
+
+/** Moves rep-based targets onto 6-10. Exported for tests; returns true if anything changed. */
+export function applyRepRangeProfile(data) {
+  let touched = false;
+  const distanceIds = new Set((data.exercises || []).filter(e => e.distanceBased).map(e => e.id));
+  (data.exercises || []).forEach(ex => {
+    if (ex.distanceBased || ex.repRangeMin == null || ex.repRangeMax == null) return;
+    if (ex.repRangeMin === TARGET_REP_MIN && ex.repRangeMax === TARGET_REP_MAX) return;
+    ex.repRangeMin = TARGET_REP_MIN; ex.repRangeMax = TARGET_REP_MAX;
+    touched = true;
+  });
+  const fixRows = rows => {
+    let rowTouched = false;
+    (rows || []).forEach(row => {
+      if (!row || typeof row.repRange !== "string" || !NUMERIC_RANGE.test(row.repRange)) return;
+      if (distanceIds.has(row.id)) return;
+      const target = `${TARGET_REP_MIN}-${TARGET_REP_MAX}`;
+      if (row.repRange.replace(/\s|–/g, m => (m === "–" ? "-" : "")) === target) return;
+      row.repRange = target;
+      rowTouched = true;
+    });
+    return rowTouched;
+  };
+  const fixDays = days => Object.values(days || {}).reduce((any, rows) => fixRows(rows) || any, false);
+  if (fixDays(data.trainingProgram)) touched = true;
+  (data.trainingSplits || []).forEach(split => {
+    if (fixDays(split.days)) touched = true;
+  });
+  (data.customSessions || []).forEach(cs => {
+    if (fixRows(cs.exercises)) { cs.updatedAt = new Date().toISOString(); touched = true; }
+  });
+  return touched;
+}
+
 export function migrateData() {
   const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
   const incomingVersion = raw?.schemaVersion || (raw ? 1 : SCHEMA_VERSION);
@@ -681,6 +719,16 @@ export function migrateData() {
         changed = true;
       }
     });
+  }
+
+  // 6-10 rep-range programming: one-time move of every rep-based exercise target and every
+  // programme/custom-session row onto 6-10, gated on `repRangeProfile` so it never re-runs
+  // and never overrides a range the user edits afterwards. Distance-based (lengths) and
+  // timed/hold exercises (no numeric range) keep their own targets. Logged history is untouched.
+  if (data.repRangeProfile !== REP_RANGE_PROFILE) {
+    if (applyRepRangeProfile(data)) changed = true;
+    data.repRangeProfile = REP_RANGE_PROFILE;
+    changed = true;
   }
 
   if (data.schemaVersion !== SCHEMA_VERSION) {
