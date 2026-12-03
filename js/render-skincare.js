@@ -77,7 +77,7 @@ export function renderSkincare(data) {
 }
 
 function chartHtml(data) {
-  const pts = (data.skincareLogs || []).filter(l => Number.isFinite(l.rating)).slice(-60)
+  const pts = [...(data.skincareLogs || [])].sort((a, b) => a.date.localeCompare(b.date)).filter(l => Number.isFinite(l.rating)).slice(-60)
     .map(l => ({ label: l.date.slice(5), value: l.rating }));
   if (pts.length < 2) return "<p class='small'>Rate your skin on two or more days to see the graph.</p>";
   return lineChart(pts, { labelEvery: Math.max(1, Math.ceil(pts.length / 6)), formatValue: v => `${v}/10` });
@@ -129,7 +129,7 @@ function update(mutator) {
   stampChangedFields(before, log);
   log.updatedAt = new Date().toISOString();
   saveData(data);
-  renderSkincare(data);
+  window.dispatchEvent(new CustomEvent("reacher:refresh")); // the Model protocol card reads the same day
 }
 
 export function setupSkincareEventDelegation() {

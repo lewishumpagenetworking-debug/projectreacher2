@@ -59,6 +59,6 @@ test("Export for AI has the skincare table with diet alongside", () => {
   const md = buildAiExport({ skincareLogs: [{ date: "2026-12-03", amDone: true, amProducts: ["Cleanser"], pmDone: false, dermaPen: true, rating: 7 }],
     mealLogs: [{ date: "2026-12-02", calories: 2500, protein: 180, carbs: 250, fat: 70, fibre: 35 }], workouts: [] }, new Date("2026-12-03"));
   assert.match(md, /## Skincare log \(day by day\)/);
-  assert.match(md, /\| 2026-12-03 \| 7 \| Cleanser \| skipped \| yes \|  \| 2500 kcal, P180 C250 F70 Fi35 \|/);
+  assert.match(md, /\| 2026-12-03 \| 7 \| Cleanser \| skipped \| yes \|  \| 43% \|  \|  \| 2500 kcal, P180 C250 F70 Fi35 \|/);
   assert.ok(!/### skincareLogs/.test(md), "not duplicated as raw JSON");
 });

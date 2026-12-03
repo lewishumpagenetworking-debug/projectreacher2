@@ -24,6 +24,7 @@ export function renderNtfySettings(data) {
   setVal("ntfyNudgeTime", s.nudgeTime);
   setChk("ntfyProgression", s.progressionAlerts);
   setChk("ntfyDermaPen", s.dermaPenNudge);
+  setChk("ntfyModelProtocol", s.modelProtocolNudges);
   setVal("ntfyServer", s.server);
   document.querySelectorAll(".ntfy-day-check").forEach(cb => { cb.checked = s.nudgeDays.includes(Number(cb.value)); });
   renderStatus(s);
@@ -52,6 +53,7 @@ function readForm() {
     nudgeDays: days,
     progressionAlerts: $("ntfyProgression").checked,
     dermaPenNudge: $("ntfyDermaPen")?.checked ?? true,
+    modelProtocolNudges: $("ntfyModelProtocol")?.checked ?? true,
     server: ($("ntfyServer").value || "https://ntfy.sh").trim()
   };
 }

@@ -1,5 +1,6 @@
 import { findVariant } from "./program.js";
 import { dailyDietTotals } from "./skincare.js";
+import { dailyProtocolScore, foodSlips } from "./model-protocol.js";
 
 // Export for AI: one Markdown file that lays out every section's data so an LLM can read
 // it in one go. Training (the core of the app) gets per-exercise tables in date order; every
@@ -12,7 +13,7 @@ const SECTION_GROUPS = [
   ["Recovery", ["sleepLogs", "recoveryLogs", "stimulantLogs"]],
   ["Supplements", ["supplements", "supplementLogs"]],
   ["Cycle, peptides and bloodwork", ["peptideRecords", "administrationSchedules", "administrationLogs", "vialRecords", "peptideSources", "bloodworkReports", "bloodworkMarkers", "bloodworkReminders"]],
-  ["Appearance", ["skincareProducts", "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
+  ["Appearance", ["modelProtocol", "skincareProducts", "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
   ["Constraints and interventions", ["constraintCases", "externalConstraintLogs", "interventions"]],
   ["Reviews and records", ["monthlyReviews", "reviews", "prs", "aiSavedInsights"]],
   ["Legacy history", ["historical"]]
@@ -110,11 +111,12 @@ function skincareSection(data) {
   const prev = (date) => { const d = new Date(`${date}T12:00:00`); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA"); };
   const food = (t) => (t && t.calories ? `${Math.round(t.calories)} kcal, P${Math.round(t.protein)} C${Math.round(t.carbs)} F${Math.round(t.fat)} Fi${Math.round(t.fibre)}` : "");
   const lines = ["## Skincare log (day by day)", "",
-    "Rating is skin quality out of 10 (blank = not rated). AM/PM show the products used, or \"skipped\". Derma pen is a weekly Thursday treatment. Diet columns are grams (P protein, C carbs, F fat, Fi fibre) from the meal log.", "",
-    "| Date | Rating | AM | PM | Derma pen | Diet that day | Diet day before | Notes |", "|---|---|---|---|---|---|---|---|"];
+    "Rating is skin quality out of 10 (blank = not rated). AM/PM show the products used, or \"skipped\". Derma pen is a weekly Thursday treatment. Diet columns are grams (P protein, C carbs, F fat, Fi fibre) from the meal log. Habits lists the Model protocol ticks that day (SPF, water target, lights out on time, oily fish, fresh pillowcase); Protocol is the share of that day's daily protocol items done; Food slips are logged meals that broke a food rule.", "",
+    "| Date | Rating | AM | PM | Derma pen | Habits | Protocol | Food slips | Diet that day | Diet day before | Notes |", "|---|---|---|---|---|---|---|---|---|---|---|"];
+  const habits = (l) => [["spf", "SPF"], ["water", "water"], ["lightsOut", "lights out"], ["oilyFish", "oily fish"], ["pillowcase", "pillowcase"]].filter(([k]) => l[k]).map(([, v]) => v).join(", ");
   logs.forEach(l => {
     const slot = (done, products) => (done ? ((products || []).join(", ") || "done") : "skipped");
-    lines.push(`| ${cell(l.date)} | ${cell(l.rating)} | ${cell(slot(l.amDone, l.amProducts))} | ${cell(slot(l.pmDone, l.pmProducts))} | ${l.dermaPen ? "yes" : ""} | ${cell(food(diet[l.date]))} | ${cell(food(diet[prev(l.date)]))} | ${cell(l.notes)} |`);
+    lines.push(`| ${cell(l.date)} | ${cell(l.rating)} | ${cell(slot(l.amDone, l.amProducts))} | ${cell(slot(l.pmDone, l.pmProducts))} | ${l.dermaPen ? "yes" : ""} | ${cell(habits(l))} | ${dailyProtocolScore(data, l.date).pct}% | ${cell(foodSlips(data, l.date).map(x => `${x.groups.join("/")}: ${x.text}`).join("; "))} | ${cell(food(diet[l.date]))} | ${cell(food(diet[prev(l.date)]))} | ${cell(l.notes)} |`);
   });
   lines.push("");
   return lines;

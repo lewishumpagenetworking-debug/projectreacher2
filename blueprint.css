@@ -424,3 +424,18 @@ body.locked { overflow: hidden; }
 .card strong.skin-insight-name { font-size: 18px; }
 .skin-product-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .skin-product-row button { min-height: 0; padding: 6px 12px; }
+
+/* ---------- Model protocol (Appearance) ---------- */
+.appearance-headline { margin: 4px 0 14px; }
+.card .protocol-score, .protocol-score { font-family: var(--font-display); font-size: 34px; color: var(--accent); letter-spacing: .03em; }
+.protocol-list, .protocol-weekly { display: grid; gap: 8px; margin: 12px 0; }
+.protocol-item {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 14px;
+  border: 1px dashed var(--line-hi); border-radius: var(--radius); color: var(--muted);
+}
+.protocol-item > span:first-child { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; }
+.protocol-item.is-on { border-style: solid; border-color: var(--accent); color: var(--accent); }
+.protocol-item.is-on > span:first-child { color: #fff; }
+.protocol-item.is-off { border-style: solid; border-color: var(--danger); color: var(--danger); }
+.protocol-weekly .small { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; }
+.protocol-item.is-off > span:first-child { color: var(--danger); }
