@@ -428,6 +428,11 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   });
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").then(reg => {
+      // Hand the worker everything this page loaded so an offline launch has the full module graph.
+      navigator.serviceWorker.ready.then(r => {
+        const urls = [location.href.split("#")[0], ...performance.getEntriesByType("resource").map(e => e.name)];
+        r.active?.postMessage({ type: "cache-urls", urls });
+      }).catch(() => {});
       // Check for a new version whenever the app comes back to the foreground.
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible") reg.update().catch(() => {});

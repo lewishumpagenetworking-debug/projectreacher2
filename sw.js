@@ -29,6 +29,27 @@ self.addEventListener("activate", event => {
   })());
 });
 
+// The page sends every file it loaded (the whole ES module graph, icons, fonts) right after
+// registering, so the first online visit, which this worker didn't control yet, still
+// leaves a complete copy for an offline launch.
+self.addEventListener("message", event => {
+  const msg = event.data;
+  if (!msg || msg.type !== "cache-urls" || !Array.isArray(msg.urls)) return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(msg.urls.map(async u => {
+      try {
+        const url = new URL(u, self.location.href);
+        const same = url.origin === self.location.origin;
+        if (!same && !CDN_HOSTS.includes(url.hostname)) return;
+        if (await cache.match(url.href, { ignoreSearch: same })) return;
+        const res = await fetch(url.href, same ? { cache: "no-cache" } : { mode: "no-cors" });
+        if (res.ok || res.type === "opaque") await cache.put(url.href, res);
+      } catch { /* best effort */ }
+    }));
+  })());
+});
+
 self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
