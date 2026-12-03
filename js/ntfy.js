@@ -20,6 +20,7 @@
 
 import { exercisesReadyToIncrease } from "./calculations.js";
 import { DERMA_PEN_WEEKDAY, findSkincareLog } from "./skincare.js";
+import { protocolSettings } from "./model-protocol.js";
 
 export const NTFY_DEFAULTS = {
   enabled: false,
@@ -31,7 +32,8 @@ export const NTFY_DEFAULTS = {
   nudgeDays: [1, 2, 3, 4, 5, 6],
   progressionAlerts: true,
   dermaPenNudge: true,
-  dermaPenTime: "19:00"
+  dermaPenTime: "19:00",
+  modelProtocolNudges: true
 };
 
 const STATE_KEY = "projectReacher.ntfyScheduled";
@@ -186,6 +188,23 @@ export function buildNtfyPlan(data, now = new Date(), { clickUrl = null } = {}) 
         message: "It's Thursday. Tick it off in Appearance > Skincare once it's done.",
         tags: ["sparkles"], priority: 3, click: clickUrl
       });
+    });
+  }
+
+  const mp = protocolSettings(data);
+  if (s.modelProtocolNudges && mp.enabled) {
+    days.forEach(day => {
+      const log = findSkincareLog(data, isoDay(day)) || {};
+      const push = (seq, hhmm, title, message, tags) => {
+        const at = atLocal(day, hhmm);
+        if (inWindow(at)) plan.push({ seq: `${seq}-${ymd(day)}`, at: at.toISOString(), title, message, tags, priority: 3, click: clickUrl });
+      };
+      if (!(log.spf && log.amDone)) push("pr-mam", mp.amTime, "Morning: SPF and skincare", "SPF 30+ and your morning routine. Tick them in Appearance.", ["sunny"]);
+      if (!log.pmDone) {
+        const penTomorrow = day.getDay() === (DERMA_PEN_WEEKDAY + 6) % 7;
+        push("pr-mpm", mp.pmTime, "Night skincare",
+          penTomorrow ? "Night routine, but no retinol or acids tonight: derma pen tomorrow." : `Night routine, then lights out by ${mp.lightsOut}.`, ["crescent_moon"]);
+      }
     });
   }
 

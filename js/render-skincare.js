@@ -129,7 +129,7 @@ function update(mutator) {
   stampChangedFields(before, log);
   log.updatedAt = new Date().toISOString();
   saveData(data);
-  renderSkincare(data);
+  window.dispatchEvent(new CustomEvent("reacher:refresh")); // the Model protocol card reads the same day
 }
 
 export function setupSkincareEventDelegation() {

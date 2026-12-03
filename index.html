@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="style.css?v=9" />
-  <link rel="stylesheet" href="blueprint.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="blueprint.css?v=10" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#080808" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -652,10 +652,14 @@
     <!-- ================= APPEARANCE ================= -->
     <section class="tab-panel" data-tab="appearance" hidden>
       <section class="card">
+        <p class="eyebrow">MODEL PROTOCOL</p>
+        <h1 class="hero-headline appearance-headline">Your habits determine your looks</h1>
         <h2>Appearance Overview</h2>
         <p class="small">Skin, hair, grooming and product experiments — tracked the same non-diagnostic way as the rest of Aesthetic Protocol. This data is only used by the Appearance Director if you grant it permission in AI Settings.</p>
         <button type="button" class="secondary" data-goto-tab="more" data-goto-anchor="appearanceDirectorChatInput">Ask Appearance Director</button>
       </section>
+
+      <section class="card skincare-card" id="modelProtocolCard"></section>
 
       <section class="card skincare-card" id="skincareCard"></section>
 
@@ -1343,6 +1347,7 @@
         </div>
         <label class="checklist-row"><input type="checkbox" id="ntfyProgression"><span>Heads-up after a workout when a lift is ready to add load</span></label>
         <label class="checklist-row"><input type="checkbox" id="ntfyDermaPen"><span>Thursday derma pen reminder at 7 pm (skipped once it's logged)</span></label>
+        <label class="checklist-row"><input type="checkbox" id="ntfyModelProtocol"><span>Model protocol: morning SPF and routine, night routine, and no actives the night before the pen</span></label>
         <details class="advanced-restore">
           <summary>Advanced</summary>
           <input type="url" id="ntfyServer" placeholder="https://ntfy.sh" />
@@ -1780,6 +1785,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=9"></script>
+  <script type="module" src="js/main.js?v=10"></script>
 </body>
 </html>
