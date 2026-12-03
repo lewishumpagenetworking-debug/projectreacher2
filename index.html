@@ -36,6 +36,13 @@
         <p id="authGateError" class="auth-gate-error" role="alert" hidden></p>
         <button type="submit" id="authGateSubmit">Sign In</button>
         <button type="button" id="authGateCreate" class="link-button">First time here? Create an account</button>
+        <button type="button" id="authGateForgot" class="link-button">Forgot password?</button>
+      </form>
+      <form id="authGateReset" hidden>
+        <p class="small">Choose a new password for your account.</p>
+        <label>New password <input id="authGateNewPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+        <p id="authGateResetError" class="auth-gate-error" role="alert" hidden></p>
+        <button type="submit" id="authGateResetSubmit">Save new password</button>
       </form>
     </div>
   </div>

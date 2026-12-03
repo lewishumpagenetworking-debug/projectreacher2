@@ -207,7 +207,7 @@ export async function syncNow() {
 }
 
 export async function cloudSignUp(email, password) {
-  await signUp(email, password);
+  return signUp(email, password);
 }
 
 export async function cloudSignIn(email, password) {

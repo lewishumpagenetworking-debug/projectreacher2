@@ -31,7 +31,7 @@ async function getClient() {
 export async function signUp(email, password) {
   const client = await getClient();
   if (!client) throw new Error("Cloud sync is not configured.");
-  const { data, error } = await client.auth.signUp({ email, password });
+  const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: appRedirectUrl() } });
   if (error) throw error;
   return data;
 }
@@ -42,6 +42,25 @@ export async function signIn(email, password) {
   const { data, error } = await client.auth.signInWithPassword({ email, password });
   if (error) throw error;
   return data;
+}
+
+// Where confirmation and password-reset links send the user back to: this app's own page.
+function appRedirectUrl() {
+  return location.origin + location.pathname;
+}
+
+export async function sendPasswordReset(email) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: appRedirectUrl() });
+  if (error) throw error;
+}
+
+export async function updatePassword(password) {
+  const client = await getClient();
+  if (!client) throw new Error("Cloud sync is not configured.");
+  const { error } = await client.auth.updateUser({ password });
+  if (error) throw error;
 }
 
 export async function signOut() {
@@ -57,11 +76,11 @@ export async function getSession() {
   return data.session;
 }
 
-/** callback(session|null) fires on sign-in, sign-out, and token refresh. */
+/** callback(session|null, event) fires on sign-in, sign-out, token refresh and password recovery. */
 export async function onAuthStateChange(callback) {
   const client = await getClient();
   if (!client) return () => {};
-  const { data } = client.auth.onAuthStateChange((_event, session) => callback(session));
+  const { data } = client.auth.onAuthStateChange((event, session) => callback(session, event));
   return () => data.subscription.unsubscribe();
 }
 
