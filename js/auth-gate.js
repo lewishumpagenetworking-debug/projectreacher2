@@ -6,11 +6,15 @@
 //   - signed in but offline       -> unlock on this device's copy (it syncs when back online)
 //   - signed out                  -> show the sign-in form; signing out later locks again
 import { onSyncStatusChange, cloudSignIn, cloudSignUp, STATUS } from "./sync.js";
+import { sendPasswordReset, updatePassword, onAuthStateChange } from "./cloud.js";
 
 const $ = id => document.getElementById(id);
 const FIRST_PULL_TIMEOUT_MS = 12000;
 
 let unlocked = false;
+let recovering = false; // arrived from a password-reset link: stay locked until a new password is saved
+let lastState = null;
+let linkError = ""; // shown once on the sign-in form when an emailed link failed
 let slowTimer = null;
 
 function setLocked(locked) {
@@ -23,11 +27,13 @@ function setLocked(locked) {
 function showLoading(text) {
   $("authGateLoading").hidden = false;
   $("authGateForm").hidden = true;
+  $("authGateReset").hidden = true;
   $("authGateLoadingText").textContent = text;
 }
 
 function showForm(error = "") {
   $("authGateLoading").hidden = true;
+  $("authGateReset").hidden = true;
   $("authGateForm").hidden = false;
   const err = $("authGateError");
   err.textContent = error;
@@ -36,15 +42,28 @@ function showForm(error = "") {
   $("authGateSubmit").textContent = "Sign In";
 }
 
+function showResetForm(error = "") {
+  $("authGateLoading").hidden = true;
+  $("authGateForm").hidden = true;
+  $("authGateReset").hidden = false;
+  const err = $("authGateResetError");
+  err.textContent = error;
+  err.hidden = !error;
+  $("authGateResetSubmit").disabled = false;
+}
+
 function onStatus(state) {
+  lastState = state;
   if (state.status === STATUS.NOT_CONFIGURED) { setLocked(false); return; }
+  if (recovering) { setLocked(true); showResetForm(); return; }
   if (!state.authChecked) { showLoading("Checking your account…"); return; }
 
   if (!state.userId && !state.offlineSession) {
     clearTimeout(slowTimer); slowTimer = null;
     if (!unlocked && !$("authGateForm").hidden) return; // keep what the user typed
     setLocked(true);
-    showForm();
+    showForm(linkError);
+    linkError = "";
     return;
   }
 
@@ -76,7 +95,10 @@ async function submit(e) {
     $("authGatePassword").value = "";
     showLoading("Loading your data from the cloud…");
   } catch (err) {
-    showForm(/invalid/i.test(err?.message || "") ? "Wrong email or password." : `Couldn't sign in: ${err?.message || err}`);
+    const msg = err?.message || String(err);
+    if (/invalid/i.test(msg)) showForm("Wrong email or password. If you haven't made an account yet, tap \"Create an account\" below with the email and password you want.");
+    else if (/not confirmed/i.test(msg)) showForm("Your email isn't confirmed yet. Open the confirmation link we emailed you, then sign in.");
+    else showForm(`Couldn't sign in: ${msg}`);
   }
 }
 
@@ -84,16 +106,69 @@ async function createAccount() {
   const email = $("authGateEmail").value.trim();
   const password = $("authGatePassword").value;
   if (!email || password.length < 6) { showForm("Enter an email and a password of at least 6 characters, then tap Create again."); return; }
+  $("authGateCreate").disabled = true;
   try {
-    await cloudSignUp(email, password);
-    showForm("Account created. If a confirmation email arrives, confirm it, then sign in.");
+    const result = await cloudSignUp(email, password);
+    if (result?.session) {
+      $("authGatePassword").value = "";
+      showLoading("Account created. Loading your data…");
+    } else {
+      showForm(`Account created. We've emailed a confirmation link to ${email}. Open it, then sign in here with the same password.`);
+    }
   } catch (err) {
-    showForm(`Couldn't create the account: ${err?.message || err}`);
+    const msg = err?.message || String(err);
+    showForm(/already registered|already exists/i.test(msg)
+      ? "That email already has an account. Sign in, or tap \"Forgot password?\"."
+      : `Couldn't create the account: ${msg}`);
+  } finally {
+    $("authGateCreate").disabled = false;
+  }
+}
+
+async function forgotPassword() {
+  const email = $("authGateEmail").value.trim();
+  if (!email) { showForm("Enter your email first, then tap \"Forgot password?\"."); return; }
+  try {
+    await sendPasswordReset(email);
+    showForm(`If ${email} has an account, a reset link is on its way. Open it on this device to choose a new password.`);
+  } catch (err) {
+    showForm(`Couldn't send the reset email: ${err?.message || err}`);
+  }
+}
+
+async function saveNewPassword(e) {
+  e.preventDefault();
+  const password = $("authGateNewPassword").value;
+  if (password.length < 6) { showResetForm("Use at least 6 characters."); return; }
+  $("authGateResetSubmit").disabled = true;
+  try {
+    await updatePassword(password);
+    $("authGateNewPassword").value = "";
+    recovering = false;
+    if (lastState) onStatus(lastState);
+  } catch (err) {
+    showResetForm(`Couldn't save the password: ${err?.message || err}`);
   }
 }
 
 export function setupAuthGate() {
+  // A password-reset link lands here with type=recovery in the URL hash. Read it now,
+  // before the Supabase client consumes and clears the hash.
+  if (/type=recovery/.test(location.hash)) recovering = true;
+  // An expired or already-used email link comes back with an error instead.
+  const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+  if (hashParams.get("error_code") || hashParams.get("error")) {
+    linkError = /expired/i.test(hashParams.get("error_code") || hashParams.get("error_description") || "")
+      ? "That email link has expired or was already used. Sign in, or tap \"Forgot password?\" for a new one."
+      : `That email link didn't work (${hashParams.get("error_description") || hashParams.get("error_code") || hashParams.get("error")}). Sign in, or tap "Forgot password?" for a new one.`;
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   $("authGateForm").addEventListener("submit", submit);
   $("authGateCreate").addEventListener("click", createAccount);
+  $("authGateForgot").addEventListener("click", forgotPassword);
+  $("authGateReset").addEventListener("submit", saveNewPassword);
   onSyncStatusChange(onStatus);
+  onAuthStateChange((_session, event) => {
+    if (event === "PASSWORD_RECOVERY") { recovering = true; setLocked(true); showResetForm(); }
+  }).catch(() => {});
 }
