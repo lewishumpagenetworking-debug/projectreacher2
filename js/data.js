@@ -274,12 +274,14 @@ export function applyRepRangeProfile(data) {
 // Applied once, in place, to the v2 split and the active programme view: only the named rows
 // change, so any other edits he made to those days stay. Logged history is never touched —
 // Face Pull, Wide Grip Lat Pulldown etc. keep their past sessions under their own names.
-export const PROGRAMME_REVISION = "2026-12-swaps";
+export const PROGRAMME_REVISION = "2026-12-swaps-2";
 const PROGRAMME_SWAPS = {
   "Face Pull": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 1 - Upper A"].find(r => r.name === "Single-Arm Cable Rear Delt Fly"),
   "Wide Grip Lat Pulldown": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Seated DB Shoulder Press"),
   "Manual Neck Isometrics": AESTHETIC_PROTOCOL_V2_PROGRAM["Day 5 - Upper C"].find(r => r.name === "Hack Squat"),
-  "Hanging Leg Raise": null // removed, no replacement
+  "Hanging Leg Raise": null, // removed, no replacement
+  "Wrist Curl": null,         // forearms covered by Hammer Curl and Reverse Curl
+  "Reverse Wrist Curl": null
 };
 
 export function applyProgrammeSwaps(days) {
