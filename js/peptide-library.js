@@ -236,6 +236,145 @@ export const PEPTIDE_LIBRARY = [
       "2026 narrative review of human translational evidence",
       "PubChem chemical identity record"
     ]
+  },
+  // ---- TB-500 ----
+  {
+    id: "tb-500",
+    name: "TB-500",
+    synonyms: ["Thymosin Beta-4", "Tβ4", "TB500", "Thymosin beta4"],
+    category: "Synthetic peptide fragment of Thymosin Beta-4 (actin-binding protein)",
+    identity: "Sequence: LKKTETQ (N-terminal fragment of Thymosin Beta-4). Distinct from full-length Thymosin Beta-4 — these must not be treated as interchangeable in mechanism or regulation.",
+    routeEvidence: [
+      { route: "Subcutaneous injection", badge: "E", summary: "No controlled human trials identified. Mechanistic evidence from in-vitro and animal models only; human injectable use is based on extrapolation from these preclinical findings." },
+      { route: "Intravenous (veterinary)", badge: "E", summary: "Used in equine veterinary practice for tendon/soft-tissue injury. Equine-to-human extrapolation is not validated and must not be assumed." }
+    ],
+    regulatoryStatus: "Not approved for human use in any jurisdiction reviewed. Available as a research-chemical/grey-market product. WADA prohibits all non-approved substances under S0.",
+    antiDopingStatus: "Prohibited under WADA S0 (non-approved substances). Tested athletes must not use.",
+    investigatedUses: [
+      { use: "Soft-tissue repair and regeneration", badge: "E", summary: "Preclinical animal studies show improved wound healing, tendon, and muscle repair; no controlled human trials exist as of the last research review." },
+      { use: "Anti-inflammatory signalling via actin sequestration", badge: "E", summary: "Mechanistic laboratory evidence; not yet demonstrated in a human clinical setting." }
+    ],
+    claimedUses: [
+      { use: "Faster recovery from muscle, tendon, and ligament injuries", note: "Community claim built on animal and veterinary evidence. No human RCT data exists. Temporal associations reported by users cannot be distinguished from natural healing." },
+      { use: "Systemic tissue repair when injected subcutaneously away from injury site", note: "Systemic distribution claim is mechanistically plausible but unvalidated in controlled human studies." }
+    ],
+    evidenceConfidenceOverall: "Very low for any human efficacy claim. Mechanistic rationale is biologically coherent, but human clinical evidence is absent. All reported benefits should be treated as temporal associations, not established outcomes.",
+    majorUncertainties: [
+      "No human clinical trial exists for subcutaneous use.",
+      "Optimal dose, injection site, and cycle length are entirely community-derived — no validated human standard.",
+      "Whether the LKKTETQ fragment behaves identically to full-length Thymosin Beta-4 in humans is unconfirmed.",
+      "Long-term safety profile is unknown."
+    ],
+    adverseEffectPriorities: [
+      { effect: "Injection-site infection or spreading cellulitis", badge: "A/F", response: "Seek prompt medical assessment if redness spreads, fever develops, or pain is severe." },
+      { effect: "Fatigue, headache, nausea (reported acutely after injection)", badge: "G", response: "Log and monitor; anecdotal reports only, not established causation." }
+    ],
+    medicallyRecognisedCycleExists: false,
+    medicallyRecognisedCycleNote: "Common community protocol of a 'loading phase' followed by a 'maintenance phase' is anecdotal and not derived from human clinical evidence.",
+    approvedProtocolExists: false,
+    approvedProtocolNote: "No approved protocol exists for any human use, dose, route, or duration.",
+    additionalWarning: "Any musculoskeletal improvement observed during use is very likely confounded by concurrent training modification, deloading, rest, and natural healing. The app records this as a temporal association, never as a caused outcome.",
+    lastResearchReviewDate: REVIEW_DATE,
+    sources: [
+      "WADA Prohibited List (S0 non-approved substances)",
+      "Preclinical animal and in-vitro research on Thymosin Beta-4 fragments",
+      "Equine veterinary literature (not human-equivalent evidence)",
+      "PubChem chemical identity record"
+    ]
+  },
+  // ---- CJC-1295 No DAC ----
+  {
+    id: "cjc-1295-no-dac",
+    name: "CJC-1295 No DAC",
+    synonyms: ["CJC-1295 without DAC", "Mod GRF 1-29", "Modified GRF 1-29", "CJC1295 no DAC"],
+    category: "Synthetic GHRH analogue (growth-hormone-releasing hormone fragment)",
+    identity: "A modified 29-amino-acid fragment of GHRH (the N-terminal residues 1–29) with four amino-acid substitutions to increase stability, without the Drug Affinity Complex (DAC) linker. This makes it short-acting (half-life ~30 minutes) compared to CJC-1295 with DAC (~8 days). These two compounds must not be treated as interchangeable.",
+    routeEvidence: [
+      { route: "Subcutaneous injection", badge: "G", summary: "No controlled human clinical trials identified for performance or recovery use. Evidence is predominantly community anecdote and extrapolation from GHRH physiology research." },
+      { route: "Pulsatile dosing (pre-bed, fasted)", badge: "G", summary: "The rationale that pre-bed fasted dosing amplifies slow-wave sleep GH pulses is mechanistically plausible based on endogenous GHRH physiology, but not validated in controlled human trials at community dosing ranges." }
+    ],
+    regulatoryStatus: "Not approved for human use in any jurisdiction reviewed. Research-chemical/grey-market classification.",
+    antiDopingStatus: "Prohibited under WADA S2 (peptide hormones, growth factors and related substances) and S0. Tested athletes must not use.",
+    investigatedUses: [
+      { use: "GHRH-agonist GH stimulation (research dosing in clinical populations)", badge: "C", summary: "Research into GHRH analogues in GH-deficient populations exists, but specific CJC-1295 No DAC human clinical trial data for healthy performance use was not identified." }
+    ],
+    claimedUses: [
+      { use: "Amplified overnight GH pulse when injected pre-bed in a fasted state", note: "Mechanistically coherent — GHRH analogues can potentiate the natural GH pulse — but no controlled human evidence establishes the community dosing protocol or confirms the magnitude of effect." },
+      { use: "Improved sleep quality and slow-wave sleep depth", note: "GH secretion and slow-wave sleep are linked endogenously; community claim extends this to exogenous GHRH analogue use. Not validated by controlled human sleep studies at community doses." },
+      { use: "Fat loss, lean mass accretion, improved recovery", note: "Downstream effects attributed to increased GH/IGF-1; not established by human RCT data for this compound at community doses." }
+    ],
+    evidenceConfidenceOverall: "Very low for any specific performance or physique claim at community dosing ranges. Mechanistic plausibility is not equivalent to demonstrated human efficacy.",
+    majorUncertainties: [
+      "Human pharmacokinetics at subcutaneous community doses are not published.",
+      "Whether pre-bed fasted dosing meaningfully amplifies the physiological GH pulse in healthy, well-nourished individuals has not been demonstrated in controlled trials.",
+      "Interaction with concurrent training, nutrition, and sleep hygiene makes outcome attribution impossible without controls.",
+      "Long-term safety of repeated pulsatile GHRH analogue use is unknown."
+    ],
+    adverseEffectPriorities: [
+      { effect: "Injection-site infection or spreading cellulitis", badge: "A/F", response: "Seek prompt medical assessment if redness spreads or fever develops." },
+      { effect: "Water retention, tingling (paraesthesia), carpal tunnel symptoms", badge: "G", response: "Log and monitor; common community-reported side effects of elevated GH states; seek non-urgent clinical review if persistent." },
+      { effect: "Hypoglycaemia risk if injected without adequate prior food intake", badge: "F", response: "The fasted-window protocol requires a last meal 2–3 hours before injection, not full fast. Seek urgent care if significant hypoglycaemic symptoms (sweating, confusion, shaking)." }
+    ],
+    medicallyRecognisedCycleExists: false,
+    medicallyRecognisedCycleNote: "The 8–12 week on / 4-week off structure is a community convention, not a medically derived protocol.",
+    approvedProtocolExists: false,
+    approvedProtocolNote: "No approved protocol exists for any performance or physique use in humans.",
+    additionalWarning: "The 'fasted window' required for pre-bed injection (last meal 2–3 hours before) is a user-entered timing preference, not a medically established requirement. Its practical role is to avoid blunting a naturally timed GH pulse; the magnitude of any effect in well-nourished athletes is not established.",
+    lastResearchReviewDate: REVIEW_DATE,
+    sources: [
+      "WADA Prohibited List (S2 and S0)",
+      "GHRH physiology and sleep-linked GH pulsatility research literature",
+      "PubChem chemical identity record",
+      "Community anecdote and grey-market vendor claims (treated as G/H evidence)"
+    ]
+  },
+  // ---- Ipamorelin ----
+  {
+    id: "ipamorelin",
+    name: "Ipamorelin",
+    synonyms: ["Ipamorelin acetate", "NNC 26-0161"],
+    category: "Synthetic selective ghrelin-receptor agonist / growth-hormone secretagogue (pentapeptide)",
+    identity: "Sequence: Aib-His-D-2-Nal-D-Phe-Lys-NH2. A selective GHS-R1a agonist that stimulates GH release with minimal spillover onto cortisol or prolactin pathways — cited reason for community preference over non-selective GHRPs such as GHRP-2 or GHRP-6.",
+    routeEvidence: [
+      { route: "Subcutaneous injection", badge: "C", summary: "Several small human clinical studies used subcutaneous Ipamorelin in surgical, GH-deficient, or elderly populations to assess GH stimulation and safety. These are not performance or physique studies and do not validate community dosing protocols." }
+    ],
+    regulatoryStatus: "Not approved for human use in any jurisdiction reviewed for performance or recovery purposes. Has been studied in human clinical trials for other indications (post-operative GI motility, growth hormone deficiency) but no approved indication exists for the community use case.",
+    antiDopingStatus: "Prohibited under WADA S2 (peptide hormones, growth factors and related substances). Tested athletes must not use.",
+    investigatedUses: [
+      { use: "GH stimulation in GH-deficient or elderly populations (subcutaneous)", badge: "C", summary: "Human clinical trials demonstrated Ipamorelin stimulates GH pulses with relatively selective cortisol and prolactin profile; not tested for performance, recovery, or physique in healthy athletes." },
+      { use: "Post-operative GI motility (oral/IV, different indication)", badge: "B", summary: "Ipamorelin/prucalopride combination studied for gastroparesis; mechanism is distinct from performance use and evidence does not transfer." }
+    ],
+    claimedUses: [
+      { use: "Pre-bed GH pulse amplification when stacked with CJC-1295 No DAC", note: "Mechanistically synergistic — GHRH (CJC-1295 No DAC) and ghrelin-receptor agonist (Ipamorelin) work on complementary pathways. Synergy claim is biologically plausible; human data for the combination at community doses does not exist." },
+      { use: "Improved slow-wave sleep and overnight recovery", note: "Same reasoning as CJC-1295 No DAC — GH promotes slow-wave sleep; whether exogenous GH secretagogues replicate this in healthy athletes is not established." },
+      { use: "Fat loss and lean mass improvement via elevated IGF-1", note: "GH raises IGF-1; IGF-1 anabolism is well-characterised. The chain from community Ipamorelin doses → meaningful IGF-1 elevation → measurable physique change in a healthy, well-nourished athlete is not established by controlled human trial data." }
+    ],
+    evidenceConfidenceOverall: "Low-to-moderate that subcutaneous Ipamorelin stimulates GH in humans (from clinical studies in specific populations). Very low that community doses in healthy athletes produce meaningful physique or performance benefits beyond natural training adaptation.",
+    majorUncertainties: [
+      "Human pharmacokinetics at community subcutaneous doses in healthy, well-nourished athletes are not published.",
+      "Optimal dose for GH pulse amplification in this population is unknown.",
+      "Long-term safety of repeated GH secretagogue cycling in healthy adults is unknown.",
+      "Whether GH elevation from community doses is sufficient to produce measurable anabolic/recovery benefit is not established."
+    ],
+    adverseEffectPriorities: [
+      { effect: "Injection-site infection or spreading cellulitis", badge: "A/F", response: "Seek prompt medical assessment if redness spreads, fever develops, or pain is severe." },
+      { effect: "Flushing, tingling, mild nausea immediately after injection", badge: "C/G", response: "Log and monitor; reported in clinical studies and community use. Usually transient." },
+      { effect: "Water retention, joint discomfort (from elevated GH state)", badge: "G", response: "Log and monitor; seek non-urgent clinical review if persistent or worsening." },
+      { effect: "Hypoglycaemia risk if injected while fully fasted / without adequate food preceding", badge: "F", response: "The recommended protocol is last meal 2–3 hours before injection, not complete fasting. Seek urgent care for significant hypoglycaemic symptoms." }
+    ],
+    medicallyRecognisedCycleExists: false,
+    medicallyRecognisedCycleNote: "The 8–12 week on / 4-week off community convention has no medically validated basis. Clinical studies did not establish this as a required protocol.",
+    approvedProtocolExists: false,
+    approvedProtocolNote: "No approved protocol exists for performance, recovery, or physique use in any healthy population.",
+    additionalWarning: "The CJC-1295 No DAC + Ipamorelin combination protocol (combined in one syringe, pre-bed, 2–3 hours after last meal) is a community practice. The app records doses, timing, and subjective observations — it does not confirm, validate, or recommend this or any stack.",
+    lastResearchReviewDate: REVIEW_DATE,
+    sources: [
+      "WADA Prohibited List (S2)",
+      "Human clinical trial data on Ipamorelin GH stimulation in GH-deficient and post-surgical populations",
+      "GH secretagogue physiology literature",
+      "PubChem chemical identity record",
+      "Community anecdote and vendor claims (treated as G/H evidence)"
+    ]
   }
 ];
 

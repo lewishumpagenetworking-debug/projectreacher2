@@ -11,15 +11,16 @@ const FOOD_DB = [
   { key: "chicken_wrap", keywords: ["chicken wrap"], unit: "wrap", perUnit: { calories: 450, protein: 30, carbs: 45, fat: 15, fibre: 3 } },
   { key: "rice_cakes", keywords: ["rice cakes", "rice cake"], unit: "each", perUnit: { calories: 35, protein: 0.7, carbs: 7.3, fat: 0.3, fibre: 0.4 } },
   { key: "rice", keywords: ["rice"], unit: "cup", perUnit: { calories: 205, protein: 4, carbs: 45, fat: 0.6, fibre: 0.7 } },
-  { key: "olive_oil", keywords: ["olive oil"], unit: "tbsp", perUnit: { calories: 119, protein: 0, carbs: 0, fat: 14, fibre: 0 } },
-  { key: "greek_yogurt", keywords: ["greek yogurt", "greek yoghurt"], unit: "serving", perUnit: { calories: 150, protein: 15, carbs: 8, fat: 4, fibre: 0 } },
+  { key: "olive_oil", keywords: ["olive oil"], unit: "tbsp", perUnit: { calories: 119, protein: 0, carbs: 0, fat: 14, fibre: 0 }, cycleFlag: "ELIMINATED — seed/vegetable oil. Use lemon juice or ACV for dressing." },
+  { key: "coconut_oil", keywords: ["coconut oil"], unit: "tsp", perUnit: { calories: 40, protein: 0, carbs: 0, fat: 4.5, fibre: 0 }, cycleNote: "Approved in tiny amounts (max 5ml) for cooking only." },
+  { key: "greek_yogurt", keywords: ["greek yogurt", "greek yoghurt"], unit: "serving", perUnit: { calories: 150, protein: 15, carbs: 8, fat: 4, fibre: 0 }, cycleFlag: "ELIMINATED — dairy. Not approved during current cycle." },
   { key: "oats", keywords: ["oats", "porridge"], unit: "bowl", perUnit: { calories: 300, protein: 10, carbs: 54, fat: 6, fibre: 8 } },
   { key: "banana", keywords: ["banana", "bananas"], unit: "each", perUnit: { calories: 105, protein: 1.3, carbs: 27, fat: 0.3, fibre: 3.1 } },
   { key: "honey", keywords: ["honey"], unit: "tbsp", perUnit: { calories: 64, protein: 0, carbs: 17, fat: 0, fibre: 0 } },
   { key: "peanut_butter", keywords: ["peanut butter"], unit: "tbsp", perUnit: { calories: 95, protein: 4, carbs: 3, fat: 8, fibre: 1 } },
-  { key: "whey", keywords: ["whey", "protein powder"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1.5, fibre: 0 } },
-  { key: "protein_shake", keywords: ["protein shake"], unit: "shake", perUnit: { calories: 130, protein: 25, carbs: 4, fat: 2, fibre: 0 } },
-  { key: "whole_milk", keywords: ["whole milk", "milk"], unit: "cup", perUnit: { calories: 149, protein: 8, carbs: 12, fat: 8, fibre: 0 } },
+  { key: "whey", keywords: ["whey", "protein powder"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1.5, fibre: 0 }, cycleFlag: "ELIMINATED — dairy-derived. Use whole-food protein sources (eggs, chicken, fish) instead." },
+  { key: "protein_shake", keywords: ["protein shake"], unit: "shake", perUnit: { calories: 130, protein: 25, carbs: 4, fat: 2, fibre: 0 }, cycleFlag: "ELIMINATED — check ingredients; most are dairy-based. Use real food protein sources." },
+  { key: "whole_milk", keywords: ["whole milk", "milk"], unit: "cup", perUnit: { calories: 149, protein: 8, carbs: 12, fat: 8, fibre: 0 }, cycleFlag: "ELIMINATED — dairy. Not approved during current cycle." },
   { key: "sweet_potato", keywords: ["sweet potatoes", "sweet potato"], unit: "serving", perUnit: { calories: 180, protein: 4, carbs: 41, fat: 0.2, fibre: 6.6 } },
   { key: "beef_mince", keywords: ["beef mince", "minced beef", "ground beef"], unit: "100g", perUnit: { calories: 230, protein: 26, carbs: 0, fat: 13, fibre: 0 } },
   { key: "potatoes", keywords: ["potatoes", "potato"], unit: "serving", perUnit: { calories: 170, protein: 4, carbs: 39, fat: 0.2, fibre: 4 } },
@@ -59,18 +60,46 @@ const FOOD_DB = [
   { key: "cottage_cheese", keywords: ["cottage cheese"], unit: "cup", perUnit: { calories: 220, protein: 25, carbs: 8, fat: 9.5, fibre: 0 } },
 
   // Nuts, dairy, extras
-  { key: "almonds", keywords: ["almonds"], unit: "handful (28g)", perUnit: { calories: 164, protein: 6, carbs: 6, fat: 14, fibre: 3.5 } },
-  { key: "cashews", keywords: ["cashews"], unit: "handful (28g)", perUnit: { calories: 157, protein: 5.2, carbs: 8.6, fat: 12.4, fibre: 0.9 } },
-  { key: "hummus", keywords: ["hummus"], unit: "serving (2 tbsp)", perUnit: { calories: 70, protein: 2, carbs: 6, fat: 5, fibre: 2 } },
-  { key: "plain_yogurt", keywords: ["plain yogurt", "plain yoghurt", "natural yogurt", "natural yoghurt"], unit: "serving", perUnit: { calories: 100, protein: 9, carbs: 7, fat: 4, fibre: 0 } },
-  { key: "butter", keywords: ["butter"], unit: "tbsp", perUnit: { calories: 102, protein: 0.1, carbs: 0, fat: 11.5, fibre: 0 } },
+  { key: "almonds", keywords: ["almonds"], unit: "handful (28g)", perUnit: { calories: 164, protein: 6, carbs: 6, fat: 14, fibre: 3.5 }, cycleFlag: "ELIMINATED — nuts not approved during current cycle." },
+  { key: "cashews", keywords: ["cashews"], unit: "handful (28g)", perUnit: { calories: 157, protein: 5.2, carbs: 8.6, fat: 12.4, fibre: 0.9 }, cycleFlag: "ELIMINATED — nuts not approved during current cycle." },
+  { key: "hummus", keywords: ["hummus"], unit: "serving (2 tbsp)", perUnit: { calories: 70, protein: 2, carbs: 6, fat: 5, fibre: 2 }, cycleFlag: "ELIMINATED — contains tahini (sesame oil). Not approved." },
+  { key: "plain_yogurt", keywords: ["plain yogurt", "plain yoghurt", "natural yogurt", "natural yoghurt"], unit: "serving", perUnit: { calories: 100, protein: 9, carbs: 7, fat: 4, fibre: 0 }, cycleFlag: "ELIMINATED — dairy. Not approved during current cycle." },
+  { key: "butter", keywords: ["butter"], unit: "tbsp", perUnit: { calories: 102, protein: 0.1, carbs: 0, fat: 11.5, fibre: 0 }, cycleFlag: "ELIMINATED — dairy. Not approved during current cycle." },
 
   // Addendum-required additions: dates, dried fruit, liquid egg whites, sardines, casein
   { key: "dates", keywords: ["dates", "date"], unit: "each", perUnit: { calories: 23, protein: 0.2, carbs: 6, fat: 0, fibre: 0.6 } },
   { key: "dried_fruit", keywords: ["dried fruit", "raisins", "sultanas", "dried apricots"], unit: "small handful (30g)", perUnit: { calories: 85, protein: 0.7, carbs: 22, fat: 0.1, fibre: 2 } },
   { key: "liquid_egg_whites", keywords: ["egg whites", "liquid egg whites"], unit: "100ml", perUnit: { calories: 52, protein: 11, carbs: 0.7, fat: 0.2, fibre: 0 } },
   { key: "sardines", keywords: ["sardines", "sardine"], unit: "tin", perUnit: { calories: 190, protein: 23, carbs: 0, fat: 11, fibre: 0 } },
-  { key: "casein", keywords: ["casein"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1, fibre: 0 } }
+  { key: "casein", keywords: ["casein"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1, fibre: 0 }, cycleFlag: "ELIMINATED — dairy-derived. Use whole-food protein sources instead." },
+
+  // ==================== CYCLE-APPROVED CLEAN ADDITIONS ====================
+  // Foods explicitly approved under the no-dairy / no-sugar / no-oils / no-nuts protocol.
+
+  // Proteins
+  { key: "tuna_in_water_100g", keywords: ["tuna in water", "tinned tuna"], unit: "100g drained", perUnit: { calories: 116, protein: 26, carbs: 0, fat: 1, fibre: 0 }, cycleApproved: true },
+  { key: "cod_fillet", keywords: ["cod fillet", "cod"], unit: "200g fillet", perUnit: { calories: 174, protein: 40, carbs: 0, fat: 1.4, fibre: 0 }, cycleApproved: true },
+  { key: "haddock_fillet", keywords: ["haddock fillet", "haddock"], unit: "200g fillet", perUnit: { calories: 182, protein: 42, carbs: 0, fat: 1.6, fibre: 0 }, cycleApproved: true },
+  { key: "turkey_mince", keywords: ["turkey mince"], unit: "100g cooked", perUnit: { calories: 149, protein: 29, carbs: 0, fat: 3, fibre: 0 }, cycleApproved: true },
+  { key: "lean_beef_mince_5pct", keywords: ["lean beef mince", "5% mince", "5 percent mince"], unit: "100g cooked", perUnit: { calories: 174, protein: 26, carbs: 0, fat: 7, fibre: 0 }, cycleApproved: true },
+  { key: "sirloin_steak", keywords: ["sirloin steak", "sirloin"], unit: "200g", perUnit: { calories: 318, protein: 48, carbs: 0, fat: 13, fibre: 0 }, cycleApproved: true },
+
+  // Carbohydrates
+  { key: "lentils", keywords: ["lentils", "red lentils", "green lentils"], unit: "100g cooked", perUnit: { calories: 116, protein: 9, carbs: 20, fat: 0.4, fibre: 7.9 }, cycleApproved: true },
+  { key: "chickpeas", keywords: ["chickpeas", "chickpea"], unit: "100g cooked", perUnit: { calories: 164, protein: 8.9, carbs: 27, fat: 2.6, fibre: 7.6 }, cycleApproved: true },
+  { key: "black_beans", keywords: ["black beans", "black bean"], unit: "100g cooked", perUnit: { calories: 132, protein: 8.9, carbs: 24, fat: 0.5, fibre: 8.7 }, cycleApproved: true },
+  { key: "sourdough_bread", keywords: ["sourdough", "sourdough bread"], unit: "2 slices (80g)", perUnit: { calories: 200, protein: 7, carbs: 40, fat: 1.2, fibre: 2 }, cycleApproved: true },
+  { key: "wholegrain_bread", keywords: ["wholegrain bread", "whole grain bread"], unit: "2 slices (80g)", perUnit: { calories: 198, protein: 8, carbs: 38, fat: 2.4, fibre: 4.6 }, cycleApproved: true },
+  { key: "mango_fresh", keywords: ["mango fresh", "fresh mango"], unit: "150g", perUnit: { calories: 96, protein: 1.3, carbs: 24, fat: 0.6, fibre: 2.6 }, cycleApproved: true },
+  { key: "mixed_berries", keywords: ["mixed berries", "berries"], unit: "150g", perUnit: { calories: 60, protein: 1.2, carbs: 14, fat: 0.5, fibre: 4 }, cycleApproved: true },
+
+  // Fats (whole-food sources)
+  { key: "avocado_half", keywords: ["half avocado", "avocado half"], unit: "half (75g)", perUnit: { calories: 120, protein: 1.5, carbs: 6.5, fat: 11, fibre: 5 }, cycleApproved: true },
+
+  // Vegetables (cycle-approved)
+  { key: "asparagus", keywords: ["asparagus"], unit: "6 spears (120g)", perUnit: { calories: 27, protein: 2.9, carbs: 5, fat: 0.3, fibre: 2.8 }, cycleApproved: true },
+  { key: "rocket_salad", keywords: ["rocket", "arugula"], unit: "large handful (60g)", perUnit: { calories: 15, protein: 1.6, carbs: 2.1, fat: 0.4, fibre: 1.6 }, cycleApproved: true },
+  { key: "frozen_broccoli", keywords: ["frozen broccoli"], unit: "200g", perUnit: { calories: 60, protein: 5, carbs: 11, fat: 0.6, fibre: 4.6 }, cycleApproved: true }
 ];
 
 const QUANTITY_WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, couple: 2, few: 3, half: 0.5 };
