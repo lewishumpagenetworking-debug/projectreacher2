@@ -45,7 +45,7 @@ test("active whey clashes with the no-dairy rule", () => {
 
 test("ntfy plans morning and night nudges, skipping what's ticked, with a no-actives note before the pen", () => {
   const NOW = new Date(2026, 11, 2, 6, 0); // Wed 06:00
-  const base = { ntfySettings: { enabled: true, topic: "reacher-test", reminders: false, trainingNudge: false, dermaPenNudge: false }, trainingProgram: {}, workouts: [] };
+  const base = { ntfySettings: { enabled: true, topic: "reacher-test", reminders: false, trainingNudge: false, dermaPenNudge: false, foodLogNudge: false }, trainingProgram: {}, workouts: [] };
   const seqs = (d) => buildNtfyPlan(d, NOW).map(p => p.seq);
   assert.ok(seqs(base).includes("pr-mam-20261202") && seqs(base).includes("pr-mpm-20261202"));
   const wedNight = buildNtfyPlan(base, NOW).find(p => p.seq === "pr-mpm-20261202");
