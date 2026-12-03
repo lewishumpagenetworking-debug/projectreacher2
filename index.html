@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="style.css?v=8" />
-  <link rel="stylesheet" href="blueprint.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="blueprint.css?v=9" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#080808" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -657,8 +657,11 @@
         <button type="button" class="secondary" data-goto-tab="more" data-goto-anchor="appearanceDirectorChatInput">Ask Appearance Director</button>
       </section>
 
+      <section class="card skincare-card" id="skincareCard"></section>
+
       <section class="card">
-        <h2>Skin Log</h2>
+        <details class="more-detail">
+        <summary>Detailed skin log (optional)</summary>
         <div class="form-grid">
           <label>Skin Condition 1-5 <input id="skinCondition" type="number" min="1" max="5" placeholder="1=Poor 5=Excellent"></label>
           <label>Oiliness 1-5 <input id="skinOiliness" type="number" min="1" max="5"></label>
@@ -669,6 +672,7 @@
         <textarea id="skinNotes" placeholder="Notes"></textarea>
         <button id="saveSkinLog">Save Skin Log</button>
         <div id="skinLogHistory"></div>
+        </details>
       </section>
 
       <section class="card">
@@ -1338,6 +1342,7 @@
           <label><input type="checkbox" class="ntfy-day-check" value="0"> Sun</label>
         </div>
         <label class="checklist-row"><input type="checkbox" id="ntfyProgression"><span>Heads-up after a workout when a lift is ready to add load</span></label>
+        <label class="checklist-row"><input type="checkbox" id="ntfyDermaPen"><span>Thursday derma pen reminder at 7 pm (skipped once it's logged)</span></label>
         <details class="advanced-restore">
           <summary>Advanced</summary>
           <input type="url" id="ntfyServer" placeholder="https://ntfy.sh" />
@@ -1775,6 +1780,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=9"></script>
 </body>
 </html>

@@ -64,3 +64,12 @@ test("progression alert only fires when a lift in that workout earned a load inc
   d.workouts = [w2];
   assert.equal(buildProgressionAlert(d, w2), null);
 });
+
+test("Thursday derma pen nudge at 19:00, skipped once logged or switched off", () => {
+  const seqs = d => buildNtfyPlan(d, NOW).filter(p => p.seq.startsWith("pr-dp-")).map(p => p.seq);
+  assert.deepEqual(seqs(base()), ["pr-dp-20261203"]);
+  const done = base(); done.skincareLogs = [{ id: "skin-2026-12-03", date: "2026-12-03", dermaPen: true }];
+  assert.deepEqual(seqs(done), []);
+  const off = base(); off.ntfySettings.dermaPenNudge = false;
+  assert.deepEqual(seqs(off), []);
+});

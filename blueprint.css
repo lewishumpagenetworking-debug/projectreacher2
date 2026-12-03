@@ -388,3 +388,39 @@ body.locked { overflow: hidden; }
 .app-code-setup { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
 .app-code-setup label { flex: 1 1 160px; }
 .app-code-setup input { letter-spacing: .4em; font-size: 20px; }
+
+/* ---------- Skincare card (Appearance) ---------- */
+.skincare-card .section-title { align-items: center; gap: 10px; flex-wrap: wrap; }
+.skin-date { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+.skin-date input { width: auto; min-height: 36px; padding: 4px 8px; }
+.skin-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 560px) { .skin-slots { grid-template-columns: 1fr; } }
+.skin-toggle {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  background: var(--surface-deep); color: var(--text); border: 1px solid var(--line-hi); box-shadow: none;
+  font-family: var(--font-display); font-size: 20px; letter-spacing: .04em;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.skin-toggle::after { display: none; }
+.skin-toggle:active { transform: scale(.98); }
+.skin-toggle-state { font-family: var(--font-body); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.skin-toggle.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.skin-toggle.is-on .skin-toggle-state { color: var(--accent-ink); }
+.skin-pen { margin-top: 12px; }
+.skin-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.skin-chip {
+  min-height: 0; padding: 6px 12px; border-radius: 999px; font-size: 13px; box-shadow: none;
+  background: transparent; color: var(--muted); border: 1px solid var(--line-hi);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.skin-chip::after { display: none; }
+.skin-chip.is-on { color: var(--accent); border-color: var(--accent); background: var(--surface-deep); }
+.skincare-card .form-rate-row { flex-wrap: nowrap; align-items: flex-start; }
+.skin-rate { display: grid; grid-template-columns: repeat(10, 38px); gap: 6px; }
+@media (max-width: 560px) { .skin-rate { grid-template-columns: repeat(5, 38px); } }
+.skin-rate button { width: 38px; height: 38px; font-size: 18px; }
+.skin-toggle > span:first-child { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; color: #fff; }
+.skin-toggle.is-on > span:first-child { color: var(--accent-ink); }
+.card strong.skin-insight-name { font-size: 18px; }
+.skin-product-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.skin-product-row button { min-height: 0; padding: 6px 12px; }

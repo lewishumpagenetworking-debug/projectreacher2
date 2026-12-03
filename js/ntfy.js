@@ -13,12 +13,13 @@
 //
 // What gets sent (Lewis's choice, Dec 2026): his existing reminders, a training-day nudge
 // naming the session and any lift ready to add load, and a heads-up after a saved workout
-// when a lift has earned a load increase.
+// when a lift has earned a load increase. Added later: a Thursday derma pen reminder.
 //
 // Settings live in the synced blob (data.ntfySettings) so every device uses the same
 // topic. What THIS device last scheduled lives in localStorage only.
 
 import { exercisesReadyToIncrease } from "./calculations.js";
+import { DERMA_PEN_WEEKDAY, findSkincareLog } from "./skincare.js";
 
 export const NTFY_DEFAULTS = {
   enabled: false,
@@ -28,7 +29,9 @@ export const NTFY_DEFAULTS = {
   trainingNudge: true,
   nudgeTime: "07:30",
   nudgeDays: [1, 2, 3, 4, 5, 6],
-  progressionAlerts: true
+  progressionAlerts: true,
+  dermaPenNudge: true,
+  dermaPenTime: "19:00"
 };
 
 const STATE_KEY = "projectReacher.ntfyScheduled";
@@ -168,6 +171,22 @@ export function buildNtfyPlan(data, now = new Date(), { clickUrl = null } = {}) 
         });
       });
     }
+  }
+
+  if (s.dermaPenNudge) {
+    days.forEach(day => {
+      if (day.getDay() !== DERMA_PEN_WEEKDAY) return;
+      if (findSkincareLog(data, isoDay(day))?.dermaPen) return; // already done: nothing to nag about
+      const at = atLocal(day, s.dermaPenTime);
+      if (!inWindow(at)) return;
+      plan.push({
+        seq: `pr-dp-${ymd(day)}`,
+        at: at.toISOString(),
+        title: "Derma pen tonight",
+        message: "It's Thursday. Tick it off in Appearance > Skincare once it's done.",
+        tags: ["sparkles"], priority: 3, click: clickUrl
+      });
+    });
   }
 
   return plan.sort((a, b) => a.at.localeCompare(b.at));

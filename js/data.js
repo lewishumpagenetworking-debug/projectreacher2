@@ -139,6 +139,8 @@ function emptyData() {
     // goals. null means "use the documented default order" — see resolvePriorityOrder().
     physiquePriorityTierOrder: null,
     skinLogs: [],
+    skincareLogs: [],
+    skincareProducts: [],
     hairLogs: [],
     productExperiments: [],
     appearanceCheckins: [],
@@ -363,7 +365,7 @@ export function migrateData() {
   ["checkins", "measurements", "workouts", "bodyweightLogs", "nutritionLogs", "recoveryLogs",
    "stimulantLogs", "supplementLogs", "mealLogs", "progressPhotos", "prs", "monthlyReviews",
    "motivationalVisuals", "sleepLogs", "hydrationLogs",
-   "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins",
+   "skinLogs", "skincareLogs", "skincareProducts", "hairLogs", "productExperiments", "appearanceCheckins",
    "aiConversationsPerformance", "aiConversationsAppearance", "aiConversationsShared",
    "aiSavedInsights", "aiProposedChanges", "aiAuditLog",
    "foodTemplates", "preWorkoutLogs", "postWorkoutLogs", "interventions",
@@ -864,7 +866,7 @@ const COLLECTION_KEYS = [
   "checkins", "measurements", "workouts", "bodyweightLogs", "nutritionLogs", "recoveryLogs",
   "stimulantLogs", "supplementLogs", "mealLogs", "progressPhotos", "monthlyReviews", "motivationalVisuals",
   "sleepLogs", "hydrationLogs",
-  "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins",
+  "skinLogs", "skincareLogs", "skincareProducts", "hairLogs", "productExperiments", "appearanceCheckins",
   "aiConversationsPerformance", "aiConversationsAppearance", "aiConversationsShared", "aiSavedInsights",
   "foodTemplates", "preWorkoutLogs", "postWorkoutLogs", "interventions",
   "reviews", "savedMeals", "tasks",
@@ -1116,6 +1118,8 @@ export function importAndMergeData(importedRaw, currentState) {
   record("sleepLogs", mergeByIdGeneric(current.sleepLogs, imported.sleepLogs, detectDuplicateById));
   record("hydrationLogs", mergeByIdGeneric(current.hydrationLogs, imported.hydrationLogs, detectDuplicateById));
   record("skinLogs", mergeByIdGeneric(current.skinLogs, imported.skinLogs, detectDuplicateById));
+  record("skincareLogs", mergeByIdGeneric(current.skincareLogs, imported.skincareLogs, detectDuplicateById));
+  record("skincareProducts", mergeByIdGeneric(current.skincareProducts, imported.skincareProducts, detectDuplicateById));
   record("hairLogs", mergeByIdGeneric(current.hairLogs, imported.hairLogs, detectDuplicateById));
   record("productExperiments", mergeByIdGeneric(current.productExperiments, imported.productExperiments, detectDuplicateById));
   record("appearanceCheckins", mergeByIdGeneric(current.appearanceCheckins, imported.appearanceCheckins, detectDuplicateById));
