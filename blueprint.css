@@ -447,3 +447,60 @@ body.locked { overflow: hidden; }
 .skin-toggle.is-on .style-item > span { color: var(--accent-ink); }
 .style-item .small { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; color: var(--muted); text-transform: none; }
 #styleGuideCard .skin-toggle-state { white-space: nowrap; }
+
+/* ---------- Skin Optimization reference (Appearance) ---------- */
+.skinopt-cards { display: grid; gap: 10px; margin-top: 14px; }
+.skinopt-card {
+  border: 1px solid var(--line-hi); border-radius: var(--radius); background: var(--surface-deep);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.skinopt-card[open] { border-color: var(--accent); }
+.skinopt-card > summary {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none;
+}
+.skinopt-card > summary::-webkit-details-marker { display: none; }
+.skinopt-num { font-family: var(--font-display); font-size: 26px; color: var(--accent); letter-spacing: .04em; min-width: 30px; }
+.skinopt-title { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.skinopt-title > span:first-child { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; color: #fff; line-height: 1.15; }
+.skinopt-title .small { font-size: 12px; }
+.skinopt-chev { color: var(--accent); font-size: 22px; transition: transform var(--t-fast) var(--ease); }
+.skinopt-card[open] .skinopt-chev { transform: rotate(45deg); }
+.skinopt-body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+.skinopt-card[open] .skinopt-body { animation: bp-rise .28s var(--ease) both; }
+.skinopt-h {
+  margin: 16px 0 6px; font-family: var(--font-body); font-size: 11px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+}
+.skinopt-h.is-warn { color: var(--danger); }
+.skinopt-p { margin: 6px 0; line-height: 1.55; font-size: 14px; }
+.skinopt-note {
+  margin: 10px 0; padding: 8px 12px; font-size: 13px; line-height: 1.5; color: var(--muted);
+  border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0;
+}
+.skinopt-list { margin: 4px 0 6px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
+.skinopt-list li { margin: 4px 0; }
+.skinopt-list li::marker { color: var(--accent); }
+.skinopt-list strong, .skinopt-table strong, .skinopt-note strong { color: var(--accent-2); font-weight: 600; }
+.skinopt-table { margin: 6px 0 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.skinopt-table table { width: 100%; font-size: 13px; line-height: 1.45; }
+.skinopt-table th, .skinopt-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.skinopt-table th { white-space: nowrap; border-bottom-color: var(--line-hi); }
+.skinopt-table td:first-child { color: #fff; font-weight: 600; }
+.skinopt-table tbody tr:hover { background: var(--accent-soft); }
+/* Phone: each row becomes a small stacked block with its column labels */
+@media (max-width: 640px) {
+  .skinopt-table thead { display: none; }
+  .skinopt-table table, .skinopt-table tbody, .skinopt-table tr, .skinopt-table td { display: block; width: 100%; }
+  .skinopt-table tr { padding: 8px 0; border-bottom: 1px solid var(--line-hi); }
+  .skinopt-table td { border: 0; padding: 3px 0; }
+  .skinopt-table td:first-child { font-family: var(--font-display); font-size: 18px; letter-spacing: .04em; font-weight: 400; color: var(--accent-2); }
+  .skinopt-table td:not(:first-child)::before {
+    content: attr(data-label); display: block; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+}
+.card .skinopt-body strong {
+  display: inline; font-family: var(--font-body); font-size: inherit; letter-spacing: 0;
+  text-transform: none; line-height: inherit; margin: 0; color: var(--accent-2); font-weight: 600;
+}
+.skinopt-list, .skinopt-list li, .skinopt-p { color: var(--text); }
