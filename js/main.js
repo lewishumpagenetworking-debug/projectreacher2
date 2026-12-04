@@ -1,5 +1,6 @@
 import { renderModelProtocol, setupModelProtocolEventDelegation } from "./render-model-protocol.js";
 import { renderStyleGuide, setupStyleGuideEventDelegation } from "./render-style-guide.js";
+import { renderSkinOptimization } from "./render-skin-optimization.js";
 import { renderSkincare, setupSkincareEventDelegation } from "./render-skincare.js";
 import { $ } from "./dom.js";
 import { buildAiExport, downloadAiExport } from "./ai-export.js";
@@ -85,6 +86,7 @@ export function refreshAll() {
   renderSkincare(data);
   renderModelProtocol(data);
   renderStyleGuide(data);
+  renderSkinOptimization();
   renderAiSpecialists(data);
   renderNutrition(data);
   renderSupplements(data);
