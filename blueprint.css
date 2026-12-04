@@ -439,3 +439,11 @@ body.locked { overflow: hidden; }
 .protocol-item.is-off { border-style: solid; border-color: var(--danger); color: var(--danger); }
 .protocol-weekly .small { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; }
 .protocol-item.is-off > span:first-child { color: var(--danger); }
+
+/* ---------- Style guide (Appearance) ---------- */
+#styleGuideCard .skin-toggle { gap: 12px; text-align: left; }
+.style-item { display: flex; flex-direction: column; gap: 2px; }
+.style-item > span:first-child { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; color: #fff; }
+.skin-toggle.is-on .style-item > span { color: var(--accent-ink); }
+.style-item .small { font-family: var(--font-body); font-size: 12px; letter-spacing: 0; color: var(--muted); text-transform: none; }
+#styleGuideCard .skin-toggle-state { white-space: nowrap; }
