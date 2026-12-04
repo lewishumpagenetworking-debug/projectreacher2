@@ -13,7 +13,7 @@ const SECTION_GROUPS = [
   ["Recovery", ["sleepLogs", "recoveryLogs", "stimulantLogs"]],
   ["Supplements", ["supplements", "supplementLogs"]],
   ["Cycle, peptides and bloodwork", ["peptideRecords", "administrationSchedules", "administrationLogs", "vialRecords", "peptideSources", "bloodworkReports", "bloodworkMarkers", "bloodworkReminders"]],
-  ["Appearance", ["modelProtocol", "skincareProducts", "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
+  ["Appearance", ["modelProtocol", "styleGuide", "skincareProducts", "skinLogs", "hairLogs", "productExperiments", "appearanceCheckins", "progressPhotos"]],
   ["Constraints and interventions", ["constraintCases", "externalConstraintLogs", "interventions"]],
   ["Reviews and records", ["monthlyReviews", "reviews", "prs", "aiSavedInsights"]],
   ["Legacy history", ["historical"]]
