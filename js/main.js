@@ -61,6 +61,7 @@ import { renderPeptidesList, renderEquipmentProfiles, setupPeptidesEventDelegati
 import { renderBloodworkCard, setupBloodworkEventDelegation } from "./render-bloodwork.js";
 import { renderPeptideLibraryGrid, setupPeptideLibraryEventDelegation } from "./render-peptide-library.js";
 import { renderCycleTab } from "./render-cycle.js";
+import { renderSkinTab } from "./render-skin.js";
 import { setupCardioEventDelegation } from "./render-cardio.js";
 
 export function refreshAll() {
@@ -128,6 +129,7 @@ export function refreshAll() {
   renderEquipmentProfiles(data);
   renderPeptideLibraryGrid();
   renderCycleTab();
+  renderSkinTab();
 }
 
 function setupNav() {

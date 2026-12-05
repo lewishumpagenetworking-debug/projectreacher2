@@ -2021,9 +2021,438 @@ table.data-table th { color: var(--muted); font-weight: 700; }
 .peptide-compound-card > *:not(summary) { padding: 10px 12px; }
 .peptide-name { font-size: 13px; font-weight: 600; color: var(--text); }
 
+/* ─── Peptide pairing analysis card ──────────────────────────────── */
+.peptide-pairing-block {
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 4px;
+}
+.peptide-pairing-block-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.pairing-headline {
+  line-height: 1.4;
+}
+.pairing-compound-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: var(--card-hi);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin-bottom: 6px;
+}
+.pairing-compound-name { font-size: 13px; font-weight: 600; }
+.pairing-compound-dose {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pairing-compounds-list { display: flex; flex-direction: column; gap: 4px; }
+.pairing-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+.pairing-cost-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
 /* ─── Responsive fixes ────────────────────────────────────────────── */
 @media (max-width: 480px) {
   .cycle-snapshot-cols { grid-template-columns: 1fr; }
   .e2-symptom-cols { grid-template-columns: 1fr; }
   .inj-freq-row { flex-direction: column; gap: 4px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SKIN OPTIMIZATION TAB
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── badges ── */
+.skin-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding: 2px 7px;
+  border-radius: 20px;
+  vertical-align: middle;
+}
+.skin-badge--default { background: var(--accent-soft); color: var(--accent); }
+.skin-badge--good    { background: rgba(var(--good-rgb,52,199,89),.15); color: var(--good); }
+.skin-badge--warn    { background: rgba(var(--warn-rgb,255,159,10),.15); color: var(--warn); }
+.skin-badge--danger  { background: rgba(var(--danger-rgb,255,55,55),.15); color: var(--danger); }
+
+/* ── fundamentals row ── */
+.skin-fundamentals-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.skin-fundamental {
+  background: var(--surface-deep);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.skin-fundamental strong { font-size: 12px; color: var(--accent); }
+.skin-fundamental span { font-size: 11px; color: var(--muted); }
+
+/* ── routine columns ── */
+.skin-routine-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.skin-routine-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skin-routine-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.skin-routine-label--am { background: rgba(255,200,0,.12); color: #d4a000; }
+.skin-routine-label--pm { background: rgba(100,120,255,.12); color: #8899ff; }
+.skin-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.skin-step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.skin-step strong { font-size: 13px; display: block; margin-bottom: 2px; }
+.skin-step .small { margin: 0; color: var(--muted); }
+
+/* ── rules block ── */
+.skin-rules-block { margin-top: 16px; }
+.skin-rules-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.skin-rules-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.skin-rules-list li { font-size: 12px; color: var(--text); }
+.skin-rules-list--warn li { color: var(--warn); }
+
+/* ── subheadings ── */
+.skin-subheading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin: 16px 0 8px;
+}
+
+/* ── acne processes ── */
+.skin-processes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.skin-process-chip {
+  background: var(--surface-deep);
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 5px 12px;
+  color: var(--text);
+}
+
+/* ── pattern rows ── */
+.skin-patterns { display: flex; flex-direction: column; gap: 6px; }
+.skin-pattern-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 7px 10px;
+  background: var(--surface-deep);
+  border-radius: 8px;
+}
+.skin-pattern-row strong { font-size: 12px; }
+.skin-pattern-row span { font-size: 12px; color: var(--muted); }
+
+/* ── acne treatments ── */
+.skin-acne-treatments { display: flex; flex-direction: column; gap: 8px; }
+.skin-acne-tx {
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  background: var(--surface-deep);
+  border-radius: 0 8px 8px 0;
+}
+.skin-acne-tx-type { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 4px; letter-spacing: .03em; }
+.skin-acne-tx-rx { font-size: 12px; color: var(--text); }
+
+/* ── escalation ladder ── */
+.skin-ladder { display: flex; flex-direction: column; gap: 4px; }
+.skin-ladder-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  background: var(--surface-deep);
+  border-radius: 8px;
+}
+.skin-ladder-week { font-size: 11px; font-weight: 700; color: var(--accent-2, var(--accent)); }
+.skin-ladder-action { font-size: 12px; color: var(--text); }
+
+/* ── failure list ── */
+.skin-failure-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.skin-failure-list li { font-size: 12px; color: var(--warn); }
+
+/* ── retinoid ladder ── */
+.skin-retinoid-ladder { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.skin-retinoid-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--surface-deep);
+  border-radius: 10px;
+}
+.skin-retinoid-tier {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.skin-retinoid-info { flex: 1; }
+.skin-retinoid-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.skin-retinoid-info .small { color: var(--muted); margin: 2px 0; }
+
+/* ── application block ── */
+.skin-application-block { margin-bottom: 16px; }
+.skin-application-row {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skin-application-row:last-child { border-bottom: none; }
+.skin-app-label { min-width: 60px; font-weight: 600; color: var(--muted); }
+
+/* ── combo / avoid blocks ── */
+.skin-combo-block, .skin-avoid-block { margin-top: 14px; }
+.skin-avoid-block .skin-failure-list li { color: var(--warn); }
+
+/* ── pigmentation types ── */
+.skin-pigment-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.skin-pigment-type {
+  background: var(--surface-deep);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skin-pigment-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ── pigment treatments ── */
+.skin-pigment-treatments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.skin-pigment-tx {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: var(--surface-deep);
+  border-radius: 8px;
+  gap: 10px;
+}
+.skin-pigment-agent { font-size: 12px; font-weight: 600; }
+.skin-pigment-tx .small { text-align: right; min-width: 140px; color: var(--muted); }
+
+/* ── pigment routine pills ── */
+.skin-pigment-routine { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.skin-routine-mini { display: flex; align-items: flex-start; gap: 10px; }
+.skin-step-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.skin-step-pill {
+  background: var(--surface-deep);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+/* ── evidence grid ── */
+.skin-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+.skin-evidence-block {
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skin-evidence-block--good { background: rgba(52,199,89,.1); border-left: 3px solid var(--good); }
+.skin-evidence-block--warn { background: rgba(255,159,10,.1); border-left: 3px solid var(--warn); }
+.skin-evidence-block--muted { background: var(--surface-deep); border-left: 3px solid var(--line); }
+.skin-evidence-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.skin-evidence-block .small { color: var(--text); }
+
+/* ── protocol cols ── */
+.skin-protocol-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+.skin-proto-block {
+  background: var(--surface-deep);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.skin-proto-block--warn { border-left: 3px solid var(--warn); }
+.skin-proto-block .small { margin: 3px 0; }
+
+/* ── decision rule ── */
+.skin-decision-rule {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+.skin-decision-rule .small { color: var(--text); }
+
+/* ── hormonal treatments ── */
+.skin-hormonal-treatments { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.skin-hormonal-tx {
+  background: var(--surface-deep);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skin-hormonal-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.skin-hormonal-tx .small { margin: 2px 0; color: var(--muted); }
+
+/* ── scar types ── */
+.skin-scar-types {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.skin-scar-type {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 12px;
+  background: var(--surface-deep);
+  border-radius: 8px;
+}
+.skin-scar-name { font-size: 13px; font-weight: 700; color: var(--accent); }
+.skin-scar-type .small { color: var(--muted); }
+
+/* ── procedure matching ── */
+.skin-procedures { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.skin-procedure-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-deep);
+  border-radius: 8px;
+  align-items: start;
+}
+.skin-procedure-scar { font-size: 12px; font-weight: 700; }
+.skin-procedure-action { color: var(--muted); }
+
+/* ── responsive ── */
+@media (max-width: 600px) {
+  .skin-routine-cols { grid-template-columns: 1fr; }
+  .skin-fundamentals-row { grid-template-columns: 1fr 1fr; }
+  .skin-pigment-types { grid-template-columns: 1fr; }
+  .skin-evidence-grid { grid-template-columns: 1fr; }
+  .skin-protocol-cols { grid-template-columns: 1fr; }
+  .skin-pattern-row { grid-template-columns: 1fr; }
+  .skin-scar-type { grid-template-columns: 1fr; }
+  .skin-procedure-row { grid-template-columns: 1fr; }
+  .skin-pigment-tx { flex-direction: column; align-items: flex-start; }
+  .skin-pigment-tx .small { text-align: left; min-width: unset; }
 }

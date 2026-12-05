@@ -29,6 +29,7 @@ import { $ } from "./dom.js";
 let selectedCycleId   = CYCLE_TEMPLATES[0].id;
 let selectedGoalId    = CYCLE_GOALS[0].id;
 let selectedDuration  = null; // set to default on render
+let selectedPeptideIds = []; // multi-select — empty = no peptides added
 
 // ─── Nutrition helpers (unchanged from original) ──────────────────────────────
 
@@ -108,6 +109,13 @@ function renderCycleSelectorCard() {
 
   const goal = CYCLE_GOALS.find(g => g.id === selectedGoalId);
 
+  // Peptide multi-select pills (None + each stack)
+  const noneActive = selectedPeptideIds.length === 0;
+  const peptideNoneBtn = `<button class="proto-pill${noneActive ? " proto-pill--active" : ""}" data-peptide="none">None</button>`;
+  const peptideButtons = PEPTIDE_STACKS.map(s =>
+    `<button class="proto-pill${selectedPeptideIds.includes(s.id) ? " proto-pill--active" : ""}" data-peptide="${s.id}">${s.icon} ${s.name}</button>`
+  ).join("");
+
   return `
     <section class="card" id="cycleSelectorCard">
       <div class="section-title"><h2>⚗️ Cycle Builder</h2></div>
@@ -127,6 +135,12 @@ function renderCycleSelectorCard() {
         <p class="proto-selector-label">CYCLE DURATION</p>
         <div class="proto-pill-group">${durationButtons}</div>
         ${dur.notes ? `<p class="small" style="margin-top:6px;color:var(--muted)">${dur.notes}</p>` : ""}
+      </div>
+
+      <div class="proto-selector-block">
+        <p class="proto-selector-label">PEPTIDE PAIRINGS <span style="font-weight:400;font-size:11px;color:var(--muted);text-transform:none">— select all that apply</span></p>
+        <div class="proto-pill-group">${peptideNoneBtn}${peptideButtons}</div>
+        ${selectedPeptideIds.length > 0 ? `<p class="small" style="margin-top:6px;color:var(--accent)">↓ Pairing analysis shown below</p>` : `<p class="small" style="margin-top:6px;color:var(--muted)">Select any peptides you're running alongside this cycle for tailored guidance.</p>`}
       </div>
 
       ${renderCycleSnapshot(cycle)}
@@ -754,6 +768,245 @@ function renderSundayPrepCard() {
     </section>`;
 }
 
+// ─── CARD: Peptide Pairing Analysis ──────────────────────────────────────────
+
+function getPeptideCycleInteraction(peptideId, cycle) {
+  // Returns tailored interaction data for a peptide + cycle combination
+  const isOral       = !cycle.injectable;
+  const isDHT        = !cycle.aromatises;
+  const isTest       = cycle.id === "test_e_solo" || cycle.id === "test_e_anavar";
+  const hasAnavar    = cycle.id === "anavar_only" || cycle.id === "test_e_anavar";
+
+  if (peptideId === "wolverine") {
+    if (isDHT && hasAnavar && cycle.id === "anavar_only") {
+      return {
+        synergy: "high",
+        synergyLabel: "High Synergy",
+        headline: "BPC-157 + TB-500 are the ideal complement to Anavar",
+        why: "Anavar (DHT-derived) suppresses natural testosterone while significantly stressing connective tissue, tendons, and joints — especially at higher doses or extended runs. The Wolverine stack specifically counteracts this: BPC-157 drives local tissue repair and angiogenesis, while TB-500 delivers a systemic recovery signal throughout the body. The pairing doesn't just protect — it actively accelerates recovery between sessions.",
+        protocolChanges: [
+          "No changes to Anavar dose or schedule required",
+          "Start Wolverine stack on the same day as Anavar — do not delay",
+          "BPC-157 can be injected near any point of joint stress or systemically in the lower abdomen",
+        ],
+        injectionSchedule: [
+          { compound: "Anavar", route: "Oral", timing: "Split AM/PM with food", note: "Unchanged" },
+          { compound: "BPC-157 (SubQ)", route: "Insulin syringe 29–31G", timing: "Morning fasted — near injury site or lower abdomen", note: "250–500 mcg/day" },
+          { compound: "TB-500 (SubQ)", route: "SubQ injection", timing: "Any time — Mon + Thu", note: "2.0–2.5 mg twice weekly" },
+        ],
+        supplementChanges: "No additional organ support needed specifically for the Wolverine stack. Continue standard TUDCA + NAC for liver protection from Anavar.",
+        additionalNotes: "Pairing BPC-157 and TB-500 together (versus either alone) produces meaningfully better outcomes — BPC addresses local repair, TB-500 addresses systemic signalling. Run both for the full Anavar cycle duration. Can extend into the PCT period without issue.",
+        warnings: [],
+      };
+    }
+
+    if (cycle.id === "test_e_anavar") {
+      return {
+        synergy: "high",
+        synergyLabel: "High Synergy",
+        headline: "Wolverine stack amplifies recovery at peak training loads",
+        why: "Test E + Anavar creates the most anabolic environment of any beginner–intermediate cycle, but it also pushes training loads significantly higher. The Wolverine stack protects connective tissue from the increased mechanical stress, while accelerating between-session recovery so you can sustain higher training frequency and intensity across the full 12–16 weeks.",
+        protocolChanges: [
+          "No changes to Test E or Anavar dosing",
+          "No conflict with Anastrozole or Exemestane — peptides do not affect estrogen pathways",
+          "BPC-157 and TB-500 can be run for the full cycle duration including the Anavar kickstart weeks",
+        ],
+        injectionSchedule: [
+          { compound: "Test E (IM)", route: "23–25g × 1–1.5 inch", timing: "Mon + Thu (or EOD)", note: "250mg per injection" },
+          { compound: "BPC-157 (SubQ)", route: "Insulin syringe 29–31G", timing: "Morning fasted — lower abdomen", note: "250–500 mcg/day" },
+          { compound: "TB-500 (SubQ)", route: "SubQ insulin syringe", timing: "Any time — Mon + Thu", note: "2.0–2.5 mg twice weekly" },
+          { compound: "Anavar (oral)", route: "Oral", timing: "AM/PM with food", note: "Unchanged" },
+        ],
+        supplementChanges: "If running TB-500 on the same days as Test E injections (Mon/Thu), inject them in separate sites at different times of day — no interaction, but keeping them distinct avoids confusion in your protocol log.",
+        additionalNotes: "With TB-500 on Mon/Thu and BPC-157 daily, you are adding 2 SubQ injections per day (BPC) + 2 extra injections per week (TB-500). Budget for insulin syringes. Rotate BPC-157 injection sites around the abdomen to avoid scar tissue at a single spot.",
+        warnings: [],
+      };
+    }
+
+    // Test E Solo
+    return {
+      synergy: "medium",
+      synergyLabel: "Good Pairing",
+      headline: "Wolverine stack accelerates joint recovery under heavy Test E loads",
+      why: "Testosterone significantly increases muscle mass and training capacity, which places greater mechanical stress on tendons and joints. BPC-157 and TB-500 proactively protect these structures and dramatically reduce recovery time between heavy sessions. Particularly valuable if running higher dose ranges (500–750mg/week) or if any existing joint issues are present.",
+      protocolChanges: [
+        "No changes to Test E dose or AI protocol",
+        "No estrogen pathway interaction — safe to run alongside Anastrozole/Exemestane",
+        "Start from Week 1 — the earlier you begin, the more protective benefit you get",
+      ],
+      injectionSchedule: [
+        { compound: "Test E (IM)", route: "IM — ventrogluteal/quad", timing: "Mon + Thu (or EOD)", note: "Per cycle protocol" },
+        { compound: "BPC-157 (SubQ)", route: "Insulin syringe 29–31G", timing: "Morning fasted — abdomen", note: "250–500 mcg/day" },
+        { compound: "TB-500 (SubQ)", route: "SubQ insulin syringe", timing: "Any time — Mon + Thu", note: "2.0–2.5 mg twice weekly" },
+      ],
+      supplementChanges: "No changes to existing support protocol. BPC-157 and TB-500 are well tolerated and do not affect lipids, liver enzymes, or E2 — they won't appear on bloodwork panels and require no additional monitoring.",
+      additionalNotes: "On days you are injecting Test E, inject TB-500 in a different site (e.g., abdominal SubQ vs. glute IM). Keeps your protocol organised and avoids injection site confusion.",
+      warnings: [],
+    };
+  }
+
+  if (peptideId === "gh_secretagogue") {
+    if (cycle.id === "anavar_only") {
+      return {
+        synergy: "high",
+        synergyLabel: "High Synergy",
+        headline: "GH secretagogue stack dramatically amplifies Anavar gains via overnight MPS",
+        why: "Anavar's primary mechanism is anabolic — it drives nitrogen retention and lean tissue accrual. CJC-1295 + Ipamorelin amplifies the nocturnal GH pulse, increasing slow-wave sleep quality and overnight muscle protein synthesis. This directly compounds Anavar's effects: the compound builds the anabolic environment during the day; the GH stack maximises overnight repair and growth. The result is meaningfully better lean tissue retention and recovery across the cycle.",
+        protocolChanges: [
+          "No changes to Anavar dosing",
+          "CJC-1295 + Ipamorelin are taken pre-bed — no conflict with daytime Anavar schedule",
+          "CRITICAL: Last meal must be 2–3 hours before injection — insulin spike significantly blunts GH pulse",
+        ],
+        injectionSchedule: [
+          { compound: "Anavar (oral)", route: "Oral", timing: "Split AM/PM with food", note: "Unchanged" },
+          { compound: "CJC-1295 + Ipamorelin (SubQ)", route: "Combined in one syringe", timing: "30–60 min before sleep — fasted", note: "CJC: 100–300 mcg / Ipamorelin: 200–300 mcg" },
+        ],
+        supplementChanges: "No additional supplementation required for the GH secretagogue stack. Sleep quality improvement from Ipamorelin typically noticeable within 1–2 weeks (deeper, more vivid dreaming is a common marker of improved slow-wave sleep).",
+        additionalNotes: "Run CJC + Ipamorelin on 8–12 week cycles with 4-week breaks to prevent receptor desensitisation. If your Anavar cycle is 6 weeks, you can begin the GH stack simultaneously and continue it for a further 2–6 weeks post-cycle into the PCT phase — the stack has no interaction with Nolvadex.",
+        warnings: ["Must be fasted for 2–3 hours before injection — the most common mistake that blunts effectiveness", "Do not inject immediately after a high-carb meal"],
+      };
+    }
+
+    if (cycle.id === "test_e_anavar" || cycle.id === "test_e_solo") {
+      return {
+        synergy: "high",
+        synergyLabel: "Elite Stack",
+        headline: "CJC + Ipamorelin on Test E: the most effective recovery amplifier available",
+        why: "Testosterone significantly upregulates IGF-1 at the receptor level. CJC-1295 + Ipamorelin drives a natural GH pulse that further raises IGF-1 — the two mechanisms work synergistically rather than redundantly. The main effect is dramatically improved overnight recovery: on a Test E cycle with the GH secretagogue stack, most users report sleeping harder, recovering faster, and sustaining higher training volumes than on testosterone alone.",
+        protocolChanges: [
+          "No changes to Test E dose or injection schedule",
+          "No conflict with AI protocol (Anastrozole or Exemestane)",
+          "GH secretagogues do not aromatise and do not affect E2",
+          "Pre-bed injection timing is the critical variable — protect the fasted window",
+        ],
+        injectionSchedule: [
+          { compound: "Test E (IM)", route: "IM — 23–25g", timing: "Mon + Thu (or EOD)", note: "Per cycle protocol" },
+          { compound: "CJC-1295 + Ipamorelin (SubQ)", route: "Combined SubQ — abdomen", timing: "30–60 min before sleep — fasted", note: "CJC: 100–300 mcg / Ipamorelin: 200–300 mcg" },
+          { compound: "AI", route: "Oral", timing: "Per AI protocol (EOD)", note: "Unchanged" },
+        ],
+        supplementChanges: "No additional supplementation needed for the GH stack on a Test E cycle. The GH pulse enhancement is additive with testosterone's natural IGF-1 elevation — expect pronounced body composition improvements over the full cycle.",
+        additionalNotes: "Unlike exogenous HGH (which suppresses natural GH secretion), CJC + Ipamorelin amplifies your natural pulsatile release. This means no suppression, no long-term axis impact, and you can run it into PCT without issue. Many users report that PCT recovery feels meaningfully better when the GH secretagogue stack is continued through it.",
+        warnings: ["No meals for 2–3 hours before the pre-bed injection — this is non-negotiable for GH pulse amplitude"],
+      };
+    }
+  }
+
+  // Fallback for unknown combinations
+  return {
+    synergy: "medium",
+    synergyLabel: "Compatible",
+    headline: `${PEPTIDE_STACKS.find(p => p.id === peptideId)?.name || peptideId} pairs safely with this cycle`,
+    why: "This peptide is compatible with your selected cycle. No contraindications or conflicts with the cycle compounds or support protocol.",
+    protocolChanges: ["Follow the standard peptide dosing protocol", "No changes to cycle compounds required"],
+    injectionSchedule: [],
+    supplementChanges: "No additional supplementation required.",
+    additionalNotes: "",
+    warnings: [],
+  };
+}
+
+function renderPeptidePairingCard() {
+  if (selectedPeptideIds.length === 0) return "";
+
+  const cycle = CYCLE_TEMPLATES.find(c => c.id === selectedCycleId);
+
+  const pairingSections = selectedPeptideIds.map(peptideId => {
+    const stack       = PEPTIDE_STACKS.find(s => s.id === peptideId);
+    if (!stack) return "";
+
+    const interaction = getPeptideCycleInteraction(peptideId, cycle);
+    const synergyColor = interaction.synergy === "high" ? "var(--good)" : interaction.synergy === "medium" ? "var(--warn)" : "var(--muted)";
+
+    // Compound details from stack
+    const compoundRows = stack.compounds.map(c => `
+      <div class="pairing-compound-row">
+        <div class="pairing-compound-name">${c.name} <span style="color:var(--muted);font-weight:400;font-size:12px">(${c.fullName})</span></div>
+        <div class="pairing-compound-dose">${c.dose}</div>
+      </div>`).join("");
+
+    // Injection schedule table
+    const injRows = interaction.injectionSchedule.map(r => `
+      <tr>
+        <td><strong>${r.compound}</strong></td>
+        <td class="small">${r.route}</td>
+        <td class="small">${r.timing}</td>
+        <td class="small" style="color:var(--accent)">${r.note}</td>
+      </tr>`).join("");
+
+    const injTable = interaction.injectionSchedule.length > 0 ? `
+      <div class="proto-selector-label" style="margin:16px 0 8px">COMBINED INJECTION SCHEDULE</div>
+      <div class="table-wrap">
+        <table class="dose-table">
+          <thead><tr><th>Compound</th><th>Route</th><th>Timing</th><th>Dose</th></tr></thead>
+          <tbody>${injRows}</tbody>
+        </table>
+      </div>` : "";
+
+    // Protocol change list
+    const changeList = interaction.protocolChanges.map(c => `<li>${c}</li>`).join("");
+
+    // Warnings
+    const warningsBlock = interaction.warnings.length > 0 ? `
+      <div class="proto-info-box proto-info-box--warn" style="margin-top:12px">
+        <strong>⚠️ Key Rules:</strong>
+        <ul style="margin:6px 0 0 16px">${interaction.warnings.map(w => `<li>${w}</li>`).join("")}</ul>
+      </div>` : "";
+
+    return `
+      <div class="peptide-pairing-block">
+        <div class="peptide-pairing-block-header">
+          <span class="peptide-stack-icon">${stack.icon}</span>
+          <div>
+            <div class="peptide-stack-name">${stack.name}</div>
+            <div class="small" style="color:var(--muted)">${stack.subtitle}</div>
+          </div>
+          <span class="badge" style="margin-left:auto;background:${synergyColor}22;color:${synergyColor};border:1px solid ${synergyColor}44">${interaction.synergyLabel}</span>
+        </div>
+
+        <p class="small pairing-headline" style="margin:10px 0 6px;font-weight:600;color:var(--text)">${interaction.headline}</p>
+        <p class="small" style="color:var(--muted);margin-bottom:12px">${interaction.why}</p>
+
+        <div class="proto-selector-label" style="margin-bottom:8px">DOSES ON THIS PAIRING</div>
+        <div class="pairing-compounds-list">${compoundRows}</div>
+
+        <div class="proto-selector-label" style="margin:14px 0 8px">PROTOCOL CHANGES</div>
+        <ul class="monitor-list">${changeList}</ul>
+
+        ${injTable}
+
+        <div class="proto-info-box" style="margin-top:14px">
+          <strong>💊 Supplementation:</strong> ${interaction.supplementChanges}
+        </div>
+
+        ${interaction.additionalNotes ? `<div class="proto-info-box proto-info-box--good" style="margin-top:10px"><strong>📋 Notes:</strong> ${interaction.additionalNotes}</div>` : ""}
+
+        ${warningsBlock}
+
+        <div class="pairing-cost-row" style="margin-top:12px">
+          <span class="small" style="color:var(--muted)">UK cost (this stack):</span>
+          <span class="badge">${stack.totalUKCost}</span>
+        </div>
+      </div>`;
+  }).join(`<div class="pairing-divider"></div>`);
+
+  // Combined schedule note if multiple peptides selected
+  const multiNote = selectedPeptideIds.length > 1 ? `
+    <div class="proto-info-box proto-info-box--good" style="margin-bottom:16px">
+      <strong>🔗 Running ${selectedPeptideIds.length} stacks together:</strong> All selected peptide stacks are compatible with each other and can be run simultaneously. Keep separate injection logs and rotate SubQ sites.
+    </div>` : "";
+
+  return `
+    <section class="card" id="cyclePeptidePairingCard">
+      <div class="section-title">
+        <h2>🔬 Peptide Pairing Analysis</h2>
+        <span class="badge badge-muted">${cycle.name}</span>
+      </div>
+      <p class="small" style="margin-bottom:16px">How your selected peptide${selectedPeptideIds.length > 1 ? "s" : ""} interact with <strong>${cycle.compound}</strong> — protocol adjustments, injection scheduling, and what to expect.</p>
+      ${multiNote}
+      ${pairingSections}
+    </section>`;
+}
+
 // ─── Render Protocol Section ─────────────────────────────────────────────────
 
 function renderProtocolSection() {
@@ -766,6 +1019,7 @@ function renderProtocolSection() {
     cycle.injectable ? renderInjectionProtocolCard() : "",
     renderPCTCard(),
     renderBloodworkCard(),
+    renderPeptidePairingCard(),
     renderPeptideCard(),
   ].join("");
 }
@@ -813,7 +1067,7 @@ function attachProtocolListeners() {
   if (!root) return;
 
   root.addEventListener("click", e => {
-    const btn = e.target.closest("[data-cycle],[data-goal],[data-duration]");
+    const btn = e.target.closest("[data-cycle],[data-goal],[data-duration],[data-peptide]");
     if (!btn) return;
 
     if (btn.dataset.cycle) {
@@ -825,6 +1079,20 @@ function attachProtocolListeners() {
       refreshProtocol();
     } else if (btn.dataset.duration) {
       selectedDuration = parseInt(btn.dataset.duration, 10);
+      refreshProtocol();
+    } else if (btn.dataset.peptide !== undefined) {
+      const pid = btn.dataset.peptide;
+      if (pid === "none") {
+        selectedPeptideIds = [];
+      } else {
+        // Toggle: add if not present, remove if already selected
+        const idx = selectedPeptideIds.indexOf(pid);
+        if (idx === -1) {
+          selectedPeptideIds = [...selectedPeptideIds, pid];
+        } else {
+          selectedPeptideIds = selectedPeptideIds.filter(id => id !== pid);
+        }
+      }
       refreshProtocol();
     }
   });
