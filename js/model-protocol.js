@@ -35,7 +35,7 @@ export const BANNED_GROUPS = [
   { key: "nuts", label: "Nuts and nut butters",
     re: /\bpeanuts?\b|\balmonds?\b|\bcashews?\b|\bwalnuts?\b|\bpecans?\b|\bpistachios?\b|\bhazelnuts?\b|\bnut butter\b|\bnuts\b|\bnutella\b/i },
   { key: "processed", label: "Pre-made and ultra-processed food",
-    re: /\bbattered\b|\btakeaway\b|\btake.away\b|\bfast food\b|\bmcdonald'?s?\b|\bkfc\b|\bburger king\b|\bpizza\b|\bcrisps\b|\bready meal\b|\bprotein bars?\b|\bwarrior bar\b|\bnuggets?\b|\bpot noodle\b|\bkebab\b|\bsausage rolls?\b|\bmeal deal\b/i }
+    re: /\bbattered\b|\btakeaway\b|\btake.away\b|\bfast food\b|\bmcdonald'?s?\b|\bkfc\b|\bburger king\b|\bpizza\b|\bcrisps\b|\bready meal\b|\bprotein bars?\b|\bwarrior bar\b|\bnuggets?\b|\bpot noodle\b|\bkebab\b|\bsausage rolls?\b|\bmeal deal\b|\bham\b|\bbacon\b|\bsausages?\b|\bsalami\b|\bchorizo\b|\bpepperoni\b|\bhot ?dogs?\b|\bdeli meat\b|\byorkshire puddings?\b|\bgravy\b/i }
 ];
 
 export function protocolSettings(data) {
