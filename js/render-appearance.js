@@ -157,11 +157,72 @@ export function renderAppearanceCheckinHistory(data) {
     </div>`).join("") || "<p class='small'>No appearance check-ins yet.</p>";
 }
 
+export function renderMT2Card() {
+  const el = document.getElementById("mt2Card");
+  if (!el) return;
+  el.innerHTML = `
+    <div class="section-title">
+      <h2>🌞 Melanotan II (MT-2) Protocol</h2>
+      <span class="badge badge-muted">Appearance</span>
+    </div>
+    <p class="small" style="margin-bottom:16px;color:var(--muted)">MT-2 is an unregulated research compound — not an approved medicine. The information below is a reference only. Consult a GP before use and monitor skin/moles throughout.</p>
+
+    <div class="proto-selector-label" style="margin-bottom:8px">RECONSTITUTION</div>
+    <div class="proto-info-box" style="margin-bottom:12px">
+      <strong>🧪 10mg vial + 2mL BAC water</strong> → concentration <strong>5mg/mL (5,000mcg/mL)</strong>
+      <span style="display:block;margin-top:4px;color:var(--muted)">Inject BAC water slowly down the vial wall — never directly onto the powder. Swirl gently; do not shake. Refrigerate once mixed; use within 28 days.</span>
+    </div>
+
+    <div class="proto-selector-label" style="margin-bottom:8px">DOSE REFERENCE (at 2mL reconstitution)</div>
+    <div class="table-wrap" style="margin-bottom:16px">
+      <table class="dose-table">
+        <thead><tr><th>Units (U-100 syringe)</th><th>Volume</th><th>Dose</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>2 units</td><td>0.02mL</td><td>100mcg</td><td>Starting / test dose</td></tr>
+          <tr><td>5 units</td><td>0.05mL</td><td>250mcg</td><td>Loading week 1</td></tr>
+          <tr><td>10 units</td><td>0.1mL</td><td>500mcg</td><td>Loading week 2+ / maintenance</td></tr>
+          <tr><td>20 units</td><td>0.2mL</td><td>1,000mcg</td><td>Upper maintenance range</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="proto-selector-label" style="margin-bottom:8px">PROTOCOL PHASES</div>
+    <div class="table-wrap" style="margin-bottom:16px">
+      <table class="dose-table">
+        <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Loading</strong></td><td>250–1,000mcg <span style="color:var(--muted);font-size:11px">(titrate up)</span></td><td>Once daily SubQ</td><td>6–8 weeks</td></tr>
+          <tr><td><strong>Maintenance</strong></td><td>500–1,000mcg</td><td>1–2× per week</td><td>Ongoing to sustain pigment</td></tr>
+          <tr><td><strong>Light maintenance</strong></td><td>250–500mcg</td><td>Once weekly or less</td><td>When pigment is well established</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="proto-selector-label" style="margin-bottom:8px">INJECTION</div>
+    <div class="proto-info-box" style="margin-bottom:12px">
+      Subcutaneous (SubQ) — lower abdomen, pinch 1–2 inches of skin, 29–31G insulin syringe at 45°. Rotate sites each injection.
+      <span style="display:block;margin-top:4px;color:var(--muted)">Evening injection reduces nausea — most people sleep through the flush/yawn. Take on an empty stomach or 2h+ after eating.</span>
+    </div>
+
+    <div class="proto-info-box proto-info-box--warn" style="margin-bottom:4px">
+      <strong>⚠️ Safety flags — pause and seek review if:</strong>
+      <ul style="margin:6px 0 0 16px;line-height:1.9" class="small">
+        <li>Any mole or skin lesion changes in size, shape, border, or colour</li>
+        <li>New moles appear during use</li>
+        <li><strong>Erection lasting 3–4+ hours (priapism) → emergency, seek urgent care immediately</strong></li>
+        <li>Nausea/flushing is severe or persistent beyond the first week</li>
+      </ul>
+    </div>
+    <p class="small" style="color:var(--muted);margin-top:10px">Increased pigmentation does not mean increased UV protection. Standard sun-safe practice still applies. WADA S0 — prohibited for tested athletes.</p>
+  `;
+}
+
 export function renderAppearance(data) {
   renderSkinLogHistory(data);
   renderHairLogHistory(data);
   renderProductExperimentHistory(data);
   renderAppearanceCheckinHistory(data);
+  renderMT2Card();
 }
 
 export function setupAppearanceEventDelegation() {
