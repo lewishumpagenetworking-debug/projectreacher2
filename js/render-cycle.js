@@ -969,6 +969,12 @@ function renderPeptidePairingCard() {
         <div class="proto-selector-label" style="margin-bottom:8px">DOSES ON THIS PAIRING</div>
         <div class="pairing-compounds-list">${compoundRows}</div>
 
+        ${peptideId === "wolverine" ? `
+        <div class="proto-info-box" style="margin-top:10px;margin-bottom:4px">
+          <strong>🧪 Pre-blended vial (5mg+5mg)?</strong> Add <strong>2mL BAC water</strong> → 5mg/mL total (2.5mg/mL each).
+          <span style="display:block;margin-top:4px;color:var(--muted)">10 units = 250mcg BPC-157 + 250mcg TB-500 &nbsp;|&nbsp; 20 units = 500mcg each. Never shake — swirl gently and let dissolve. Refrigerate; use within 4–6 weeks.</span>
+        </div>` : ""}
+
         <div class="proto-selector-label" style="margin:14px 0 8px">PROTOCOL CHANGES</div>
         <ul class="monitor-list">${changeList}</ul>
 
