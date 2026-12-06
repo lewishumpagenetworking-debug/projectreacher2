@@ -186,17 +186,30 @@ export function renderMT2Card() {
       </table>
     </div>
 
-    <div class="proto-selector-label" style="margin-bottom:8px">PROTOCOL PHASES</div>
-    <div class="table-wrap" style="margin-bottom:16px">
+    <div class="proto-selector-label" style="margin-bottom:8px">WEEKLY SCHEDULE — LOADING PHASE (weeks 1–8)</div>
+    <div class="table-wrap" style="margin-bottom:8px">
       <table class="dose-table">
-        <thead><tr><th>Phase</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr></thead>
+        <thead><tr><th>Week</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Weekly total</th></tr></thead>
         <tbody>
-          <tr><td><strong>Loading</strong></td><td>250–1,000mcg <span style="color:var(--muted);font-size:11px">(titrate up)</span></td><td>Once daily SubQ</td><td>6–8 weeks</td></tr>
-          <tr><td><strong>Maintenance</strong></td><td>500–1,000mcg</td><td>1–2× per week</td><td>Ongoing to sustain pigment</td></tr>
-          <tr><td><strong>Light maintenance</strong></td><td>250–500mcg</td><td>Once weekly or less</td><td>When pigment is well established</td></tr>
+          <tr><td><strong>Week 1</strong></td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td style="color:var(--accent)">250mcg</td><td>1,750mcg</td></tr>
+          <tr><td><strong>Week 2</strong></td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td>3,500mcg</td></tr>
+          <tr><td><strong>Weeks 3–8</strong></td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--accent)">500mcg</td><td>3,500mcg</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="small" style="color:var(--muted);margin-bottom:16px">Inject every evening. If nausea is bad in week 1, stay at 250mcg until it settles before increasing. 10mg vial lasts ~20 days at 500mcg/day.</p>
+
+    <div class="proto-selector-label" style="margin-bottom:8px">WEEKLY SCHEDULE — MAINTENANCE PHASE (after week 8)</div>
+    <div class="table-wrap" style="margin-bottom:8px">
+      <table class="dose-table">
+        <thead><tr><th>Schedule</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Weekly total</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Standard</strong> <span style="color:var(--muted);font-size:11px">(recommended)</span></td><td style="color:var(--accent)">500mcg</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--accent)">500mcg</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>1,000mcg</td></tr>
+          <tr><td><strong>Light</strong> <span style="color:var(--muted);font-size:11px">(pigment established)</span></td><td style="color:var(--accent)">500mcg</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td style="color:var(--muted)">—</td><td>500mcg</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="color:var(--muted);margin-bottom:16px">Mon + Thu is the most common maintenance split. 10mg vial lasts ~10 weeks on standard maintenance (2× 500mcg/week).</p>
 
     <div class="proto-selector-label" style="margin-bottom:8px">INJECTION</div>
     <div class="proto-info-box" style="margin-bottom:12px">
