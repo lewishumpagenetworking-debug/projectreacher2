@@ -789,6 +789,15 @@ function getPeptideCycleInteraction(peptideId, cycle) {
           "Start Wolverine stack on the same day as Anavar — do not delay",
           "BPC-157 can be injected near any point of joint stress or systemically in the lower abdomen",
         ],
+        weeklySchedule: [
+          { day: "Mon", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+          { day: "Tue", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Wed", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Thu", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+          { day: "Fri", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Sat", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Sun", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+        ],
         injectionSchedule: [
           { compound: "Anavar", route: "Oral", timing: "Split AM/PM with food", note: "Unchanged" },
           { compound: "BPC-157 (SubQ)", route: "Insulin syringe 29–31G", timing: "Morning fasted — near injury site or lower abdomen", note: "250–500 mcg/day" },
@@ -810,6 +819,15 @@ function getPeptideCycleInteraction(peptideId, cycle) {
           "No changes to Test E or Anavar dosing",
           "No conflict with Anastrozole or Exemestane — peptides do not affect estrogen pathways",
           "BPC-157 and TB-500 can be run for the full cycle duration including the Anavar kickstart weeks",
+        ],
+        weeklySchedule: [
+          { day: "Mon", items: ["Test E 250mg (IM)", "Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+          { day: "Tue", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Wed", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Thu", items: ["Test E 250mg (IM)", "Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+          { day: "Fri", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Sat", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
+          { day: "Sun", items: ["Anavar AM+PM", "BPC-157 250–500mcg (SubQ, fasted)"] },
         ],
         injectionSchedule: [
           { compound: "Test E (IM)", route: "23–25g × 1–1.5 inch", timing: "Mon + Thu (or EOD)", note: "250mg per injection" },
@@ -833,6 +851,15 @@ function getPeptideCycleInteraction(peptideId, cycle) {
         "No changes to Test E dose or AI protocol",
         "No estrogen pathway interaction — safe to run alongside Anastrozole/Exemestane",
         "Start from Week 1 — the earlier you begin, the more protective benefit you get",
+      ],
+      weeklySchedule: [
+        { day: "Mon", items: ["Test E 250mg (IM)", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+        { day: "Tue", items: ["BPC-157 250–500mcg (SubQ, fasted)"] },
+        { day: "Wed", items: ["BPC-157 250–500mcg (SubQ, fasted)"] },
+        { day: "Thu", items: ["Test E 250mg (IM)", "BPC-157 250–500mcg (SubQ, fasted)", "TB-500 2–2.5mg (SubQ)"] },
+        { day: "Fri", items: ["BPC-157 250–500mcg (SubQ, fasted)"] },
+        { day: "Sat", items: ["BPC-157 250–500mcg (SubQ, fasted)"] },
+        { day: "Sun", items: ["BPC-157 250–500mcg (SubQ, fasted)"] },
       ],
       injectionSchedule: [
         { compound: "Test E (IM)", route: "IM — ventrogluteal/quad", timing: "Mon + Thu (or EOD)", note: "Per cycle protocol" },
@@ -977,6 +1004,24 @@ function renderPeptidePairingCard() {
 
         <div class="proto-selector-label" style="margin:14px 0 8px">PROTOCOL CHANGES</div>
         <ul class="monitor-list">${changeList}</ul>
+
+        ${interaction.weeklySchedule ? `
+        <div class="proto-selector-label" style="margin:16px 0 8px">WEEKLY INJECTION SCHEDULE</div>
+        <div class="table-wrap" style="overflow-x:auto">
+          <table class="dose-table" style="min-width:460px">
+            <thead>
+              <tr>${interaction.weeklySchedule.map(d => `<th style="text-align:center;min-width:60px">${d.day}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              <tr>${interaction.weeklySchedule.map(d => `
+                <td style="vertical-align:top;padding:6px 4px">
+                  ${d.items.map(item => `<div class="small" style="color:${item.includes("IM") ? "var(--accent)" : item.includes("TB-500") ? "var(--good)" : "var(--text)"};margin-bottom:3px;line-height:1.3">${item}</div>`).join("")}
+                </td>`).join("")}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small" style="color:var(--muted);margin-top:6px">🔵 Blue = IM injection &nbsp;|&nbsp; 🟢 Green = SubQ TB-500 &nbsp;|&nbsp; White = SubQ BPC-157</div>` : ""}
 
         ${injTable}
 
