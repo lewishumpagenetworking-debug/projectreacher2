@@ -66,3 +66,13 @@ test("score history is date-ordered even when sync leaves the array unsorted", a
   const data = { skincareLogs: [{ date: "2026-12-03" }, { date: "2026-12-01" }, { date: "2026-12-02" }] };
   assert.deepEqual(protocolScoreHistory(data, 2).map(h => h.date), ["2026-12-02", "2026-12-03"]);
 });
+
+test("processed meats, Yorkshire puddings and gravy count as processed food", () => {
+  const data = { mealLogs: [
+    { id: "a", date: "2026-12-05", rawDescription: "chicken leg, 4 bacon slices, shredded ham" },
+    { id: "b", date: "2026-12-05", rawDescription: "roast with yorkshire puddings and gravy" },
+    { id: "c", date: "2026-12-05", rawDescription: "pasta, tuna, hamburger patty from the butcher, shampoo" }
+  ] };
+  const ids = foodSlips(data, "2026-12-05").map(s => s.id);
+  assert.deepEqual(ids, ["a", "b"]);
+});
