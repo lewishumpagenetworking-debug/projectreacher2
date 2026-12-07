@@ -9,7 +9,8 @@ import {
   GHK_CU,
   ISOTRETINOIN,
   HORMONAL_ACNE,
-  ACNE_SCARS
+  ACNE_SCARS,
+  SKINCARE_PURCHASES
 } from "./skin-data.js";
 
 // ─── helpers ───────────────────────────────────────────────────────────────
@@ -379,6 +380,107 @@ function renderAcneScarsCard() {
   </section>`;
 }
 
+// ─── Skincare Shopping Card ───────────────────────────────────────────────────
+
+function renderSkincareShoppingCard() {
+  const P = SKINCARE_PURCHASES;
+
+  const priorityList = P.priority.map(p =>
+    `<li>${p}</li>`
+  ).join("");
+
+  function productRow(prod, slot) {
+    const tierClass = prod.tier === "foundation" ? "good" : "muted";
+    const tierLabel = prod.tier === "foundation" ? "Foundation" : "Upgrade";
+    const linkHtml = prod.link
+      ? `<a href="${prod.link}" target="_blank" rel="noopener" class="skin-product-link">Buy →</a>`
+      : "";
+    return `
+      <div class="skin-product-row">
+        <div class="skin-product-top">
+          <span class="skin-product-step">Step ${prod.step}</span>
+          <span class="skin-product-name">${prod.name}</span>
+          ${badge(tierLabel, tierClass)}
+          ${prod.price ? `<span class="skin-product-price">${prod.price}</span>` : ""}
+          ${linkHtml}
+        </div>
+        <div class="skin-product-brand">${prod.product}</div>
+        <div class="skin-product-why">${prod.why}</div>
+      </div>`;
+  }
+
+  const amRows = P.amRoutine.map(p => productRow(p, "am")).join("");
+  const pmRows = P.pmRoutine.map(p => productRow(p, "pm")).join("");
+
+  const weeklyRows = P.weekly.map(w => `
+    <div class="skin-product-row">
+      <div class="skin-product-top">
+        <span class="skin-product-name">${w.name}</span>
+        ${w.product ? badge("Optional", "muted") : badge("Protocol", "default")}
+        ${w.price ? `<span class="skin-product-price">${w.price}</span>` : ""}
+        ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener" class="skin-product-link">Buy →</a>` : ""}
+      </div>
+      ${w.product ? `<div class="skin-product-brand">${w.product}</div>` : ""}
+      <div class="skin-product-why">${w.detail}</div>
+      <div class="skin-product-freq">📅 ${w.frequency}</div>
+    </div>`).join("");
+
+  const dietRows = P.dietSkinLinks.map(d => `
+    <tr>
+      <td class="skin-diet-factor">${d.factor}</td>
+      <td class="skin-diet-effect">${d.effect}</td>
+      <td class="skin-diet-action">${d.action}</td>
+    </tr>`).join("");
+
+  const startItems = P.startingStack.items.map(i => `<li>${i}</li>`).join("");
+
+  return `
+    <section class="card">
+      <div class="section-title"><h2>🛒 What to Buy — Model-Smooth Skin</h2></div>
+      <p class="skin-context">${P.context}</p>
+
+      <div class="skin-priority-box">
+        <div class="skin-subhead">Priority Order</div>
+        <ol class="skin-priority-list">${priorityList}</ol>
+      </div>
+
+      <div class="skin-starter-box">
+        <div class="skin-subhead">🚀 ${P.startingStack.label}</div>
+        <ul class="skin-starter-list">${startItems}</ul>
+        <div class="skin-starter-cost">Estimated initial cost: <strong>${P.startingStack.estCost}</strong></div>
+      </div>
+
+      <div class="skin-slot-section">
+        <div class="skin-slot-label skin-slot-label--am">☀️ AM Routine</div>
+        ${amRows}
+      </div>
+
+      <div class="skin-slot-section">
+        <div class="skin-slot-label skin-slot-label--pm">🌙 PM Routine</div>
+        ${pmRows}
+      </div>
+
+      <div class="skin-slot-section">
+        <div class="skin-slot-label">📅 Weekly Additions</div>
+        ${weeklyRows}
+      </div>
+
+      <div class="skin-diet-section">
+        <div class="skin-subhead">🥗 Diet–Skin Alignment</div>
+        <table class="skin-diet-table">
+          <thead>
+            <tr>
+              <th>Factor</th>
+              <th>Effect on skin</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>${dietRows}</tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
 // ─── Main Render ─────────────────────────────────────────────────────────────
 
 export function renderSkinTab() {
@@ -387,6 +489,7 @@ export function renderSkinTab() {
 
   root.innerHTML = `
     <div id="skinTabRoot">
+      ${renderSkincareShoppingCard()}
       ${renderCoreRoutineCard()}
       ${renderAcneFrameworkCard()}
       ${renderRetinoidCard()}

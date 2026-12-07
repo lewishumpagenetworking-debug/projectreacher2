@@ -220,6 +220,194 @@ export const HORMONAL_ACNE = {
   avoid: "Finasteride / dutasteride — not standard acne treatments; exposes whole body to androgen suppression without strong acne-specific evidence"
 };
 
+// ─── SKINCARE PURCHASES ─────────────────────────────────────────────────────
+// Specific products to buy, aligned with the protocol and adjusted for
+// someone on androgens (Test E / Anavar) — higher sebum, elevated acne risk.
+// GHK-Cu is surfaced here as a topical add-on (priority 4 per protocol).
+
+export const SKINCARE_PURCHASES = {
+  context: "Tailored for someone on androgens (Test E/Anavar). Higher sebum production means oil-control variants of cleansers and moisturisers, non-comedogenic SPF, and an acne-focused active (benzoyl peroxide or azelaic acid). GHK-Cu enters as a weekly add-on once the foundation is stable.",
+
+  priority: [
+    "1. SPF 50 every morning — the highest-ROI single step",
+    "2. Gentle cleanser AM + PM",
+    "3. Non-comedogenic moisturiser",
+    "4. Nightly retinoid (start adapalene OTC, upgrade to tretinoin via GP)",
+    "5. Acne active AM (benzoyl peroxide 2.5–5% or azelaic acid 10–15%)",
+    "6. GHK-Cu serum post-microneedling / nightly once foundation solid"
+  ],
+
+  amRoutine: [
+    {
+      step: 1,
+      name: "Cleanser",
+      product: "CeraVe Foaming Cleanser",
+      why: "Removes overnight sebum without stripping. Contains ceramides and niacinamide. Foaming formula suits oily/combination skin typical on androgens.",
+      tier: "foundation",
+      price: "~£9 / 236 ml",
+      link: "https://www.lookfantastic.com/cerave-foaming-facial-cleanser-236ml/11204162.html"
+    },
+    {
+      step: 2,
+      name: "Vitamin C Serum (optional)",
+      product: "The Ordinary Ascorbyl Glucoside Solution 12%",
+      why: "Stable form of Vit C. Brightening, antioxidant protection, collagen co-factor. Apply after cleanser, before moisturiser. Skip if budget is tight — SPF and retinoid outrank this.",
+      tier: "upgrade",
+      price: "~£9 / 30 ml",
+      link: "https://theordinary.com/en-gb/ascorbyl-glucoside-solution-12-100385.html"
+    },
+    {
+      step: 3,
+      name: "Acne Active (AM)",
+      product: "La Roche-Posay Effaclar Duo (+) SPF30",
+      why: "Combines niacinamide + LHA (gentle BHA) for pore refinement and mild anti-acne action with daytime SPF. Good for mild-moderate acne. If acne is more active, use standalone BP 2.5% (Panoxyl or Differin Gel) + separate SPF instead.",
+      tier: "foundation",
+      price: "~£18 / 40 ml",
+      link: "https://www.boots.com/la-roche-posay-effaclar-duo-plus-spf30-40ml-10244716"
+    },
+    {
+      step: 4,
+      name: "Moisturiser",
+      product: "CeraVe AM Facial Moisturising Lotion SPF 50",
+      why: "Light, non-comedogenic. Ceramides + HA. SPF 50 built in — covers the moisturiser and SPF step in one. Ideal if not using Effaclar Duo. If using Effaclar Duo in step 3, skip this or layer on top.",
+      tier: "foundation",
+      price: "~£18 / 52 ml",
+      link: "https://www.lookfantastic.com/cerave-am-facial-moisturising-lotion-spf50-52ml/15408085.html"
+    },
+    {
+      step: 5,
+      name: "SPF (standalone)",
+      product: "EltaMD UV Clear Broad-Spectrum SPF 46",
+      why: "Dermatologist favourite. Contains niacinamide. Lightweight, no white cast. Best-in-class for acne-prone skin. Use as final step if your moisturiser has no SPF.",
+      tier: "upgrade",
+      price: "~£35 / 48 ml",
+      link: "https://www.eltamd.co.uk/product/uv-clear-broad-spectrum-spf-46/"
+    }
+  ],
+
+  pmRoutine: [
+    {
+      step: 1,
+      name: "Oil Cleanser (double cleanse)",
+      product: "DHC Deep Cleansing Oil",
+      why: "Removes SPF and sebum build-up completely before the actives. Skip if no SPF/makeup worn that day.",
+      tier: "upgrade",
+      price: "~£13 / 70 ml",
+      link: "https://www.dhcuk.co.uk/product/deep-cleansing-oil/"
+    },
+    {
+      step: 2,
+      name: "Water Cleanser",
+      product: "CeraVe Foaming Cleanser (same as AM)",
+      why: "Second cleanse removes oil cleanser residue.",
+      tier: "foundation",
+      price: "Same purchase as AM"
+    },
+    {
+      step: 3,
+      name: "Retinoid — Start Here",
+      product: "La Roche-Posay Adapalene 0.1% Gel (Effaclar A.D.A.P.T.)",
+      why: "OTC adapalene — the safest first retinoid. Comedolytic (unblocks pores), anti-inflammatory, stimulates cell turnover. Start 2–3 nights/week for 4 weeks, then nightly. Pea-sized amount on dry skin.",
+      tier: "foundation",
+      price: "~£15 / 30 g",
+      link: "https://www.boots.com/la-roche-posay-effaclar-adapalene-0-1-gel-10257085"
+    },
+    {
+      step: 4,
+      name: "Retinoid — Upgrade (via GP)",
+      product: "Tretinoin 0.025–0.05% (Retin-A, Retrieve, or generic)",
+      why: "Prescription-only. Gold standard for photoaging AND acne. Stronger than adapalene. Worth getting once adapalene is well-tolerated (3–6 months). Ask GP or use online dermatology service (Skin + Me, Dermatica, GetHarley).",
+      tier: "upgrade",
+      price: "~£20–40/month via subscription service",
+      link: "https://skinandme.com/products/tretinoin"
+    },
+    {
+      step: 5,
+      name: "Moisturiser PM",
+      product: "CeraVe Moisturising Cream",
+      why: "Richer than the AM lotion. Ceramides + HA + glycerin. Apply before retinoid (sandwich method) to cut irritation and again after. Non-comedogenic despite cream texture.",
+      tier: "foundation",
+      price: "~£13 / 177 ml",
+      link: "https://www.boots.com/cerave-moisturising-cream-177ml-10292226"
+    },
+    {
+      step: 6,
+      name: "GHK-Cu Serum (add-on)",
+      product: "The Ordinary Multi-Peptide + HA Serum",
+      why: "Contains GHK-Cu (copper tripeptide-1) among a cocktail of peptides. Best applied after moisturiser on non-retinoid nights, or post-microneedling (wait 24 h after needling). Upgrade to standalone BIOMICELL Blue Peptide Ultra or Allies of Skin 1A Retinal for a dedicated copper peptide.",
+      tier: "upgrade",
+      price: "~£13 / 30 ml",
+      link: "https://theordinary.com/en-gb/multi-peptide-ha-serum-100417.html"
+    }
+  ],
+
+  weekly: [
+    {
+      name: "Derma Pen (Thursdays)",
+      detail: "0.5 mm depth — collagen induction, allows GHK-Cu serum penetration post-treatment. Wait 24 h before applying actives to freshly needled skin. Keep needled areas off direct sun for 48 h.",
+      frequency: "1×/week (Thursday — already in app)"
+    },
+    {
+      name: "Exfoliation (optional)",
+      product: "Paula's Choice 2% BHA Liquid Exfoliant",
+      detail: "Chemical exfoliant (salicylic acid). Unblocks pores, smooths texture. Use 1–2×/week max on nights without retinoid. Skip if retinoid is already doing the work — don't stack.",
+      frequency: "1–2×/week max",
+      price: "~£32 / 118 ml",
+      link: "https://www.paulaschoice.co.uk/skin-perfecting-2-bha-liquid-exfoliant/201.html"
+    }
+  ],
+
+  dietSkinLinks: [
+    {
+      factor: "High glycaemic foods (sugar, white bread, white rice)",
+      effect: "Spikes insulin → stimulates IGF-1 → increases sebum production. The most evidence-backed dietary acne trigger, especially relevant on androgens which already push IGF-1.",
+      action: "Keep GI low. Oats, sweet potato, legumes over white rice and white bread."
+    },
+    {
+      factor: "Dairy (especially skimmed milk)",
+      effect: "Associated with acne in multiple observational studies. Mechanism: insulin/IGF-1 + androgenic precursors in milk.",
+      action: "Consider cutting dairy for 8 weeks to test impact. Protein from Greek yoghurt or cottage cheese is lower risk than skimmed milk."
+    },
+    {
+      factor: "Omega-3 fatty acids (oily fish, walnuts, flaxseed)",
+      effect: "Anti-inflammatory. Counteracts arachidonic acid pathway that drives red, inflamed acne lesions. Also supports skin barrier hydration.",
+      action: "2–3 servings oily fish/week (salmon, mackerel, sardines) or supplement: fish oil 2–3 g EPA+DHA/day."
+    },
+    {
+      factor: "Zinc (pumpkin seeds, meat, shellfish)",
+      effect: "Co-factor for collagen synthesis and wound healing. Zinc deficiency associated with acne. Also co-factor for 5-AR enzyme — worth monitoring on androgen cycle.",
+      action: "Get from diet: meat, shellfish, pumpkin seeds. Supplement only if confirmed low (blood panel)."
+    },
+    {
+      factor: "Vitamin C (bell peppers, kiwi, citrus)",
+      effect: "Required cofactor for collagen biosynthesis. Antioxidant. 250 mg/day shown to increase skin thickness (collagen production) in RCT.",
+      action: "2 kiwis daily or equivalent. Vitamin C serum topically adds an extra layer."
+    },
+    {
+      factor: "Hydration (water intake)",
+      effect: "Dehydration reduces skin turgor and accentuates fine lines. High protein intake (common on cycle) increases water demand.",
+      action: "3–4 L/day minimum, more on training days. Track in Recovery tab."
+    },
+    {
+      factor: "Alcohol",
+      effect: "Dehydrates skin, increases cortisol, disrupts sleep (the main skin recovery window). Vasodilatory — worsens redness and PIE.",
+      action: "Minimise. Even 1–2 drinks 2–3×/week makes a visible difference in skin quality over weeks."
+    }
+  ],
+
+  startingStack: {
+    label: "Start with these (in this order)",
+    items: [
+      "CeraVe Foaming Cleanser — AM + PM",
+      "CeraVe AM Facial Moisturising Lotion SPF 50 — AM",
+      "La Roche-Posay Adapalene 0.1% Gel — PM (2–3 nights/week to start)",
+      "CeraVe Moisturising Cream — PM (sandwich with adapalene)",
+      "GHK-Cu serum — PM on non-retinoid nights after stable (The Ordinary Multi-Peptide + HA)"
+    ],
+    estCost: "~£55 initial buy"
+  }
+};
+
 export const ACNE_SCARS = {
   types: [
     { name: "Ice-pick", desc: "Narrow, deep — requires TCA CROSS or punch excision" },
