@@ -4,7 +4,9 @@
 //
 // The food rules start from Lewis's own clean-bulk list (cycle-nutrition.js) and his July
 // 2026 skin-log notes: pre-made, many-ingredient food lined up with breakouts and whole
-// food with clear skin, with legumes a suspect. Dairy and high-glycaemic/sugary food have
+// food with clear skin, with legumes a suspect. A2 dairy (raw A2 milk, kefir) is allowed:
+// Lewis's clearest skin (summer 2025) came on it; A1 dairy, whey and casein stay banned.
+// Dairy and high-glycaemic/sugary food have
 // the most consistent evidence for an acne link; sunscreen has the strongest evidence of
 // any habit for skin quality over time. Daily ticks live on the same per-day record as the
 // skincare log (data.skincareLogs, id "skin-YYYY-MM-DD") so one day is one record.
@@ -22,9 +24,11 @@ export const PROTOCOL_DEFAULTS = {
 };
 
 // Each group: a regex over the meal's name, description and detected foods. Lookbehinds
-// keep plant milks and nut butters out of the dairy group.
+// keep plant milks and nut butters out of the dairy group. A group's `allow` regex is
+// stripped from the text first, so A2 milk and kefir never count as dairy slips.
+export const A2_DAIRY_RE = /\b(?:raw\s+)?a2\b(?:[\s-]+(?:raw|whole|full[\s-]fat|organic|beta[\s-]casein|cows?'?))*[\s-]+(?:milks?|kefir|yog(?:h)?urts?|cheeses?|butter|cream)\b|\bkefir\b/gi;
 export const BANNED_GROUPS = [
-  { key: "dairy", label: "Dairy (incl. whey and casein)",
+  { key: "dairy", label: "A1 dairy (incl. whey and casein)", allow: A2_DAIRY_RE,
     re: /\b(?<!(?:almond|oat|coconut|soy|soya|rice|cashew) )milks?\b|\bcheeses?\b|\byog(?:h)?urts?\b|\bwhey\b|\bcasein\b|\b(?<!(?:peanut|nut|almond|cashew|seed|cocoa|shea) )butter\b|\b(?<!(?:coconut|oat|soy|soya|almond|cashew|rice) )cream\b(?! of rice)|\bkefir\b|\bskyr\b|\bquark\b|\blattes?\b|\bmilkshakes?\b|\bparmesan\b|\bmozzarella\b|\bcheddar\b/i },
   { key: "sugar", label: "Processed sugar",
     re: /\bsugar(?!.free)\b|\bsweets\b|\bchocolates?\b|\bcandy\b|\bfizzy\b|\bcoke\b|\bcola\b|\bsoda\b|\b(?<!(?:rice|fish|oat|potato) )cakes?\b|\bbiscuits?\b|\bcookies?\b|\bdoughnuts?\b|\bdonuts?\b|\bsyrup\b|\bice cream\b|\bpastr(?:y|ies)\b|\bcroissants?\b/i },
@@ -55,13 +59,13 @@ export function foodSlips(data, date) {
   (data.mealLogs || []).forEach(m => {
     if (m.date !== date || m.isDraft) return;
     const text = mealText(m);
-    const hit = groups.filter(g => g.re.test(text)).map(g => g.label);
+    const hit = groups.filter(g => g.re.test(g.allow ? text.replace(g.allow, " ") : text)).map(g => g.label);
     if (hit.length) slips.push({ id: m.id, time: m.time || "", text, groups: hit });
   });
   return slips;
 }
 
-/** Whey/casein still listed as an active supplement while dairy is banned. */
+/** Whey/casein still listed as an active supplement while A1 dairy is banned (A2 doesn't cover them). */
 export function supplementConflicts(data) {
   const s = protocolSettings(data);
   if (!s.bannedGroups.dairy) return [];

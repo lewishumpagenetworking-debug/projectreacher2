@@ -366,7 +366,7 @@ export const SKINCARE_PURCHASES = {
     {
       factor: "Dairy (especially skimmed milk)",
       effect: "Associated with acne in multiple observational studies. Mechanism: insulin/IGF-1 + androgenic precursors in milk.",
-      action: "Consider cutting dairy for 8 weeks to test impact. Protein from Greek yoghurt or cottage cheese is lower risk than skimmed milk."
+      action: "Your rule: no A1 dairy, whey or casein. A2 dairy (raw A2 milk, kefir) is allowed, since your clearest skin came on it."
     },
     {
       factor: "Omega-3 fatty acids (oily fish, walnuts, flaxseed)",

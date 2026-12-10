@@ -7,12 +7,12 @@
 
 // ==================== FOOD RULES ====================
 
-/** Foods approved for the current clean-bulk protocol. No dairy, no processed sugar,
+/** Foods approved for the current clean-bulk protocol. No A1 dairy (A2 milk and kefir are fine), no processed sugar,
  *  no seed/vegetable oils, no nuts. These are the user's own stated choices. */
 export const APPROVED_PROTEINS = [
   "Chicken breast", "Turkey mince", "Lean beef mince (5% fat)", "Sirloin steak",
   "Salmon fillet", "Tinned tuna (water, not oil)", "Cod", "Haddock",
-  "Whole eggs", "Egg whites"
+  "Whole eggs", "Egg whites", "Raw A2 milk", "Kefir (A2)"
 ];
 
 export const APPROVED_CARBS = [
@@ -29,7 +29,7 @@ export const APPROVED_FATS = [
 ];
 
 export const ELIMINATED_FOODS = [
-  "Dairy (milk, yoghurt, cheese, whey, casein)",
+  "A1 dairy (regular milk, yoghurt, cheese, whey, casein). A2 milk and kefir are allowed",
   "Processed / refined sugar (sweets, chocolate, fizzy drinks)",
   "Seed & vegetable oils (sunflower, rapeseed, canola, margarine, vegetable spread)",
   "Nuts & nut butters (almonds, peanut butter, cashews)",
@@ -71,7 +71,7 @@ export const CYCLE_MICRONUTRIENT_MANDATORIES = [
 // ==================== MEAL PLANS ====================
 
 /** Standard Training Day — 6 meals, ~3,550 kcal, 323P / 412C / 66F.
- *  No dairy, no processed sugar, no seed oils, no nuts. */
+ *  No A1 dairy, no processed sugar, no seed oils, no nuts. */
 export const TRAINING_DAY_MEALS = [
   {
     slot: 1,
