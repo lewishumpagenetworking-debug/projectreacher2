@@ -635,7 +635,7 @@ function renderFoodRulesCard() {
   return `
     <section class="card" id="cycleFoodRulesCard">
       <div class="section-title"><h2>🥗 Food Rules</h2></div>
-      <p class="small">Clean-bulk protocol: no dairy, no processed sugar, no seed/vegetable oils, no nuts.</p>
+      <p class="small">Clean-bulk protocol: no A1 dairy (raw A2 milk and kefir are fine), no processed sugar, no seed/vegetable oils, no nuts.</p>
       <div class="food-rules-grid">${approvedHtml}</div>
       <div class="section-title" style="margin-top:16px"><h3>Eliminated Foods</h3></div>
       <ul class="eliminated-list">${eliminatedHtml}</ul>

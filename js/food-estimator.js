@@ -20,7 +20,9 @@ const FOOD_DB = [
   { key: "peanut_butter", keywords: ["peanut butter"], unit: "tbsp", perUnit: { calories: 95, protein: 4, carbs: 3, fat: 8, fibre: 1 } },
   { key: "whey", keywords: ["whey", "protein powder"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1.5, fibre: 0 }, cycleFlag: "ELIMINATED — dairy-derived. Use whole-food protein sources (eggs, chicken, fish) instead." },
   { key: "protein_shake", keywords: ["protein shake"], unit: "shake", perUnit: { calories: 130, protein: 25, carbs: 4, fat: 2, fibre: 0 }, cycleFlag: "ELIMINATED — check ingredients; most are dairy-based. Use real food protein sources." },
-  { key: "whole_milk", keywords: ["whole milk", "milk"], unit: "cup", perUnit: { calories: 149, protein: 8, carbs: 12, fat: 8, fibre: 0 }, cycleFlag: "ELIMINATED — dairy. Not approved during current cycle." },
+  { key: "a2_milk", keywords: ["raw a2 milk", "a2 whole milk", "a2 milk"], unit: "cup", perUnit: { calories: 149, protein: 8, carbs: 12, fat: 8, fibre: 0 }, cycleNote: "Approved — A2 dairy only." },
+  { key: "kefir", keywords: ["a2 kefir", "milk kefir", "kefir"], unit: "cup", perUnit: { calories: 150, protein: 8, carbs: 11, fat: 8, fibre: 0 }, cycleNote: "Approved — A2 kefir (fermented, gut-health staple)." },
+  { key: "whole_milk", keywords: ["whole milk", "milk"], unit: "cup", perUnit: { calories: 149, protein: 8, carbs: 12, fat: 8, fibre: 0 }, cycleFlag: "ELIMINATED — A1 dairy. Only A2 milk and kefir are approved." },
   { key: "sweet_potato", keywords: ["sweet potatoes", "sweet potato"], unit: "serving", perUnit: { calories: 180, protein: 4, carbs: 41, fat: 0.2, fibre: 6.6 } },
   { key: "beef_mince", keywords: ["beef mince", "minced beef", "ground beef"], unit: "100g", perUnit: { calories: 230, protein: 26, carbs: 0, fat: 13, fibre: 0 } },
   { key: "potatoes", keywords: ["potatoes", "potato"], unit: "serving", perUnit: { calories: 170, protein: 4, carbs: 39, fat: 0.2, fibre: 4 } },
@@ -74,7 +76,7 @@ const FOOD_DB = [
   { key: "casein", keywords: ["casein"], unit: "scoop", perUnit: { calories: 120, protein: 24, carbs: 3, fat: 1, fibre: 0 }, cycleFlag: "ELIMINATED — dairy-derived. Use whole-food protein sources instead." },
 
   // ==================== CYCLE-APPROVED CLEAN ADDITIONS ====================
-  // Foods explicitly approved under the no-dairy / no-sugar / no-oils / no-nuts protocol.
+  // Foods explicitly approved under the no-A1-dairy / no-sugar / no-oils / no-nuts protocol.
 
   // Proteins
   { key: "tuna_in_water_100g", keywords: ["tuna in water", "tinned tuna"], unit: "100g drained", perUnit: { calories: 116, protein: 26, carbs: 0, fat: 1, fibre: 0 }, cycleApproved: true },

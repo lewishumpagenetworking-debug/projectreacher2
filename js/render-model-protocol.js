@@ -38,7 +38,7 @@ export function renderModelProtocol(data) {
   el.innerHTML = `
     <div class="section-title"><h2>Model Protocol</h2><span class="protocol-score">${score.pct}%</span></div>
     <p class="small">Today: ${score.done} of ${score.total} done. Clear skin comes from the same few things done every day.</p>
-    ${conflicts.length ? `<div class="status-banner status-error"><span class="status-icon">⚠️</span><span>${esc(conflicts.join(", "))} is still an active supplement, but dairy is off the protocol. Swap to a non-dairy protein (egg, beef or pea isolate).</span></div><button type="button" class="secondary" data-protocol-pause-dairy>Pause ${esc(conflicts.join(", "))}</button>` : ""}
+    ${conflicts.length ? `<div class="status-banner status-error"><span class="status-icon">⚠️</span><span>${esc(conflicts.join(", "))} is still an active supplement, but whey and casein are off the protocol (only A2 dairy is allowed). Swap to a non-dairy protein (egg, beef or pea isolate).</span></div><button type="button" class="secondary" data-protocol-pause-dairy>Pause ${esc(conflicts.join(", "))}</button>` : ""}
     <div class="protocol-list">${score.items.map(itemRow).join("")}</div>
 
     <h3>This week</h3>
@@ -78,7 +78,8 @@ export function renderModelProtocol(data) {
     <details class="more-detail">
       <summary>Why these rules</summary>
       <div class="small">
-        <p>Daily sunscreen has the strongest evidence of any habit for skin quality and slower skin ageing. Dairy (milk and whey especially) and high-sugar, high-glycaemic food have the most consistent links to acne. Your own July logs showed breakouts with pre-made food and clear skin on whole food. Oily fish gives omega-3. A clean pillowcase cuts the oil and bacteria your face sits on every night.</p>
+        <p>Gut health comes first. Your clearest skin (summer 2025) came on the same whole-food meals every day at target macros, raw A2 milk, kefir, homemade sauerkraut and berries, with beef tallow and sunscreen as the only things on your face. So A2 dairy (raw A2 milk, kefir) is allowed; A1 dairy, whey and casein stay out.</p>
+        <p>Daily sunscreen has the strongest evidence of any habit for skin quality and slower skin ageing. Ordinary A1 dairy (milk and whey especially) and high-sugar, high-glycaemic food have the most consistent links to acne. Your own July logs showed breakouts with pre-made food and clear skin on whole food. Oily fish gives omega-3. A clean pillowcase cuts the oil and bacteria your face sits on every night.</p>
         <p>Retinol and acids make skin more sensitive, so skip them the night before and after the derma pen and use SPF after it.</p>
         <p>This is a habit tracker, not medical advice. If breakouts turn deep, painful or cystic, or don't settle in a few weeks, see a GP or dermatologist. Hormonal changes, including your current cycle, can raise oil and acne, and that's worth telling them about.</p>
       </div>
