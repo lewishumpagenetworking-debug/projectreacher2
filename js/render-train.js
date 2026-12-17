@@ -872,30 +872,16 @@ export function validateWorkoutCards(cards) {
   return { incomplete, untouched };
 }
 
-function showSaveProblem(text, { offerPartial = false } = {}) {
+function showSaveProblem(text) {
   let el = $("saveValidation");
   if (!el) {
-    el = document.createElement("div");
+    el = document.createElement("p");
     el.id = "saveValidation";
     el.className = "save-validation";
     el.setAttribute("role", "alert");
     $("saveWorkout")?.closest(".actions")?.before(el);
   }
   el.textContent = text || "";
-  if (text && offerPartial) {
-    // Leaving early (illness, injury, time) must never strand a session: the strict check
-    // stays the default so normal sessions add complete rows, but a partial session can be
-    // saved on purpose. Partial entries never earn a load increase (see saveWorkout).
-    const hint = document.createElement("p");
-    hint.className = "small";
-    hint.textContent = "Had to stop early? Save what you did. Unfinished exercises won't count towards adding weight.";
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "secondary";
-    btn.textContent = "Save as partial session";
-    btn.addEventListener("click", () => saveWorkout({ partial: true }));
-    el.append(hint, btn);
-  }
   el.hidden = !text;
 }
 
@@ -904,7 +890,13 @@ function missingWorkingSet(missing) {
   return missing.some(([sel]) => sel !== ".formq");
 }
 
-export function saveWorkout({ partial = false } = {}) {
+/**
+ * Save always saves whatever was logged — no prompts, no blocks (Lewis, Dec 2026: "if I
+ * press save it saves no matter what"). Skipped exercises are left out; exercises with a
+ * missing set are kept but flagged incomplete and never count towards a load increase;
+ * a missing form rating saves as null, which already blocks an increase on its own.
+ */
+export function saveWorkout() {
   const data = getData();
   const day = $("daySelect").value;
   if (day === CARDIO_DAY_VALUE) return; // cardio has its own dedicated save button (js/render-cardio.js)
@@ -914,22 +906,6 @@ export function saveWorkout({ partial = false } = {}) {
   const { incomplete, untouched } = validateWorkoutCards(cards);
   if (untouched.length === cards.length) {
     showSaveProblem("Nothing logged yet. Enter weight and reps for at least one exercise.");
-    return;
-  }
-  if (incomplete.length && !partial) {
-    incomplete.forEach(({ card, missing }) => missing.forEach(([sel]) => {
-      const f = sel === ".formq" ? card.querySelector(".form-rate-row") : card.querySelector(sel);
-      f?.classList.add("field-missing");
-    }));
-    const first = incomplete[0];
-    showSaveProblem(`Not saved yet. ${first.card.dataset.exercise} still needs: ${first.missing.map(m => m[1]).join(", ")}.` +
-      (incomplete.length > 1 ? ` ${incomplete.length - 1} more exercise${incomplete.length > 2 ? "s" : ""} also incomplete.` : ""),
-      { offerPartial: true });
-    first.card.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  if (untouched.length && !partial && !confirm(`${untouched.length} exercise${untouched.length > 1 ? "s have" : " has"} nothing logged (${untouched.map(c => c.dataset.exercise).join(", ")}). Save the workout without ${untouched.length > 1 ? "them" : "it"}?`)) {
-    untouched[0].scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   // Cards with a working set missing (left mid-exercise) are kept but flagged, so the real
@@ -1048,7 +1024,7 @@ export function saveWorkout({ partial = false } = {}) {
       customSessionId: activeCustomSession ? activeCustomSession.id : null,
       sourceSessions: activeCustomSession ? activeCustomSession.sourceSessions : [],
       constraintReason: activeCustomSession ? (activeCustomSession.constraintReason || null) : null,
-      partial: partial || untouched.length > 0
+      partial: incomplete.length > 0 || untouched.length > 0
     };
     data.workouts.push(workout);
     data.activeWorkoutDraft = null;
