@@ -128,6 +128,9 @@ export function getExerciseHistory(workouts, exerciseName, { variantId = null, c
   workouts.forEach(w => {
     (w.exercises || []).forEach(e => {
       if (e.name !== exerciseName) return;
+      // A partial (stopped-early) entry is on record but never becomes the reference for
+      // the next session or a best — progression keeps comparing full sessions only.
+      if (e.incomplete) return;
       if (variantId != null && resolveVariantId(e, canonicalVariantId) !== variantId) return;
       entries.push({ ...e, date: w.date });
     });
