@@ -128,6 +128,9 @@ export function getExerciseHistory(workouts, exerciseName, { variantId = null, c
   workouts.forEach(w => {
     (w.exercises || []).forEach(e => {
       if (e.name !== exerciseName) return;
+      // A partial (stopped-early) entry is on record but never becomes the reference for
+      // the next session or a best — progression keeps comparing full sessions only.
+      if (e.incomplete) return;
       if (variantId != null && resolveVariantId(e, canonicalVariantId) !== variantId) return;
       entries.push({ ...e, date: w.date });
     });
@@ -238,6 +241,7 @@ function sessionPerformanceScore(entry) {
  * safeguards (§9) even though this profile itself doesn't make predictions.
  */
 function isComparableSession(entry) {
+  if (entry.incomplete) return false; // stopped-early sets are never progression evidence
   if (entry.painFlag) return false;
   if (entry.formQuality != null && Number(entry.formQuality) < 3) return false;
   if (entry.rangeOfMotionQuality != null && Number(entry.rangeOfMotionQuality) < 3) return false;
@@ -451,7 +455,7 @@ export function predictNextLoad(workouts, exercises, exerciseDef, variantId, ref
     const d = parseLogDate(w.date);
     if (!d) return;
     (w.exercises || []).forEach(e => {
-      if (e.name !== exerciseDef.name) return;
+      if (e.name !== exerciseDef.name || e.incomplete) return;
       if (resolveVariantId(e, exerciseDef.id) !== variantId) return;
       exactEntries.push({ ...e, _d: d });
     });

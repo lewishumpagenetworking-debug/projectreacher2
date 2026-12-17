@@ -885,6 +885,17 @@ function showSaveProblem(text) {
   el.hidden = !text;
 }
 
+/** True when a card is missing a working set's weight or reps (not just the form rating). */
+function missingWorkingSet(missing) {
+  return missing.some(([sel]) => sel !== ".formq");
+}
+
+/**
+ * Save always saves whatever was logged — no prompts, no blocks (Lewis, Dec 2026: "if I
+ * press save it saves no matter what"). Skipped exercises are left out; exercises with a
+ * missing set are kept but flagged incomplete and never count towards a load increase;
+ * a missing form rating saves as null, which already blocks an increase on its own.
+ */
 export function saveWorkout() {
   const data = getData();
   const day = $("daySelect").value;
@@ -893,25 +904,13 @@ export function saveWorkout() {
   const cards = [...document.querySelectorAll("#workoutList .exercise")];
   cards.forEach(c => c.querySelectorAll(".field-missing").forEach(f => f.classList.remove("field-missing")));
   const { incomplete, untouched } = validateWorkoutCards(cards);
-  if (incomplete.length) {
-    incomplete.forEach(({ card, missing }) => missing.forEach(([sel]) => {
-      const f = sel === ".formq" ? card.querySelector(".form-rate-row") : card.querySelector(sel);
-      f?.classList.add("field-missing");
-    }));
-    const first = incomplete[0];
-    showSaveProblem(`Not saved yet. ${first.card.dataset.exercise} still needs: ${first.missing.map(m => m[1]).join(", ")}.` +
-      (incomplete.length > 1 ? ` ${incomplete.length - 1} more exercise${incomplete.length > 2 ? "s" : ""} also incomplete.` : ""));
-    first.card.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
   if (untouched.length === cards.length) {
     showSaveProblem("Nothing logged yet. Enter weight and reps for at least one exercise.");
     return;
   }
-  if (untouched.length && !confirm(`${untouched.length} exercise${untouched.length > 1 ? "s have" : " has"} nothing logged (${untouched.map(c => c.dataset.exercise).join(", ")}). Save the workout without ${untouched.length > 1 ? "them" : "it"}?`)) {
-    untouched[0].scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
+  // Cards with a working set missing (left mid-exercise) are kept but flagged, so the real
+  // sets are on record without being mistaken for a full, comparable session.
+  const unfinishedCards = new Set(incomplete.filter(i => missingWorkingSet(i.missing)).map(i => i.card));
   showSaveProblem("");
   const now = new Date().toISOString();
   let summary = null;
@@ -958,6 +957,15 @@ export function saveWorkout() {
         entry.trackLengthMetres = trackLength;
         entry.calculatedDistanceMetres = calcDistance(entry, trackLength);
         entry.weightPerHand = entry.set1Weight;
+      }
+      if (unfinishedCards.has(el)) {
+        // Partial exercise: never progresses and is skipped as "last session" next time,
+        // so next week's targets still come from the last full session of this lift.
+        entry.incomplete = true;
+        entry.increaseNextWeek = false;
+        entry.progressionRecommendation = "Partial session (stopped early) — not used for progression. Repeat your last full session's load next time.";
+        entry.progressionStatus = "Hold Load";
+        return entry;
       }
       const rec = recommendProgression(entry, exerciseDef, history.lastSession);
       entry.increaseNextWeek = rec.increaseNextWeek;
@@ -1015,7 +1023,8 @@ export function saveWorkout() {
       isCustomSession: !!activeCustomSession,
       customSessionId: activeCustomSession ? activeCustomSession.id : null,
       sourceSessions: activeCustomSession ? activeCustomSession.sourceSessions : [],
-      constraintReason: activeCustomSession ? (activeCustomSession.constraintReason || null) : null
+      constraintReason: activeCustomSession ? (activeCustomSession.constraintReason || null) : null,
+      partial: incomplete.length > 0 || untouched.length > 0
     };
     data.workouts.push(workout);
     data.activeWorkoutDraft = null;

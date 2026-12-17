@@ -229,7 +229,7 @@ function setupEventListeners() {
     renderSessionImages(data, $("daySelect").value);
     startMission(data);
   });
-  $("saveWorkout").addEventListener("click", saveWorkout);
+  $("saveWorkout").addEventListener("click", () => saveWorkout());
 
   $("saveBodyweight").addEventListener("click", saveBodyweight);
   $("saveCheckin").addEventListener("click", saveCheckin);
