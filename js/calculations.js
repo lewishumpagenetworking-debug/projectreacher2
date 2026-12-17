@@ -241,6 +241,7 @@ function sessionPerformanceScore(entry) {
  * safeguards (§9) even though this profile itself doesn't make predictions.
  */
 function isComparableSession(entry) {
+  if (entry.incomplete) return false; // stopped-early sets are never progression evidence
   if (entry.painFlag) return false;
   if (entry.formQuality != null && Number(entry.formQuality) < 3) return false;
   if (entry.rangeOfMotionQuality != null && Number(entry.rangeOfMotionQuality) < 3) return false;
@@ -454,7 +455,7 @@ export function predictNextLoad(workouts, exercises, exerciseDef, variantId, ref
     const d = parseLogDate(w.date);
     if (!d) return;
     (w.exercises || []).forEach(e => {
-      if (e.name !== exerciseDef.name) return;
+      if (e.name !== exerciseDef.name || e.incomplete) return;
       if (resolveVariantId(e, exerciseDef.id) !== variantId) return;
       exactEntries.push({ ...e, _d: d });
     });
